@@ -147,14 +147,6 @@
 .skill-pills--center{ justify-content:center; }
 .skill-pills .tag{ font-size:11.5px; padding:5px 12px; }
 
-/* ===== Certs ===== */
-.certs{ margin-top:32px; display:flex; flex-direction:column; gap:12px; }
-.cert{ display:flex; justify-content:space-between; align-items:center; border:1px solid var(--line); border-radius:10px; padding:16px 20px; }
-.cert:hover{ border-color:var(--accent); }
-.cert .name{ font-weight:600; font-size:15px; }
-.cert .issuer{ font-size:13px; color:var(--ink-soft); margin-top:3px; }
-.cert .badge{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--add); border:1px solid var(--add); padding:4px 10px; border-radius:100px; }
-
 /* ===== Contact / connect ===== */
 .contact{ text-align:center; padding:48px 0; }
 .contact h2{ font-size:clamp(28px,3.4vw,40px); max-width:600px; margin:0 auto; }
