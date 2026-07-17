@@ -55,8 +55,12 @@ header{ position:sticky; top:0; z-index:50; background:rgba(11,14,17,0.86); back
 footer{ border-top:1px solid var(--line); padding:36px 0; text-align:center; color:var(--ink-soft); font-size:12.5px; font-family:'IBM Plex Mono', monospace; }
 
 @media (max-width: 880px){
-  .about-grid, .projects, .skills-grid, .hobby-grid, .edu-grid{ grid-template-columns:1fr; }
+  .about-grid, .projects, .hobby-grid, .edu-grid{ grid-template-columns:1fr; }
+  .skill-cards, .skill-cards--5{ grid-template-columns:repeat(3,1fr); }
   .exp-item{ grid-template-columns:1fr; gap:8px; }
   .nav-links{ display:none; }
   section{ padding:70px 0; }
+}
+@media (max-width: 560px){
+  .skill-cards, .skill-cards--5{ grid-template-columns:repeat(2,1fr); }
 }
