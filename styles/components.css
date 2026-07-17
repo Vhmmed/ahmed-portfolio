@@ -1,3 +1,10 @@
+/* ===== Icon badge ===== */
+.icon-badge{
+  width:40px; height:40px; border-radius:50%; background:var(--surface);
+  border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+  color:var(--accent); margin-bottom:14px;
+}
+
 /* ===== Buttons ===== */
 .btn-primary{
   background:var(--accent); color:#0B0E11; padding:14px 24px; border-radius:8px;
