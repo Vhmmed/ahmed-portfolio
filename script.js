@@ -1,18 +1,8 @@
 // ===== Config =====
-// Update this date each time you push a site change.
 var LAST_UPDATED = "Jul 2026";
-
-// Fill the "Last updated" indicator in the navbar.
-(function () {
-  var el = document.querySelector('.update-date');
-  if (el) el.textContent = LAST_UPDATED;
-})();
 
 
 // ===== Scroll reveal =====
-// Sections with class="reveal" fade + slide up on first viewport entry.
-// Respects prefers-reduced-motion (CSS handles disabling the transition).
-
 (function () {
   var reveals = document.querySelectorAll('.reveal');
   if (!reveals.length) return;
@@ -36,8 +26,6 @@ var LAST_UPDATED = "Jul 2026";
 
 
 // ===== Interactive bug demo (v1.2 ticket) =====
-// Toggles the date/time visibility to recreate the real bug.
-
 (function () {
   var ticket = document.getElementById('bug-demo');
   var toggle = document.getElementById('bug-toggle');
@@ -50,81 +38,36 @@ var LAST_UPDATED = "Jul 2026";
 })();
 
 
-// ===== Contact form (Formspree) =====
-// Handles submission via fetch and shows success/error feedback.
-
+// ===== Nav scroll-spy (text links) =====
 (function () {
-  var form = document.getElementById('contact-form');
-  var status = document.getElementById('form-status');
-  if (!form || !status) return;
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    var data = new FormData(form);
-
-    fetch(form.action, {
-      method: 'POST',
-      body: data,
-      headers: { Accept: 'application/json' }
-    })
-      .then(function (res) {
-        if (res.ok) {
-          status.textContent = 'Message sent — I\'ll get back to you soon.';
-          status.className = 'form-status success';
-          form.reset();
-        } else {
-          return res.json().then(function (body) {
-            throw new Error(body.error || 'Something went wrong.');
-          });
-        }
-      })
-      .catch(function (err) {
-        status.textContent = err.message || 'Failed to send. Try emailing me directly.';
-        status.className = 'form-status error';
-      });
-  });
-})();
-
-
-// ===== Nav scroll-spy =====
-// Highlights the active section's icon in the fixed navbar.
-// Uses IntersectionObserver with rootMargin spanning from -40% top to
-// -40% bottom, so a section is "active" when it crosses the central
-// 20% band of the viewport. Falls back to hero when at page top.
-
-(function () {
-  var nav = document.querySelector('.nav-icons');
+  var nav = document.querySelector('.nav-links');
   if (!nav) return;
 
-  var icons = nav.querySelectorAll('.nav-icon');
+  var links = nav.querySelectorAll('a[href^="#"]');
   var sections = [];
 
-  icons.forEach(function (icon) {
-    var id = icon.getAttribute('href').replace('#', '');
-    var target = id === '' || id === 'hero' ? document.querySelector('.hero') : document.getElementById(id);
-    if (target) sections.push({ el: target, icon: icon });
+  links.forEach(function (link) {
+    var id = link.getAttribute('href').replace('#', '');
+    var target = document.getElementById(id);
+    if (target) sections.push({ el: target, link: link });
   });
 
   if (!sections.length) return;
 
-  var activeIcon = null;
+  var activeLink = null;
 
-  function setActive(icon) {
-    if (activeIcon === icon) return;
-    if (activeIcon) activeIcon.classList.remove('active');
-    icon.classList.add('active');
-    activeIcon = icon;
+  function setActive(link) {
+    if (activeLink === link) return;
+    if (activeLink) activeLink.classList.remove('active');
+    link.classList.add('active');
+    activeLink = link;
   }
-
-  // Default: highlight home when at top
-  setActive(sections[0].icon);
 
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
         var match = sections.find(function (s) { return s.el === entry.target; });
-        if (match) setActive(match.icon);
+        if (match) setActive(match.link);
       }
     });
   }, {
@@ -133,4 +76,60 @@ var LAST_UPDATED = "Jul 2026";
   });
 
   sections.forEach(function (s) { observer.observe(s.el); });
+})();
+
+
+// ===== Contact form — real-time validation + demo submit =====
+(function () {
+  var form = document.getElementById('contact-form');
+  var status = document.getElementById('form-status');
+  var submitBtn = document.getElementById('submit-btn');
+  if (!form || !status || !submitBtn) return;
+
+  var nameInput = document.getElementById('name');
+  var emailInput = document.getElementById('email');
+  var messageInput = document.getElementById('message');
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setIconState(wrap, state) {
+    wrap.classList.remove('valid', 'invalid');
+    var icon = wrap.querySelector('.input-icon');
+    if (state === 'valid') {
+      wrap.classList.add('valid');
+      icon.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="m6.5 10 2.5 2.5 5-5"/></svg>';
+    } else if (state === 'invalid') {
+      wrap.classList.add('invalid');
+      icon.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 13.5v.5"/></svg>';
+    } else {
+      icon.innerHTML = '';
+    }
+  }
+
+  function validate() {
+    var nameOk = nameInput.value.trim().length > 0;
+    var emailOk = EMAIL_RE.test(emailInput.value.trim());
+    var msgOk = messageInput.value.trim().length > 0;
+
+    setIconState(nameInput.closest('.input-wrap'), nameInput.value.length === 0 ? '' : (nameOk ? 'valid' : 'invalid'));
+    setIconState(emailInput.closest('.input-wrap'), emailInput.value.length === 0 ? '' : (emailOk ? 'valid' : 'invalid'));
+    setIconState(messageInput.closest('.input-wrap'), messageInput.value.length === 0 ? '' : (msgOk ? 'valid' : 'invalid'));
+
+    submitBtn.disabled = !(nameOk && emailOk && msgOk);
+  }
+
+  nameInput.addEventListener('input', validate);
+  emailInput.addEventListener('input', validate);
+  messageInput.addEventListener('input', validate);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = 'Message sent — I\'ll get back to you soon.';
+    status.className = 'form-status success';
+    form.reset();
+    submitBtn.disabled = true;
+    setIconState(nameInput.closest('.input-wrap'), '');
+    setIconState(emailInput.closest('.input-wrap'), '');
+    setIconState(messageInput.closest('.input-wrap'), '');
+  });
 })();
