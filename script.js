@@ -75,3 +75,52 @@
       });
   });
 })();
+
+
+// ===== Dock scroll-spy =====
+// Highlights the active section's icon in the floating nav dock.
+// Uses IntersectionObserver with rootMargin spanning from -40% top to
+// -40% bottom, so a section is "active" when it crosses the central
+// 20% band of the viewport. Falls back to hero when at page top.
+
+(function () {
+  var dock = document.querySelector('.dock');
+  if (!dock) return;
+
+  var icons = dock.querySelectorAll('.dock-icon');
+  var sections = [];
+
+  icons.forEach(function (icon) {
+    var id = icon.getAttribute('href').replace('#', '');
+    var target = id === 'hero' ? document.querySelector('.hero') : document.getElementById(id);
+    if (target) sections.push({ el: target, icon: icon });
+  });
+
+  if (!sections.length) return;
+
+  var activeIcon = null;
+
+  function setActive(icon) {
+    if (activeIcon === icon) return;
+    if (activeIcon) activeIcon.classList.remove('active');
+    icon.classList.add('active');
+    activeIcon = icon;
+  }
+
+  // Default: highlight home when at top
+  setActive(sections[0].icon);
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        var match = sections.find(function (s) { return s.el === entry.target; });
+        if (match) setActive(match.icon);
+      }
+    });
+  }, {
+    rootMargin: '-40% 0px -40% 0px',
+    threshold: 0
+  });
+
+  sections.forEach(function (s) { observer.observe(s.el); });
+})();
