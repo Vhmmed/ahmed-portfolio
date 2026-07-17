@@ -62,7 +62,7 @@
 
 /* ===== Hero ===== */
 .hero{
-  min-height:100vh; display:flex; align-items:center; padding:100px 0 80px;
+  padding:100px 0 72px;
   position:relative; overflow:hidden;
 }
 .hero-bg{
@@ -102,12 +102,12 @@
 }
 
 .hero-center{ text-align:center; display:flex; flex-direction:column; align-items:center; width:100%; position:relative; z-index:1; }
-.hero-center h1{ font-size:clamp(38px, 5.2vw, 64px); }
-.hero-center .hero-role{ margin-top:12px; font-size:18px; font-weight:500; color:var(--ink-soft); }
-.hero-center .lede{ margin-top:20px; font-size:17px; color:var(--ink-soft); max-width:520px; }
+.hero-center h1{ font-size:clamp(44px, 6vw, 72px); }
+.hero-center .hero-role{ margin-top:12px; font-size:20px; font-weight:500; color:var(--ink-soft); }
+.hero-center .lede{ margin-top:20px; font-size:18px; color:var(--ink-soft); max-width:540px; }
 .hero-social{ display:flex; gap:16px; margin-top:28px; }
 .social-icon{
-  width:52px; height:52px; border-radius:50%; background:var(--surface);
+  width:56px; height:56px; border-radius:50%; background:var(--surface);
   border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center;
   color:var(--ink);
 }
@@ -190,8 +190,8 @@ footer{ border-top:1px solid var(--line); padding:32px 0; }
 .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
 .footer-meta{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); }
 
-/* Scroll offset for fixed header */
-section[id]{ scroll-margin-top:70px; }
+/* Scroll offset for fixed header — must match .nav-inner height (56px) */
+section[id]{ scroll-margin-top:62px; }
 
 @media (max-width: 880px){
   .about-grid, .projects, .hobby-grid, .edu-grid{ grid-template-columns:1fr; }
@@ -201,7 +201,7 @@ section[id]{ scroll-margin-top:70px; }
   .nav-icon{ width:34px; height:34px; }
   .nav-icon svg{ width:16px; height:16px; }
   .last-updated{ font-size:10px; }
-  .hero{ min-height:auto; padding:80px 0 60px; }
+  .hero{ padding:80px 0 60px; }
   .timeline{ padding-left:22px; }
   .timeline::before{ left:4px; }
   .timeline-dot{ left:-22px; top:20px; width:10px; height:10px; }
