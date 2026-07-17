@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed — Flutter Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ 
+<header>
+  <div class="nav">
+    <div class="logo">Ahmed<span class="dot">.</span></div>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#case-study">Process</a>
+      <a href="#skills">Stack</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</header>
+ 
+<section class="hero">
+  <div class="wrap">
+    <div class="version-tag"><span class="live-dot"></span> currently shipping — v2.3</div>
+    <h1>I don't ship the <span class="accent">first draft.</span></h1>
+    <p class="lede">Flutter developer building real products — Docara and DARI — one verified fix at a time. I'd rather find the bug myself than have you find it first.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">See the work →</a>
+      <a href="#case-study" class="btn-ghost">Read how I ship</a>
+    </div>
+  </div>
+</section>
+ 
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">whoami</div>
+      <h2>A developer who verifies before he claims.</h2>
+      <p>I'm a Computer Science student at <strong>Misr University for Science and Technology</strong>, graduating 2028, and a Flutter developer with about a year of hands-on experience building production apps — not tutorials.</p>
+      <p>I also teach Flutter to other students as an instructor for the <strong>Microsoft Student Club</strong> at MUST — explaining a concept clearly is the fastest way to find out if you actually understand it.</p>
+      <p>Entrepreneurially minded: I'm not just building features for other people's products, I'm building my own — <strong>Docara</strong> and <strong>DARI</strong> are both original ideas I designed and built from the ground up.</p>
+    </div>
+    <div class="stat-list">
+      <div class="stat-row"><span class="k">role</span><span class="v">Flutter Developer</span></div>
+      <div class="stat-row"><span class="k">studying</span><span class="v">CS · MUST · class of 2028</span></div>
+      <div class="stat-row"><span class="k">stack</span><span class="v">Flutter · BLoC · Clean Arch</span></div>
+      <div class="stat-row"><span class="k">backend</span><span class="v">Supabase · Firebase</span></div>
+      <div class="stat-row"><span class="k">also teaches</span><span class="v">Flutter @ MSC, MUST</span></div>
+    </div>
+  </div>
+</section>
+ 
+<section id="case-study">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">how I actually work</div>
+      <h2>A small fix, shown in full.</h2>
+      <p>Most portfolios show the finished screen. Here's the commit history behind one — a single appointment card in Docara, and the bug that almost shipped.</p>
+    </div>
+ 
+    <div class="commit-log">
+      <div class="commit">
+        <div class="commit-tag"><span class="v">v1.0</span> — design</div>
+        <h3>Designed a ticket-style appointment card</h3>
+        <p>Replaced a generic list-row card with a boarding-pass layout: a dashed divider with a circular notch cut into both edges, a rotated status stamp, and a decorative barcode — details that carry no functional weight but change how "confirmed" feels.</p>
+        <div class="ticket-mini">
+          <div class="row1"><span>AL SALAM MEDICAL</span><span>No. 014</span></div>
+          <div class="doc"><div class="av">NR</div><div><div class="name">Dr. Nadia Rushdy</div><div class="spec">Dermatology</div></div></div>
+          <div class="divider"></div>
+          <div class="foot"><span class="ok">Thu Jul 16 · 5:30 PM</span><span class="ok">CONFIRMED</span></div>
+        </div>
+      </div>
+ 
+      <div class="commit">
+        <div class="commit-tag"><span class="v">v1.1</span> — wire to real data</div>
+        <h3>Connected it to the live Cubit, not mock data</h3>
+        <p>Required raw <span class="mono">flutter analyze</span> and <span class="mono">flutter test</span> output before accepting the implementation — a summary claiming "0 errors" isn't evidence, the terminal log is.</p>
+        <div class="diff-box">
+          <div class="neutral">$ flutter test</div>
+          <div class="add">+ 00:00 +6: All tests passed!</div>
+        </div>
+      </div>
+ 
+      <div class="commit fix">
+        <div class="commit-tag"><span class="v">v1.2</span> — bug found on reuse</div>
+        <h3>Reusing the card on the home screen silently dropped the date</h3>
+        <p>Adding a "Join video call" button for the home-screen variant replaced the whole footer instead of extending it — the card rendered with no date or time at all. Caught by looking at the actual screen, not the diff.</p>
+        <div class="diff-box">
+          <div class="rm">- child: trailingAction ?? _defaultFooter(d)</div>
+          <div class="add">+ child: Column(children: [_defaultFooter(d), if (trailingAction != null) trailingAction])</div>
+        </div>
+      </div>
+ 
+      <div class="commit verify">
+        <div class="commit-tag"><span class="v">v1.3</span> — verified, not assumed</div>
+        <h3>Added a test that would have caught it the first time</h3>
+        <p>A new test asserts date, time, and the trailing action all render together — so this exact regression can't ship silently again.</p>
+        <div class="ticket-mini">
+          <div class="row1"><span>AL SALAM MEDICAL</span><span>No. 014</span></div>
+          <div class="doc"><div class="av">NR</div><div><div class="name">Dr. Nadia Rushdy</div><div class="spec">Dermatology</div></div></div>
+          <div class="divider"></div>
+          <div class="foot"><span class="ok">Thu Jul 16 · 5:30 PM</span><span class="ok">PENDING</span></div>
+          <div class="btn">Join video call</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">selected work</div>
+      <h2>Products I designed and built.</h2>
+    </div>
+    <div class="projects">
+      <div class="project">
+        <div class="ptop"><h3>Docara</h3><span class="status">MVP · active</span></div>
+        <p>Medical appointment booking app connecting patients and doctors — real-time clinic chat, live notifications, and role-based dashboards, secured with row-level database policies rather than UI checks alone.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Supabase</span><span class="tag">BLoC</span><span class="tag">Clean Architecture</span></div>
+      </div>
+      <div class="project">
+        <div class="ptop"><h3>DARI</h3><span class="status">MVP · active</span></div>
+        <p>Student housing rental platform for Egypt, formerly RentWise — Arabic-first design, listings, booking requests, and separate Student/Landlord onboarding flows.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Supabase</span><span class="tag">RTL Design</span></div>
+      </div>
+      <div class="project">
+        <div class="ptop"><h3>Voyage</h3><span class="status">graduation project</span></div>
+        <p>Luxury travel booking app — refactored to a feature-based architecture and built out Search, Booking Confirmation, and My Bookings end to end.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Feature-first</span></div>
+      </div>
+      <div class="project">
+        <div class="ptop"><h3>Eazy</h3><span class="status">shipped</span></div>
+        <p>Arabic-first English-learning app with a full custom backend — auth flow with OTP, standardized animated dialogs, feature-first refactor.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Firebase</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">stack</div>
+      <h2>What I actually reach for.</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4>Flutter / Dart</h4>
+        <ul><li>BLoC / Cubit</li><li>Clean Architecture</li><li>Hive (local storage)</li><li>Dio / REST APIs</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Backend</h4>
+        <ul><li>Supabase</li><li>Firebase</li><li>Row-level security</li><li>Realtime subscriptions</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Workflow</h4>
+        <ul><li>Git</li><li>AI-assisted dev, verified</li><li>Feature-first structure</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Also</h4>
+        <ul><li>AI fundamentals (HCIA-AI)</li><li>Teaching / mentoring</li><li>Product thinking</li></ul>
+      </div>
+    </div>
+ 
+    <div class="certs">
+      <div class="cert">
+        <div><div class="name">HCIA-AI V4.0</div><div class="issuer">Huawei ICT Academy</div></div>
+        <span class="badge">certified</span>
+      </div>
+      <div class="cert">
+        <div><div class="name">Mobile Development</div><div class="issuer">Sprints × Microsoft</div></div>
+        <span class="badge">certified</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="eyebrow" style="justify-content:center;">get in touch</div>
+      <h2>Building something? Let's talk.</h2>
+      <p>Open to Flutter roles, internships, and collaborations.</p>
+      <div class="contact-links">
+        <a href="mailto:youremail@example.com" class="btn-primary">Email me</a>
+        <a href="https://github.com/yourusername" class="btn-ghost">GitHub</a>
+        <a href="https://linkedin.com/in/yourusername" class="btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<footer>
+  <div class="wrap">v2.3 · built with Flutter in mind, written in HTML</div>
+</footer>
+ 
+</body>
+</html>
