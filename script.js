@@ -1,3 +1,14 @@
+// ===== Config =====
+// Update this date each time you push a site change.
+var LAST_UPDATED = "Jul 2026";
+
+// Fill the "Last updated" indicator in the navbar.
+(function () {
+  var el = document.querySelector('.update-date');
+  if (el) el.textContent = LAST_UPDATED;
+})();
+
+
 // ===== Scroll reveal =====
 // Sections with class="reveal" fade + slide up on first viewport entry.
 // Respects prefers-reduced-motion (CSS handles disabling the transition).
@@ -7,7 +18,6 @@
   if (!reveals.length) return;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // If reduced motion is on, show everything immediately
     reveals.forEach(function (el) { el.classList.add('visible'); });
     return;
   }
@@ -77,22 +87,22 @@
 })();
 
 
-// ===== Dock scroll-spy =====
-// Highlights the active section's icon in the floating nav dock.
+// ===== Nav scroll-spy =====
+// Highlights the active section's icon in the fixed navbar.
 // Uses IntersectionObserver with rootMargin spanning from -40% top to
 // -40% bottom, so a section is "active" when it crosses the central
 // 20% band of the viewport. Falls back to hero when at page top.
 
 (function () {
-  var dock = document.querySelector('.dock');
-  if (!dock) return;
+  var nav = document.querySelector('.nav-icons');
+  if (!nav) return;
 
-  var icons = dock.querySelectorAll('.dock-icon');
+  var icons = nav.querySelectorAll('.nav-icon');
   var sections = [];
 
   icons.forEach(function (icon) {
     var id = icon.getAttribute('href').replace('#', '');
-    var target = id === 'hero' ? document.querySelector('.hero') : document.getElementById(id);
+    var target = id === '' || id === 'hero' ? document.querySelector('.hero') : document.getElementById(id);
     if (target) sections.push({ el: target, icon: icon });
   });
 

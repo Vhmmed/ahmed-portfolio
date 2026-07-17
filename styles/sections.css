@@ -1,21 +1,60 @@
-/* ===== Dock ===== */
-.dock{
-  position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:100;
-  display:flex; align-items:center; gap:4px;
-  background:var(--surface); border:1px solid var(--line-strong); border-radius:100px;
-  padding:8px 10px;
-  box-shadow:0 4px 20px rgba(0,0,0,.35);
+/* ===== Site header ===== */
+.site-header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:var(--bg); border-bottom:1px solid var(--line);
 }
-.dock-icon{
+.nav-inner{
+  max-width:1080px; margin:0 auto; padding:0 32px;
+  display:flex; align-items:center; height:56px;
+  position:relative;
+}
+.nav-icons{
+  display:flex; gap:4px;
+  position:absolute; left:50%; transform:translateX(-50%);
+}
+.nav-icon{
   width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   color:var(--ink-soft); transition:background .2s ease, color .2s ease;
+  position:relative;
 }
-.dock-icon:hover{ color:var(--ink); }
-.dock-icon.active{ background:var(--ink); color:var(--bg); }
+.nav-icon:hover{ color:var(--ink); }
+.nav-icon.active{ background:var(--ink); color:var(--bg); }
+
+/* Tooltip (CSS-only) */
+.nav-icon::after{
+  content:attr(data-tip);
+  position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%);
+  background:var(--surface); border:1px solid var(--line-strong);
+  color:var(--ink); font-family:'IBM Plex Mono', monospace; font-size:11px;
+  padding:4px 10px; border-radius:6px; white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity .2s ease;
+  z-index:200;
+}
+.nav-icon:hover::after, .nav-icon:focus-visible::after{ opacity:1; }
+.nav-icons .nav-icon:first-child::after{ left:0; transform:translateX(0); }
+.nav-icons .nav-icon:last-child::after{ left:auto; right:0; transform:translateX(0); }
+
+/* Last updated indicator */
+.last-updated{
+  margin-left:auto;
+  display:flex; align-items:center; gap:8px;
+  font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);
+}
+.pulse-dot{
+  width:8px; height:8px; border-radius:50%; background:var(--add);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{ box-shadow:0 0 0 0 rgba(95,184,138,0.5); }
+  50%{ box-shadow:0 0 0 6px rgba(95,184,138,0); }
+}
+@media (prefers-reduced-motion:reduce){
+  .pulse-dot{ animation:none; box-shadow:0 0 0 3px rgba(95,184,138,0.2); }
+}
 
 /* ===== Hero ===== */
-.hero{ padding:100px 0 90px; }
-.hero-center{ text-align:center; display:flex; flex-direction:column; align-items:center; }
+.hero{ min-height:100vh; display:flex; align-items:center; padding:100px 0 90px; }
+.hero-center{ text-align:center; display:flex; flex-direction:column; align-items:center; width:100%; }
 .hero-center h1{ font-size:clamp(38px, 5.2vw, 64px); }
 .hero-center .hero-role{ margin-top:12px; font-size:18px; font-weight:500; color:var(--ink-soft); }
 .hero-center .lede{ margin-top:20px; font-size:17px; color:var(--ink-soft); max-width:520px; }
@@ -29,6 +68,8 @@
 .hero-actions{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; justify-content:center; }
 
 /* ===== About ===== */
+.about-header{ max-width:640px; margin:0 auto 40px; text-align:center; }
+.about-header .eyebrow{ justify-content:center; }
 .about-grid{ display:grid; grid-template-columns:1.2fr 0.8fr; gap:56px; align-items:start; }
 .about-grid p{ color:var(--ink-soft); font-size:16px; margin-top:14px; max-width:520px; }
 .about-grid p strong{ color:var(--ink); font-weight:600; }
@@ -59,15 +100,21 @@
 /* ===== Footer ===== */
 footer{ border-top:1px solid var(--line); padding:36px 0; text-align:center; color:var(--ink-soft); font-size:12.5px; font-family:'IBM Plex Mono', monospace; }
 
+/* Scroll offset for fixed header */
+section[id]{ scroll-margin-top:70px; }
+
 @media (max-width: 880px){
   .about-grid, .projects, .hobby-grid, .edu-grid{ grid-template-columns:1fr; }
   .skill-cards, .skill-cards--5{ grid-template-columns:repeat(3,1fr); }
   .exp-item{ grid-template-columns:1fr; gap:8px; }
   section{ padding:70px 0; }
-  .dock{ gap:2px; padding:6px 8px; }
-  .dock-icon{ width:34px; height:34px; }
-  .dock-icon svg{ width:16px; height:16px; }
+  .nav-icons{ gap:2px; }
+  .nav-icon{ width:34px; height:34px; }
+  .nav-icon svg{ width:16px; height:16px; }
+  .last-updated{ font-size:10px; }
+  .hero{ min-height:auto; padding:80px 0 60px; }
 }
 @media (max-width: 560px){
   .skill-cards, .skill-cards--5{ grid-template-columns:repeat(2,1fr); }
+  .last-updated{ display:none; }
 }
