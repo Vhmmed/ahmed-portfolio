@@ -17,7 +17,7 @@
 
 /* ===== Version tag ===== */
 .version-tag{
-  display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono', monospace;
+  display:inline-flex; align-items:center; gap:8px; font-family:'Geist Mono', monospace;
   font-size:12.5px; color:var(--ink-soft); border:1px solid var(--line-strong);
   padding:6px 12px; border-radius:100px;
 }
@@ -29,7 +29,7 @@
 .stat-row:last-child{ border-bottom:none; }
 .stat-row:hover{ background:rgba(255,255,255,0.02); }
 .stat-row .k{ color:var(--ink-soft); }
-.stat-row .v{ font-family:'IBM Plex Mono', monospace; color:var(--ink); text-align:right; }
+.stat-row .v{ font-family:'Geist Mono', monospace; color:var(--ink); text-align:right; }
 
 /* ===== Section head ===== */
 .section-head{ max-width:640px; margin:0 auto; text-align:center; }
@@ -46,15 +46,15 @@
 }
 .commit.fix::before{ border-color:var(--remove); }
 .commit.verify::before{ border-color:var(--add); }
-.commit-tag{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-soft); }
+.commit-tag{ font-family:'Geist Mono', monospace; font-size:12.5px; color:var(--ink-soft); }
 .commit-tag .v{ color:var(--accent); font-weight:600; }
 .commit.fix .commit-tag .v{ color:var(--remove); }
 .commit.verify .commit-tag .v{ color:var(--add); }
-.commit h3{ font-size:18px; margin-top:6px; font-family:'Inter',sans-serif; font-weight:700; }
+.commit h3{ font-size:18px; margin-top:6px; font-family:'Geist',sans-serif; font-weight:700; }
 .commit p{ color:var(--ink-soft); font-size:14px; margin-top:6px; max-width:560px; }
 .diff-box{
   margin-top:12px; background:var(--surface); border:1px solid var(--line); border-radius:10px;
-  padding:12px 16px; font-family:'IBM Plex Mono', monospace; font-size:12.5px; line-height:1.8;
+  padding:12px 16px; font-family:'Geist Mono', monospace; font-size:12.5px; line-height:1.8;
 }
 .diff-box .add{ color:var(--add); }
 .diff-box .rm{ color:var(--remove); }
@@ -63,7 +63,7 @@
 /* ===== Ticket mini ===== */
 .ticket-mini{
   margin-top:14px; background:var(--surface); border:1px solid var(--line); border-radius:12px;
-  padding:14px 16px; max-width:320px; font-family:'Inter',sans-serif;
+  padding:14px 16px; max-width:320px; font-family:'Geist',sans-serif;
 }
 .ticket-mini .row1{ display:flex; justify-content:space-between; font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; }
 .ticket-mini .doc{ display:flex; align-items:center; gap:10px; margin-top:10px; }
@@ -72,8 +72,8 @@
 .ticket-mini .spec{ font-size:11.5px; color:var(--ink-soft); }
 .ticket-mini .divider{ border-top:1.5px dashed var(--line-strong); margin:10px 0; }
 .ticket-mini .foot{ display:flex; justify-content:space-between; align-items:center; font-size:11.5px; }
-.ticket-mini .missing{ color:var(--remove); font-family:'IBM Plex Mono', monospace; font-size:11px; }
-.ticket-mini .ok{ color:var(--ink-soft); font-family:'IBM Plex Mono', monospace; font-size:11px; }
+.ticket-mini .missing{ color:var(--remove); font-family:'Geist Mono', monospace; font-size:11px; }
+.ticket-mini .ok{ color:var(--ink-soft); font-family:'Geist Mono', monospace; font-size:11px; }
 .ticket-mini .btn{ margin-top:8px; background:var(--accent); color:#0B0E11; text-align:center; padding:8px; border-radius:8px; font-size:12px; font-weight:700; }
 
 .ticket-mini .foot .bug-date{ transition:opacity .3s ease, color .3s ease; }
@@ -81,7 +81,7 @@
 .bug-toggle{
   margin-top:8px; background:transparent; color:var(--ink-soft); border:1px dashed var(--line-strong);
   text-align:center; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:600;
-  font-family:'IBM Plex Mono', monospace; cursor:pointer; width:100%;
+  font-family:'Geist Mono', monospace; cursor:pointer; width:100%;
 }
 .bug-toggle:hover{ border-color:var(--remove); color:var(--remove); }
 .ticket-mini.bug-active .bug-toggle{ border-color:var(--add); color:var(--add); }
@@ -99,9 +99,9 @@
 .project-thumb img{ display:block; width:100%; height:auto; object-fit:cover; }
 .project-body{ padding:20px 24px 24px; }
 .project .ptop{ display:flex; justify-content:space-between; align-items:flex-start; }
-.project h3{ font-size:18px; font-family:'Inter',sans-serif; font-weight:700; }
+.project h3{ font-size:18px; font-family:'Geist',sans-serif; font-weight:700; }
 .project-links{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
-.project .status{ font-family:'IBM Plex Mono', monospace; font-size:10.5px; padding:3px 9px; border-radius:100px; border:1px solid var(--line-strong); color:var(--ink-soft); white-space:nowrap; }
+.project .status{ font-family:'Geist Mono', monospace; font-size:10.5px; padding:3px 9px; border-radius:100px; border:1px solid var(--line-strong); color:var(--ink-soft); white-space:nowrap; }
 .project-link{
   display:flex; align-items:center; justify-content:center;
   width:28px; height:28px; border-radius:50%;
@@ -110,21 +110,21 @@
 .project-link:hover{ border-color:var(--accent); color:var(--accent); background:rgba(143,186,199,0.08); }
 .project p{ color:var(--ink-soft); font-size:14px; margin-top:10px; }
 .tags{ display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; }
-.tag{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--accent); background:rgba(143,186,199,0.08); padding:4px 9px; border-radius:6px; }
+.tag{ font-family:'Geist Mono', monospace; font-size:11px; color:var(--accent); background:rgba(143,186,199,0.08); padding:4px 9px; border-radius:6px; }
 .tag:hover{ background:rgba(143,186,199,0.15); }
 
 /* ===== Hobby projects ===== */
 .hobby-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:32px; }
 .hobby{ border:1px solid var(--line); border-radius:10px; padding:18px; }
 .hobby:hover{ border-color:var(--ink-soft); background:rgba(255,255,255,0.02); }
-.hobby h4{ font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px; }
+.hobby h4{ font-family:'Geist Mono', monospace; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px; }
 .hobby p{ color:var(--ink-soft); font-size:13px; line-height:1.5; }
 .hobby .tags{ margin-top:10px; gap:4px; }
 .hobby .tag{ font-size:10px; padding:3px 7px; }
 
 /* ===== Skills cards ===== */
 .skill-cat-title{
-  font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft);
+  font-family:'Geist Mono', monospace; font-size:11.5px; color:var(--ink-soft);
   text-transform:uppercase; letter-spacing:.08em; margin-top:32px; margin-bottom:14px;
 }
 .skill-cat-title:first-of-type{ margin-top:36px; }
@@ -174,7 +174,7 @@
   color:var(--accent);
 }
 .contact-card-label{
-  font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft);
+  font-family:'Geist Mono', monospace; font-size:11px; color:var(--ink-soft);
   text-transform:uppercase; letter-spacing:.08em;
 }
 .contact-card-value{
