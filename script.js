@@ -1,6 +1,12 @@
 // ===== Config =====
 var LAST_UPDATED = "Jul 2026";
 
+// Fill the "Last updated" indicator in the navbar.
+(function () {
+  var el = document.querySelector('.update-date');
+  if (el) el.textContent = LAST_UPDATED;
+})();
+
 
 // ===== Scroll reveal =====
 (function () {
@@ -38,36 +44,36 @@ var LAST_UPDATED = "Jul 2026";
 })();
 
 
-// ===== Nav scroll-spy (text links) =====
+// ===== Nav scroll-spy (icon-based) =====
 (function () {
-  var nav = document.querySelector('.nav-links');
+  var nav = document.querySelector('.nav-icons');
   if (!nav) return;
 
-  var links = nav.querySelectorAll('a[href^="#"]');
+  var icons = nav.querySelectorAll('.nav-icon');
   var sections = [];
 
-  links.forEach(function (link) {
-    var id = link.getAttribute('href').replace('#', '');
-    var target = document.getElementById(id);
-    if (target) sections.push({ el: target, link: link });
+  icons.forEach(function (icon) {
+    var id = icon.getAttribute('href').replace('#', '');
+    var target = id === '' ? document.querySelector('.hero') : document.getElementById(id);
+    if (target) sections.push({ el: target, icon: icon });
   });
 
   if (!sections.length) return;
 
-  var activeLink = null;
+  var activeIcon = null;
 
-  function setActive(link) {
-    if (activeLink === link) return;
-    if (activeLink) activeLink.classList.remove('active');
-    link.classList.add('active');
-    activeLink = link;
+  function setActive(icon) {
+    if (activeIcon === icon) return;
+    if (activeIcon) activeIcon.classList.remove('active');
+    icon.classList.add('active');
+    activeIcon = icon;
   }
 
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
         var match = sections.find(function (s) { return s.el === entry.target; });
-        if (match) setActive(match.link);
+        if (match) setActive(match.icon);
       }
     });
   }, {
