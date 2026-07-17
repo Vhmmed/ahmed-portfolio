@@ -1,4 +1,4 @@
-@import url('tokens.css');
-@import url('base.css');
-@import url('components.css');
-@import url('sections.css');
+@import url('styles/tokens.css');
+@import url('styles/base.css');
+@import url('styles/components.css');
+@import url('styles/sections.css');
