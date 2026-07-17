@@ -70,7 +70,7 @@
       </a>
     </div>
     <div class="hero-actions">
-      <a href="#work" class="btn-primary">View my work</a>
+      <a href="#work" class="btn-primary">View my work <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       <a href="#connect" class="btn-ghost">Get in touch</a>
     </div>
   </div>
@@ -105,39 +105,48 @@
       <div class="eyebrow">experience</div>
       <h2>What I've been doing.</h2>
     </div>
-    <div class="exp-list">
-      <div class="exp-item">
-        <div class="exp-role">
-          <h4>Flutter UI Instructor</h4>
-          <div class="org">Microsoft Student Club · Obur Institute</div>
-          <div class="period">Oct 2025 — May 2026 · Part-time</div>
-        </div>
-        <div class="exp-desc">
-          <ul>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-head">
+            <div>
+              <h4>Flutter UI Instructor</h4>
+              <div class="org">Microsoft Student Club · Obur Institute</div>
+            </div>
+            <span class="period-badge">Oct 2025 — May 2026</span>
+          </div>
+          <ul class="timeline-list">
             <li>Designed and delivered a beginner Flutter training track covering Dart basics, widgets, and navigation</li>
             <li>Taught 10+ students hands-on UI development using Flutter and Material Design</li>
             <li>Created structured lesson plans and practical exercises for a 1-month curriculum</li>
           </ul>
         </div>
       </div>
-      <div class="exp-item">
-        <div class="exp-role">
-          <h4>Founder & Developer</h4>
-          <div class="org">Docara</div>
-          <div class="period">2025 — present</div>
-        </div>
-        <div class="exp-desc">
-          <p>Designed and built a medical appointment booking app from scratch — real-time clinic chat, live notifications, role-based dashboards, and <strong>row-level database policies</strong> rather than UI checks alone. Currently in MVP.</p>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-head">
+            <div>
+              <h4>Founder & Developer</h4>
+              <div class="org">Docara</div>
+            </div>
+            <span class="period-badge">2025 — present</span>
+          </div>
+          <p class="timeline-desc">Designed and built a medical appointment booking app from scratch — real-time clinic chat, live notifications, role-based dashboards, and <strong>row-level database policies</strong> rather than UI checks alone. Currently in MVP.</p>
         </div>
       </div>
-      <div class="exp-item">
-        <div class="exp-role">
-          <h4>Founder & Developer</h4>
-          <div class="org">DARI</div>
-          <div class="period">2025 — present</div>
-        </div>
-        <div class="exp-desc">
-          <p>Built a student housing rental platform for Egypt — <strong>Arabic-first design</strong>, listings, booking requests, and separate Student/Landlord onboarding flows. Formerly RentWise, now DARI.</p>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-head">
+            <div>
+              <h4>Founder & Developer</h4>
+              <div class="org">DARI</div>
+            </div>
+            <span class="period-badge">2025 — present</span>
+          </div>
+          <p class="timeline-desc">Built a student housing rental platform for Egypt — <strong>Arabic-first design</strong>, listings, booking requests, and separate Student/Landlord onboarding flows. Formerly RentWise, now DARI.</p>
         </div>
       </div>
     </div>
@@ -249,8 +258,8 @@
     </div>
 
     <!-- Also experienced with -->
-    <h3 class="skill-cat-title">Also experienced with</h3>
-    <div class="skill-pills">
+    <h3 class="skill-cat-title skill-cat-title--center">Also experienced with</h3>
+    <div class="skill-pills skill-pills--center">
       <span class="tag">Material Design 3</span>
       <span class="tag">Figma</span>
       <span class="tag">UI/UX Implementation</span>
@@ -275,36 +284,34 @@
     </div>
     <div class="projects">
       <div class="project">
-        <div class="ptop"><h3>Docara</h3><span class="status">MVP · active</span></div>
+        <div class="ptop"><h3>Docara</h3><div class="project-links"><span class="status">MVP · active</span><a href="https://github.com/Vhmmed" class="project-link" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div></div>
         <p>Medical appointment booking app connecting patients and doctors — real-time clinic chat, live notifications, and role-based dashboards, secured with row-level database policies rather than UI checks alone.</p>
         <div class="tags"><span class="tag">Flutter</span><span class="tag">Supabase</span><span class="tag">BLoC</span><span class="tag">Clean Architecture</span></div>
       </div>
       <div class="project">
-        <div class="ptop"><h3>DARI</h3><span class="status">MVP · active</span></div>
+        <div class="ptop"><h3>DARI</h3><div class="project-links"><span class="status">MVP · active</span><a href="https://github.com/Vhmmed" class="project-link" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div></div>
         <p>Student housing rental platform for Egypt, formerly RentWise — Arabic-first design, listings, booking requests, and separate Student/Landlord onboarding flows.</p>
         <div class="tags"><span class="tag">Flutter</span><span class="tag">Supabase</span><span class="tag">RTL Design</span></div>
       </div>
       <div class="project">
-        <div class="ptop"><h3>Voyage</h3><span class="status">graduation project</span></div>
+        <div class="ptop"><h3>Voyage</h3><div class="project-links"><span class="status">graduation project</span><a href="https://github.com/Vhmmed" class="project-link" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div></div>
         <p>Luxury travel booking app — refactored to a feature-based architecture and built out Search, Booking Confirmation, and My Bookings end to end.</p>
         <div class="tags"><span class="tag">Flutter</span><span class="tag">Feature-first</span></div>
       </div>
       <div class="project">
-        <div class="ptop"><h3>Eazy</h3><span class="status">shipped</span></div>
+        <div class="ptop"><h3>Eazy</h3><div class="project-links"><span class="status">shipped</span><a href="https://github.com/Vhmmed" class="project-link" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div></div>
         <p>Arabic-first English-learning app with a full custom backend — auth flow with OTP, standardized animated dialogs, feature-first refactor.</p>
         <div class="tags"><span class="tag">Flutter</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Firebase</span></div>
       </div>
       <div class="project">
-        <div class="ptop"><h3>Bookly App</h3><span class="status">built</span></div>
+        <div class="ptop"><h3>Bookly App</h3><div class="project-links"><span class="status">built</span><a href="https://github.com/Vhmmed" class="project-link" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div></div>
         <p>Flutter app for browsing books online, with search and filtering backed by pagination.</p>
         <div class="tags"><span class="tag">Flutter</span><span class="tag">BLoC (Cubit)</span><span class="tag">MVVM</span><span class="tag">REST API</span></div>
-        <!-- TODO: Ahmed to provide demo URL -->
       </div>
       <div class="project">
-        <div class="ptop"><h3>Shopping App</h3><span class="status">built</span></div>
+        <div class="ptop"><h3>Shopping App</h3><div class="project-links"><span class="status">built</span><a href="https://github.com/Vhmmed" class="project-link" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div></div>
         <p>Flutter e-commerce app with Firebase Auth, cart and checkout backed by real-time Firestore state, and full Arabic RTL support.</p>
         <div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">BLoC (Cubit)</span><span class="tag">Hive</span><span class="tag">RTL</span></div>
-        <!-- TODO: Ahmed to provide demo URL -->
       </div>
     </div>
   </div>
