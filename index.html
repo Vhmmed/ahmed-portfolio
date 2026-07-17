@@ -3,25 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahmed — Flutter Developer</title>
+<title>Ahmed</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
- 
+
 <header>
   <div class="nav">
     <div class="logo">Ahmed<span class="dot">.</span></div>
     <nav class="nav-links">
       <a href="#work">Work</a>
-      <a href="#case-study">Process</a>
+      <a href="#process">Process</a>
       <a href="#skills">Stack</a>
     </nav>
-    <a href="#contact" class="nav-cta">Contact</a>
+    <a href="#connect" class="nav-cta">Contact</a>
   </div>
 </header>
- 
+
+<!-- ===== Hero ===== -->
 <section class="hero">
   <div class="wrap">
     <div class="version-tag"><span class="live-dot"></span> currently shipping — v2.3</div>
@@ -29,18 +33,18 @@
     <p class="lede">Flutter developer building real products — Docara and DARI — one verified fix at a time. I'd rather find the bug myself than have you find it first.</p>
     <div class="hero-actions">
       <a href="#work" class="btn-primary">See the work →</a>
-      <a href="#case-study" class="btn-ghost">Read how I ship</a>
+      <a href="#process" class="btn-ghost">Read how I ship</a>
     </div>
   </div>
 </section>
- 
-<section id="about">
+
+<!-- ===== About ===== -->
+<section id="about" class="reveal">
   <div class="wrap about-grid">
     <div>
       <div class="eyebrow">whoami</div>
       <h2>A developer who verifies before he claims.</h2>
       <p>I'm a Computer Science student at <strong>Misr University for Science and Technology</strong>, graduating 2028, and a Flutter developer with about a year of hands-on experience building production apps — not tutorials.</p>
-      <p>I also teach Flutter to other students as an instructor for the <strong>Microsoft Student Club</strong> at MUST — explaining a concept clearly is the fastest way to find out if you actually understand it.</p>
       <p>Entrepreneurially minded: I'm not just building features for other people's products, I'm building my own — <strong>Docara</strong> and <strong>DARI</strong> are both original ideas I designed and built from the ground up.</p>
     </div>
     <div class="stat-list">
@@ -48,69 +52,82 @@
       <div class="stat-row"><span class="k">studying</span><span class="v">CS · MUST · class of 2028</span></div>
       <div class="stat-row"><span class="k">stack</span><span class="v">Flutter · BLoC · Clean Arch</span></div>
       <div class="stat-row"><span class="k">backend</span><span class="v">Supabase · Firebase</span></div>
-      <div class="stat-row"><span class="k">also teaches</span><span class="v">Flutter @ MSC, MUST</span></div>
     </div>
   </div>
 </section>
- 
-<section id="case-study">
+
+<!-- ===== Experience ===== -->
+<section id="experience" class="reveal">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">how I actually work</div>
-      <h2>A small fix, shown in full.</h2>
-      <p>Most portfolios show the finished screen. Here's the commit history behind one — a single appointment card in Docara, and the bug that almost shipped.</p>
+      <div class="eyebrow">experience</div>
+      <h2>What I've been doing.</h2>
     </div>
- 
-    <div class="commit-log">
-      <div class="commit">
-        <div class="commit-tag"><span class="v">v1.0</span> — design</div>
-        <h3>Designed a ticket-style appointment card</h3>
-        <p>Replaced a generic list-row card with a boarding-pass layout: a dashed divider with a circular notch cut into both edges, a rotated status stamp, and a decorative barcode — details that carry no functional weight but change how "confirmed" feels.</p>
-        <div class="ticket-mini">
-          <div class="row1"><span>AL SALAM MEDICAL</span><span>No. 014</span></div>
-          <div class="doc"><div class="av">NR</div><div><div class="name">Dr. Nadia Rushdy</div><div class="spec">Dermatology</div></div></div>
-          <div class="divider"></div>
-          <div class="foot"><span class="ok">Thu Jul 16 · 5:30 PM</span><span class="ok">CONFIRMED</span></div>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-role">
+          <h4>Flutter Instructor</h4>
+          <div class="org">Microsoft Student Club, MUST</div>
+          <div class="period">2025 — present</div>
+        </div>
+        <div class="exp-desc">
+          <p>Teaching Flutter to fellow students — explaining architecture decisions, reviewing code, and running hands-on sessions. Explaining a concept clearly is the fastest way to find out if you actually understand it.</p>
         </div>
       </div>
- 
-      <div class="commit">
-        <div class="commit-tag"><span class="v">v1.1</span> — wire to real data</div>
-        <h3>Connected it to the live Cubit, not mock data</h3>
-        <p>Required raw <span class="mono">flutter analyze</span> and <span class="mono">flutter test</span> output before accepting the implementation — a summary claiming "0 errors" isn't evidence, the terminal log is.</p>
-        <div class="diff-box">
-          <div class="neutral">$ flutter test</div>
-          <div class="add">+ 00:00 +6: All tests passed!</div>
+      <div class="exp-item">
+        <div class="exp-role">
+          <h4>Founder & Developer</h4>
+          <div class="org">Docara</div>
+          <div class="period">2025 — present</div>
+        </div>
+        <div class="exp-desc">
+          <p>Designed and built a medical appointment booking app from scratch — real-time clinic chat, live notifications, role-based dashboards, and <strong>row-level database policies</strong> rather than UI checks alone. Currently in MVP.</p>
         </div>
       </div>
- 
-      <div class="commit fix">
-        <div class="commit-tag"><span class="v">v1.2</span> — bug found on reuse</div>
-        <h3>Reusing the card on the home screen silently dropped the date</h3>
-        <p>Adding a "Join video call" button for the home-screen variant replaced the whole footer instead of extending it — the card rendered with no date or time at all. Caught by looking at the actual screen, not the diff.</p>
-        <div class="diff-box">
-          <div class="rm">- child: trailingAction ?? _defaultFooter(d)</div>
-          <div class="add">+ child: Column(children: [_defaultFooter(d), if (trailingAction != null) trailingAction])</div>
+      <div class="exp-item">
+        <div class="exp-role">
+          <h4>Founder & Developer</h4>
+          <div class="org">DARI</div>
+          <div class="period">2025 — present</div>
         </div>
-      </div>
- 
-      <div class="commit verify">
-        <div class="commit-tag"><span class="v">v1.3</span> — verified, not assumed</div>
-        <h3>Added a test that would have caught it the first time</h3>
-        <p>A new test asserts date, time, and the trailing action all render together — so this exact regression can't ship silently again.</p>
-        <div class="ticket-mini">
-          <div class="row1"><span>AL SALAM MEDICAL</span><span>No. 014</span></div>
-          <div class="doc"><div class="av">NR</div><div><div class="name">Dr. Nadia Rushdy</div><div class="spec">Dermatology</div></div></div>
-          <div class="divider"></div>
-          <div class="foot"><span class="ok">Thu Jul 16 · 5:30 PM</span><span class="ok">PENDING</span></div>
-          <div class="btn">Join video call</div>
+        <div class="exp-desc">
+          <p>Built a student housing rental platform for Egypt — <strong>Arabic-first design</strong>, listings, booking requests, and separate Student/Landlord onboarding flows. Formerly RentWise, now DARI.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
- 
-<section id="work">
+
+<!-- ===== Skills & Expertise ===== -->
+<section id="skills" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">stack</div>
+      <h2>What I actually reach for.</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4>Flutter / Dart</h4>
+        <ul><li>BLoC / Cubit</li><li>Clean Architecture</li><li>Hive (local storage)</li><li>Dio / REST APIs</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Backend</h4>
+        <ul><li>Supabase</li><li>Firebase</li><li>Row-level security</li><li>Realtime subscriptions</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Workflow</h4>
+        <ul><li>Git</li><li>AI-assisted dev, verified</li><li>Feature-first structure</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Also</h4>
+        <ul><li>AI fundamentals (HCIA-AI)</li><li>Teaching / mentoring</li><li>Product thinking</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Work ===== -->
+<section id="work" class="reveal">
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">selected work</div>
@@ -140,49 +157,137 @@
     </div>
   </div>
 </section>
- 
-<section id="skills">
+
+<!-- ===== Process ===== -->
+<section id="process" class="reveal">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">stack</div>
-      <h2>What I actually reach for.</h2>
+      <div class="eyebrow">how I actually work</div>
+      <h2>A small fix, shown in full.</h2>
+      <p>Most portfolios show the finished screen. Here's the commit history behind one — a single appointment card in Docara, and the bug that almost shipped.</p>
     </div>
-    <div class="skills-grid">
-      <div class="skill-col">
-        <h4>Flutter / Dart</h4>
-        <ul><li>BLoC / Cubit</li><li>Clean Architecture</li><li>Hive (local storage)</li><li>Dio / REST APIs</li></ul>
+
+    <div class="commit-log">
+      <div class="commit">
+        <div class="commit-tag"><span class="v">v1.0</span> — design</div>
+        <h3>Designed a ticket-style appointment card</h3>
+        <p>Replaced a generic list-row card with a boarding-pass layout: a dashed divider with a circular notch cut into both edges, a rotated status stamp, and a decorative barcode — details that carry no functional weight but change how "confirmed" feels.</p>
+        <div class="ticket-mini">
+          <div class="row1"><span>AL SALAM MEDICAL</span><span>No. 014</span></div>
+          <div class="doc"><div class="av">NR</div><div><div class="name">Dr. Nadia Rushdy</div><div class="spec">Dermatology</div></div></div>
+          <div class="divider"></div>
+          <div class="foot"><span class="ok">Thu Jul 16 · 5:30 PM</span><span class="ok">CONFIRMED</span></div>
+        </div>
       </div>
-      <div class="skill-col">
-        <h4>Backend</h4>
-        <ul><li>Supabase</li><li>Firebase</li><li>Row-level security</li><li>Realtime subscriptions</li></ul>
+
+      <div class="commit">
+        <div class="commit-tag"><span class="v">v1.1</span> — wire to real data</div>
+        <h3>Connected it to the live Cubit, not mock data</h3>
+        <p>Required raw <span class="mono">flutter analyze</span> and <span class="mono">flutter test</span> output before accepting the implementation — a summary claiming "0 errors" isn't evidence, the terminal log is.</p>
+        <div class="diff-box">
+          <div class="neutral">$ flutter test</div>
+          <div class="add">+ 00:00 +6: All tests passed!</div>
+        </div>
       </div>
-      <div class="skill-col">
-        <h4>Workflow</h4>
-        <ul><li>Git</li><li>AI-assisted dev, verified</li><li>Feature-first structure</li></ul>
+
+      <div class="commit fix">
+        <div class="commit-tag"><span class="v">v1.2</span> — bug found on reuse</div>
+        <h3>Reusing the card on the home screen silently dropped the date</h3>
+        <p>Adding a "Join video call" button for the home-screen variant replaced the whole footer instead of extending it — the card rendered with no date or time at all. Caught by looking at the actual screen, not the diff.</p>
+        <div class="diff-box">
+          <div class="rm">- child: trailingAction ?? _defaultFooter(d)</div>
+          <div class="add">+ child: Column(children: [_defaultFooter(d), if (trailingAction != null) trailingAction])</div>
+        </div>
+        <div class="ticket-mini" id="bug-demo">
+          <div class="row1"><span>AL SALAM MEDICAL</span><span>No. 014</span></div>
+          <div class="doc"><div class="av">NR</div><div><div class="name">Dr. Nadia Rushdy</div><div class="spec">Dermatology</div></div></div>
+          <div class="divider"></div>
+          <div class="foot"><span class="ok bug-date">Thu Jul 16 · 5:30 PM</span><span class="ok">CONFIRMED</span></div>
+          <button class="bug-toggle" id="bug-toggle" type="button">Simulate the bug</button>
+        </div>
       </div>
-      <div class="skill-col">
-        <h4>Also</h4>
-        <ul><li>AI fundamentals (HCIA-AI)</li><li>Teaching / mentoring</li><li>Product thinking</li></ul>
-      </div>
-    </div>
- 
-    <div class="certs">
-      <div class="cert">
-        <div><div class="name">HCIA-AI V4.0</div><div class="issuer">Huawei ICT Academy</div></div>
-        <span class="badge">certified</span>
-      </div>
-      <div class="cert">
-        <div><div class="name">Mobile Development</div><div class="issuer">Sprints × Microsoft</div></div>
-        <span class="badge">certified</span>
+
+      <div class="commit verify">
+        <div class="commit-tag"><span class="v">v1.3</span> — verified, not assumed</div>
+        <h3>Added a test that would have caught it the first time</h3>
+        <p>A new test asserts date, time, and the trailing action all render together — so this exact regression can't ship silently again.</p>
+        <div class="ticket-mini">
+          <div class="row1"><span>AL SALAM MEDICAL</span><span>No. 014</span></div>
+          <div class="doc"><div class="av">NR</div><div><div class="name">Dr. Nadia Rushdy</div><div class="spec">Dermatology</div></div></div>
+          <div class="divider"></div>
+          <div class="foot"><span class="ok">Thu Jul 16 · 5:30 PM</span><span class="ok">PENDING</span></div>
+          <div class="btn">Join video call</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
- 
-<section id="contact">
+
+<!-- ===== Education & Certifications ===== -->
+<section id="education" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">education & certifications</div>
+      <h2>Formal learning and credentials.</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-group">
+        <h4>Education</h4>
+        <div class="edu-card">
+          <div class="name">BSc Computer Science</div>
+          <div class="detail">Misr University for Science and Technology (MUST)</div>
+          <div class="detail" style="margin-top:2px;">Expected 2028</div>
+        </div>
+      </div>
+      <div class="edu-group">
+        <h4>Certifications</h4>
+        <div class="certs" style="margin-top:0;">
+          <div class="cert">
+            <div><div class="name">HCIA-AI V4.0</div><div class="issuer">Huawei ICT Academy</div></div>
+            <span class="badge">certified</span>
+          </div>
+          <div class="cert">
+            <div><div class="name">Mobile Development</div><div class="issuer">Sprints × Microsoft</div></div>
+            <span class="badge">certified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Hobby & Side Projects ===== -->
+<section id="hobbies" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">hobby & side projects</div>
+      <h2>Things I build for fun and learning.</h2>
+    </div>
+    <div class="hobby-grid">
+      <div class="hobby">
+        <h4>RFID Attendance System</h4>
+        <p>MFRC522/PN532 reader with DS3231 RTC, I2C LCD display, and ESP8266 — logs attendance to Google Sheets over HTTP.</p>
+        <div class="tags"><span class="tag">Arduino</span><span class="tag">ESP8266</span><span class="tag">RFID</span></div>
+      </div>
+      <div class="hobby">
+        <h4>Seven-Segment Counter</h4>
+        <p>Display counter with LED animation on Arduino — hardware-level timing and multiplexing.</p>
+        <div class="tags"><span class="tag">Arduino</span><span class="tag">Hardware</span></div>
+      </div>
+      <div class="hobby">
+        <h4>Hangery App</h4>
+        <p>Food delivery app project — debugged Dio/Laravel API integration (auth headers, expired tokens, 401 handling) and built the quantity-counter UX on the food card.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Laravel</span><span class="tag">Dio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Let's Connect ===== -->
+<section id="connect" class="reveal">
   <div class="wrap">
     <div class="contact">
-      <div class="eyebrow" style="justify-content:center;">get in touch</div>
+      <div class="eyebrow" style="justify-content:center;">let's connect</div>
       <h2>Building something? Let's talk.</h2>
       <p>Open to Flutter roles, internships, and collaborations.</p>
       <div class="contact-links">
@@ -190,13 +295,33 @@
         <a href="https://github.com/Vhmmed" class="btn-ghost">GitHub</a>
         <a href="https://www.linkedin.com/in/ahmedaaddel/" class="btn-ghost">LinkedIn</a>
       </div>
+      <!-- Formspree form — replace YOUR_FORM_ID with your real form ID after signing up at formspree.io -->
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-primary">Send message</button>
+        </div>
+        <div class="form-status" id="form-status"></div>
+      </form>
     </div>
   </div>
 </section>
- 
+
 <footer>
   <div class="wrap">v2.3 · built with Flutter in mind, written in HTML</div>
 </footer>
- 
+
+<script src="script.js"></script>
 </body>
 </html>
