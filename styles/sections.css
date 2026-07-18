@@ -154,27 +154,29 @@
   border-radius:2px; margin:12px auto 0;
 }
 
-/* ===== Experience — Timeline ===== */
+/* ===== Timeline (left / right zigzag) ===== */
 .timeline{
   margin-top:36px; position:relative;
-  padding-left:28px;
+  padding:0;
 }
+/* centered vertical line */
 .timeline::before{
-  content:""; position:absolute; left:5px; top:8px; bottom:8px;
+  content:""; position:absolute;
+  left:50%; top:8px; bottom:8px;
   width:2px; background:var(--line-strong);
+  transform:translateX(-50%);
 }
-.timeline-item{ position:relative; margin-bottom:20px; }
+/* item = flex row; card alternates side */
+.timeline-item{
+  display:flex; align-items:flex-start;
+  position:relative; margin-bottom:24px;
+}
 .timeline-item:last-child{ margin-bottom:0; }
-.timeline-node{
-  position:absolute; left:-28px; top:22px;
-  width:12px; height:12px; border-radius:50%;
-  background:var(--accent); border:3px solid var(--bg);
-  z-index:1;
-  display:flex; align-items:center; justify-content:center;
-}
-.timeline-node svg{ display:none; }
-.timeline-node--edu{ background:var(--accent); }
+.timeline-item:nth-child(odd){ justify-content:flex-start; }
+.timeline-item:nth-child(even){ justify-content:flex-end; }
+/* card — 48 % width so left / right never collide */
 .timeline-card{
+  width:48%; position:relative;
   background:var(--surface); border:1px solid var(--line); border-radius:14px;
   padding:24px; border-left:3px solid var(--accent);
 }
@@ -183,6 +185,28 @@
   box-shadow:0 4px 24px rgba(143,186,199,0.1), 0 1px 4px rgba(0,0,0,0.2);
   transform:translateX(4px);
 }
+/* short horizontal connector from card edge → centred line */
+.timeline-item:nth-child(odd) .timeline-card::after{
+  content:""; position:absolute;
+  right:-2%; top:27px; width:2%; height:2px;
+  background:var(--line-strong);
+}
+.timeline-item:nth-child(even) .timeline-card::after{
+  content:""; position:absolute;
+  left:-2%; top:27px; width:2%; height:2px;
+  background:var(--line-strong);
+}
+/* node dot — always on the centred line */
+.timeline-node{
+  position:absolute; left:50%; top:22px;
+  transform:translateX(-50%);
+  width:12px; height:12px; border-radius:50%;
+  background:var(--accent); border:3px solid var(--bg);
+  z-index:2;
+  display:flex; align-items:center; justify-content:center;
+}
+.timeline-node svg{ display:none; }
+.timeline-node--edu{ background:var(--accent); }
 .timeline-card-header{ display:flex; flex-direction:column; gap:6px; }
 .timeline-date-badge{
   display:inline-flex; align-items:center; gap:5px;
@@ -210,6 +234,46 @@
   position:relative; padding-left:16px; color:var(--ink-soft); font-size:14.5px; line-height:1.5;
 }
 .timeline-list li::before{ content:"·"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+
+/* ===== Timeline — single-column variant (Education) ===== */
+.timeline--single{ padding-left:40px; }
+/* left-pinned vertical line */
+.timeline--single::before{
+  left:19px; top:8px; bottom:8px;
+  width:2px; background:var(--line-strong);
+  transform:none;
+}
+/* single-column: all items stack left-aligned */
+.timeline--single .timeline-item{
+  display:block; position:relative; margin-bottom:28px;
+}
+.timeline--single .timeline-item:last-child{ margin-bottom:0; }
+/* large icon-badge node */
+.timeline--single .timeline-node{
+  position:absolute; left:-40px; top:0;
+  width:60px; height:60px; border-radius:50%;
+  background:var(--surface); border:1px solid var(--line-strong);
+  z-index:2; transform:none;
+  display:flex; align-items:center; justify-content:center;
+}
+.timeline--single .timeline-node svg{ display:block; color:var(--accent); }
+/* card — full width, no connector */
+.timeline--single .timeline-card{
+  width:100%; position:static;
+  border-left:3px solid var(--accent);
+}
+.timeline--single .timeline-card::after{ display:none; }
+/* card content layout */
+.timeline--single .edu-degree{ font-size:16px; font-weight:700; color:var(--ink); }
+.timeline--single .edu-field{ font-size:14px; color:var(--ink-soft); margin-top:2px; }
+.timeline--single .edu-meta{
+  display:flex; align-items:center; gap:5px;
+  font-size:13px; color:var(--ink-soft); margin-top:10px;
+  font-family:'Geist Mono', monospace;
+}
+.timeline--single .edu-meta svg{ flex-shrink:0; color:var(--ink-soft); }
+.timeline--single .edu-meta strong{ color:var(--ink); font-weight:600; }
+.timeline--single .edu-desc{ color:var(--ink-soft); font-size:14.5px; margin-top:14px; line-height:1.6; }
 
 /* ===== Education & Certifications ===== */
 .edu-subsection{ margin-top:40px; }
@@ -291,8 +355,17 @@ section[id]{ scroll-margin-top:62px; }
   .last-updated{ font-size:10px; }
   .hero{ padding:80px 0 60px; }
   .timeline{ padding-left:22px; }
-  .timeline::before{ left:4px; }
-  .timeline-node{ left:-22px; top:20px; width:10px; height:10px; }
+  .timeline::before{ left:4px; transform:none; }
+  .timeline-item{ display:block; }
+  .timeline-item:nth-child(odd),
+  .timeline-item:nth-child(even){ justify-content:flex-start; }
+  .timeline-card{ width:100%; }
+  .timeline-card::after{ display:none; }
+  .timeline-node{ left:-22px; top:20px; transform:none; width:10px; height:10px; }
+  .timeline--single{ padding-left:32px; }
+  .timeline--single::before{ left:14px; }
+  .timeline--single .timeline-node{ left:-32px; width:48px; height:48px; }
+  .timeline--single .timeline-node svg{ width:18px; height:18px; }
   .footer-inner{ flex-direction:column; text-align:center; }
   .certs-grid{ grid-template-columns:1fr; }
 }
