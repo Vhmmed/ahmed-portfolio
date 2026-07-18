@@ -154,6 +154,27 @@
   border-radius:2px; margin:12px auto 0;
 }
 
+/*
+ * TIMELINE COMPONENTS — Two distinct patterns exist here:
+ *
+ * 1. Alternating left/right zigzag (Experience)
+ *    Base class: .timeline
+ *    Items alternate sides via :nth-child(odd/even) justify-content.
+ *    Line is drawn per-item via .timeline-item:not(:last-child)::before
+ *    centered at left:50%. Cards are width:48%.
+ *    Node dots are 12px, positioned at left:50%.
+ *
+ * 2. Single-column with icon badges (Education)
+ *    Modifier class: .timeline--single (applied alongside .timeline)
+ *    All items stack left-aligned. Line runs through every item
+ *    (::before on .timeline-item, not :not(:last-child)).
+ *    Nodes are 60px icon badges at left:-76px with padding-left:76px.
+ *    Card content uses .edu-degree, .edu-meta (not .timeline-card-header).
+ *
+ * WARNING: Changes to .timeline base rules WILL affect both variants.
+ * Always test both Experience and Education sections after editing.
+ */
+
 /* ===== Timeline (left / right zigzag) ===== */
 .timeline{
   margin-top:36px; position:relative;
@@ -259,7 +280,6 @@
 .timeline--single .timeline-card::after{ display:none; }
 /* card content layout */
 .timeline--single .edu-degree{ font-size:16px; font-weight:700; color:var(--ink); }
-.timeline--single .edu-field{ font-size:14px; color:var(--ink-soft); margin-top:2px; }
 .timeline--single .edu-meta{
   display:flex; align-items:center; gap:5px;
   font-size:13px; color:var(--ink-soft); margin-top:10px;
@@ -267,7 +287,6 @@
 }
 .timeline--single .edu-meta svg{ flex-shrink:0; color:var(--ink-soft); }
 .timeline--single .edu-meta strong{ color:var(--ink); font-weight:600; }
-.timeline--single .edu-desc{ color:var(--ink-soft); font-size:14.5px; margin-top:14px; line-height:1.6; }
 
 /* ===== Education & Certifications ===== */
 .edu-subsection{ margin-top:40px; }
@@ -335,7 +354,7 @@ footer{ border-top:1px solid var(--line); padding:32px 0; }
 .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
 .footer-meta{ font-family:'Geist Mono', monospace; font-size:12px; color:var(--ink-soft); }
 
-/* Scroll offset for fixed header — must match .nav-inner height (56px) */
+/* Scroll offset for fixed header — must clear .nav-inner height (80px) */
 section[id]{ scroll-margin-top:62px; }
 
 @media (max-width: 880px){

@@ -23,14 +23,6 @@
 }
 .version-tag .live-dot{ width:6px; height:6px; border-radius:50%; background:var(--add); box-shadow:0 0 0 3px rgba(95,184,138,0.18); }
 
-/* ===== Stat list ===== */
-.stat-list{ border:1px solid var(--line); border-radius:14px; overflow:hidden; }
-.stat-row{ display:flex; justify-content:space-between; padding:14px 20px; border-bottom:1px solid var(--line); font-size:14px; }
-.stat-row:last-child{ border-bottom:none; }
-.stat-row:hover{ background:rgba(255,255,255,0.02); }
-.stat-row .k{ color:var(--ink-soft); }
-.stat-row .v{ font-family:'Geist Mono', monospace; color:var(--ink); text-align:right; }
-
 /* ===== Section head ===== */
 .section-head{ max-width:640px; margin:0 auto; text-align:center; }
 .section-head .eyebrow{ justify-content:center; }

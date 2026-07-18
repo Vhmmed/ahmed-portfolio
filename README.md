@@ -18,22 +18,35 @@ open index.html
 ahmed-portfolio/
 ├── index.html               # page content
 ├── styles.css               # imports the 4 files below (what index.html links)
-├── script.js                # scroll-reveal, bug demo, contact form
+├── script.js                # scroll-reveal, nav scroll-spy, bug demo
 ├── assets/
-│   └── icons/               # favicon files (drop in your PNGs here)
+│   └── icons/               # favicons (favicon.svg) + project images
 ├── styles/
-│   ├── tokens.css           # CSS variables: colors, type, spacing
-│   ├── base.css             # resets, body, typography defaults
-│   ├── components.css       # buttons, tags, cards, ticket-mini, commit-log
-│   └── sections.css         # layout for hero/about/work/skills/etc.
+│   ├── tokens.css           # CSS custom properties: colors only
+│   ├── base.css             # resets, body typography (Geist Sans), transitions
+│   ├── components.css       # buttons, version-tag, commit-log, ticket-mini, skill cards, contact cards
+│   └── sections.css         # layout for header, hero, about, timelines, work, process, certs, hobbies, footer
 ├── README.md
 └── .gitignore
 ```
 
+## Fonts
+
+Geist Sans (headings + body) and Geist Mono (monospace/eyebrows) loaded via Google Fonts.
+
+## Key components
+
+- **Nav dock**: Fixed icon-based pill dock with `data-tip` tooltips + scroll-spy
+- **Experience timeline**: Alternating left/right zigzag (`.timeline` base class)
+- **Education timeline**: Single-column with 60px icon-badge nodes (`.timeline--single` modifier)
+- **Certifications grid**: 3-column card grid with "Coming soon" placeholders
+- **Contact cards**: Email, GitHub, LinkedIn hoverable cards (no Formspree)
+- **Process section**: Commit-log style showing a real bug-fix story
+
 ## Before going live
 
-1. **Favicon**: Drop your `favicon-32.png`, `favicon-180.png`, and `favicon-512.png` into `assets/icons/`.
-2. **Contact form**: Sign up at [formspree.io](https://formspree.io), create a form, and replace `YOUR_FORM_ID` in `index.html` with your real form ID.
+1. **Favicon**: The site uses `assets/icons/favicon.svg`. Add PNG fallbacks (`favicon-32.png`, `favicon-180.png`) if needed.
+2. **Certificate links**: Replace `href="#"` on `.cert-card-link--pending` spans with real verification URLs.
 3. **Redeploy**: Push to your GitHub repo — GitHub Pages will rebuild automatically.
 
 ## Publishing (GitHub Pages)
