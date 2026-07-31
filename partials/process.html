@@ -1,0 +1,134 @@
+
+    <!-- ===== Process ===== -->
+    <section id="process" class="reveal" aria-label="Development process">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">how I actually work</div>
+          <h2>A small fix, shown in full.</h2>
+          <p>
+            Most portfolios show the finished screen. Here's the commit history
+            behind one — a single appointment card in Docara, and the bug that
+            almost shipped.
+          </p>
+        </div>
+
+        <div class="commit-log" role="list" aria-label="Commit history">
+          <div class="commit" role="listitem">
+            <div class="commit-tag"><span class="v">v1.0</span> — design</div>
+            <h3>Designed a ticket-style appointment card</h3>
+            <p>
+              Replaced a generic list-row card with a boarding-pass layout: a
+              dashed divider with a circular notch, a rotated status stamp, and
+              a decorative barcode.
+            </p>
+            <div class="ticket-mini">
+              <div class="row1">
+                <span>AL SALAM MEDICAL</span><span>No. 014</span>
+              </div>
+              <div class="doc">
+                <div class="av" aria-hidden="true">NR</div>
+                <div>
+                  <div class="name">Dr. Nadia Rushdy</div>
+                  <div class="spec">Dermatology</div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="foot">
+                <span class="ok">Thu Jul 16 · 5:30 PM</span
+                ><span class="ok">CONFIRMED</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="commit" role="listitem">
+            <div class="commit-tag">
+              <span class="v">v1.1</span> — wire to real data
+            </div>
+            <h3>Connected it to the live Cubit, not mock data</h3>
+            <p>
+              Required raw <span class="mono">flutter analyze</span> and
+              <span class="mono">flutter test</span> output before accepting the
+              implementation.
+            </p>
+            <div class="diff-box">
+              <div class="neutral">$ flutter test</div>
+              <div class="add">+ 00:00 +6: All tests passed!</div>
+            </div>
+          </div>
+
+          <div class="commit fix" role="listitem">
+            <div class="commit-tag">
+              <span class="v">v1.2</span> — bug found on reuse
+            </div>
+            <h3>
+              Reusing the card on the home screen silently dropped the date
+            </h3>
+            <p>
+              Adding a "Join video call" button replaced the whole footer
+              instead of extending it — the card rendered with no date at all.
+            </p>
+            <div class="diff-box">
+              <div class="rm">- child: trailingAction ?? _defaultFooter(d)</div>
+              <div class="add">
+                + child: Column(children: [_defaultFooter(d), if (trailingAction
+                != null) trailingAction])
+              </div>
+            </div>
+            <div class="ticket-mini" id="bug-demo">
+              <div class="row1">
+                <span>AL SALAM MEDICAL</span><span>No. 014</span>
+              </div>
+              <div class="doc">
+                <div class="av" aria-hidden="true">NR</div>
+                <div>
+                  <div class="name">Dr. Nadia Rushdy</div>
+                  <div class="spec">Dermatology</div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="foot">
+                <span class="ok bug-date">Thu Jul 16 · 5:30 PM</span
+                ><span class="ok">CONFIRMED</span>
+              </div>
+              <button
+                class="bug-toggle"
+                id="bug-toggle"
+                type="button"
+                aria-label="Toggle bug demonstration"
+              >
+                Simulate the bug
+              </button>
+            </div>
+          </div>
+
+          <div class="commit verify" role="listitem">
+            <div class="commit-tag">
+              <span class="v">v1.3</span> — verified, not assumed
+            </div>
+            <h3>Added a test that would have caught it the first time</h3>
+            <p>
+              A new test asserts date, time, and the trailing action all render
+              together — so this regression can't ship silently again.
+            </p>
+            <div class="ticket-mini">
+              <div class="row1">
+                <span>AL SALAM MEDICAL</span><span>No. 014</span>
+              </div>
+              <div class="doc">
+                <div class="av" aria-hidden="true">NR</div>
+                <div>
+                  <div class="name">Dr. Nadia Rushdy</div>
+                  <div class="spec">Dermatology</div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="foot">
+                <span class="ok">Thu Jul 16 · 5:30 PM</span
+                ><span class="ok">PENDING</span>
+              </div>
+              <div class="btn">Join video call</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

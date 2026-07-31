@@ -1,4 +1,5 @@
 :root{
+  color-scheme:dark;
   --bg:#0B0E11;
   --bg-2:#0F1317;
   --surface:#151A1F;
@@ -9,4 +10,25 @@
   --remove:#C97064;
   --line:#242B31;
   --line-strong:#333C43;
+}
+
+/*
+ * Light theme — a small derived palette.
+ * Reuses the 3 brand hues (accent/add/remove) darkened for contrast on light
+ * backgrounds; neutrals are warm off-whites / near-blacks in the same family.
+ * Toggled via [data-theme="light"] set by the theme button (persisted in
+ * localStorage) and applied early by an inline snippet in the <head>.
+ */
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F2F0EA;
+  --bg-2:#E9E6DE;
+  --surface:#FAF9F5;
+  --ink:#131619;
+  --ink-soft:#5A6068;
+  --accent:#5E8C9E;
+  --add:#3E8F68;
+  --remove:#B4534A;
+  --line:#DAD7CF;
+  --line-strong:#C6C1B7;
 }

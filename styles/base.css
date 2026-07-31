@@ -24,14 +24,15 @@ a, button, input, textarea, .project, .skill-card, .hobby, .commit,
   transition:all .25s cubic-bezier(.4,0,.2,1);
 }
 
-/* Scroll reveal */
+/* Scroll reveal — stagger via --d (e.g. --d:.08s) set per element */
 .reveal{
-  opacity:0; transform:translateY(16px);
-  transition:opacity .6s cubic-bezier(.25,.1,.25,1), transform .6s cubic-bezier(.25,.1,.25,1);
+  opacity:0; transform:translateY(24px);
+  transition:opacity .6s cubic-bezier(.25,.1,.25,1) var(--d,0s), transform .6s cubic-bezier(.25,.1,.25,1) var(--d,0s);
 }
 .reveal.visible{ opacity:1; transform:translateY(0); }
 @media (prefers-reduced-motion:reduce){
   .reveal{ opacity:1; transform:none; transition:none; }
   a, button, input, textarea, .project, .skill-card, .hobby, .commit,
   .timeline-card, .tag{ transition:none; }
+  .projects .project{ transition:none; }
 }
