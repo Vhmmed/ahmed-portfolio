@@ -32,19 +32,23 @@ a, button, input, textarea, .project, .skill-chip, .hobby, .commit,
 .reveal.visible{ opacity:1; transform:translateY(0); }
 
 /*
- * Theme-switch transition.
- * Gated by .theme-switching (added to <html> in script.js during the toggle
- * and removed ~300ms later), so it only animates themed properties while a
- * switch happens — it never permanently overrides element transitions and
- * includes opacity/transform so mid-flight reveal animations keep working.
+ * Theme switch — View Transitions API.
+ * The toggle (script.js) calls document.startViewTransition() and flips
+ * data-theme inside the callback. The browser snapshots the page once in each
+ * theme and cross-fades the two frames on the compositor, so the switch never
+ * repaints the page per-frame — which was the measured bottleneck of the old
+ * CSS-wide transition (full-document style recalc + repaint every frame).
+ * Snapshotting also bakes the navbar's backdrop-blur in, so it cross-fades
+ * smoothly instead of recomputing the blur per frame.
+ *
+ * Browsers without startViewTransition fall back to an instant swap (JS), and
+ * reduced-motion users skip the animation entirely (also guarded in JS).
+ * The theme toggle's sun/moon icon cross-fade is independent (sections.css).
  */
-html.theme-switching,
-html.theme-switching *,
-html.theme-switching *::before,
-html.theme-switching *::after{
-  transition-property:background-color, color, border-color, box-shadow, fill, stroke, opacity, transform !important;
-  transition-duration:300ms !important;
-  transition-timing-function:cubic-bezier(.4,0,.2,1) !important;
+::view-transition-old(root),
+::view-transition-new(root){
+  animation-duration:250ms;
+  animation-timing-function:cubic-bezier(.25,.1,.25,1);
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -52,8 +56,6 @@ html.theme-switching *::after{
   a, button, input, textarea, .project, .skill-chip, .hobby, .commit,
   .timeline-card, .tag{ transition:none; }
   .projects .project{ transition:none; }
-  html.theme-switching,
-  html.theme-switching *,
-  html.theme-switching *::before,
-  html.theme-switching *::after{ transition:none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root){ animation:none; }
 }

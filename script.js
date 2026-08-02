@@ -75,10 +75,15 @@ function runSteps(n, stepFn, delay, onDone) {
 // ===== Theme toggle (dark/light) =====
 // Default is dark. A small inline snippet in the <head> applies a stored
 // theme before first paint; this script owns the button + persistence.
+// The switch runs through document.startViewTransition(), which snapshots the
+// page once in each theme and cross-fades on the compositor (styles/base.css
+// sets the duration). That avoids repainting the whole page per frame — the
+// measured bottleneck of the previous CSS-wide transition. Reduced-motion
+// users and browsers without the API get an instant swap.
 (function () {
   var root = document.documentElement;
   var btn = document.getElementById('theme-toggle');
-  var themeTimer = null;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function setTheme(mode, persist) {
     root.dataset.theme = mode;
@@ -97,12 +102,14 @@ function runSteps(n, stepFn, delay, onDone) {
     btn.setAttribute('aria-pressed', String(isLight));
     btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
     btn.addEventListener('click', function () {
-      root.classList.add('theme-switching');
-      setTheme(root.dataset.theme === 'light' ? 'dark' : 'light', true);
-      window.clearTimeout(themeTimer);
-      themeTimer = window.setTimeout(function () {
-        root.classList.remove('theme-switching');
-      }, 320);
+      var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      if (reduceMotion || typeof document.startViewTransition !== 'function') {
+        setTheme(next, true);
+        return;
+      }
+      document.startViewTransition(function () {
+        setTheme(next, true);
+      });
     });
   }
 })();
