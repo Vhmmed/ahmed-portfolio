@@ -57,6 +57,29 @@ function runSteps(n, stepFn, delay, onDone) {
     }
   }
 
+  // Tear the splash out synchronously (no fade) and finish the boot sequence.
+  // Used when the page is frozen into the back/forward cache or restored from
+  // it while the overlay is still mounted — the fullscreen .splash would
+  // otherwise survive the freeze and cover the page on restore, which reads as
+  // a blank/unstyled page after pressing the browser Back button.
+  function finishImmediately() {
+    if (window.__bootDone && !splash.parentNode) return;
+    window.__bootDone = true;
+    try { window.dispatchEvent(new Event('site:booted')); } catch (e) {}
+    if (splash.parentNode) splash.parentNode.removeChild(splash);
+  }
+
+  // pagehide: drop the overlay before the page is cached so the frozen
+  // snapshot is clean. pageshow: if a stale snapshot still carries the overlay
+  // (older browsers / evictions), remove it on restore so the page is never
+  // left covered. Both events are bfcache-safe (unlike unload/beforeunload).
+  window.addEventListener('pagehide', function (event) {
+    if (event.persisted) finishImmediately();
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) finishImmediately();
+  });
+
   // Failsafe — never leave the page covered, never stall hero effects.
   window.setTimeout(function () {
     if (window.__bootDone) return;
@@ -72,6 +95,16 @@ function runSteps(n, stepFn, delay, onDone) {
 })();
 
 
+// ===== Back/forward cache: refresh scroll-derived UI on restore =====
+// The scroll progress bar, scroll-spy and to-top button all derive from the
+// scroll position through window scroll listeners. A bfcache restore keeps
+// those listeners mounted but does not re-fire them on its own, so nudge them
+// once so the restored chrome matches the restored scroll offset.
+window.addEventListener('pageshow', function (event) {
+  if (event.persisted) window.dispatchEvent(new Event('scroll'));
+});
+
+
 // ===== Theme toggle (dark/light) =====
 // Default is dark. A small inline snippet in the <head> applies a stored
 // theme before first paint; this script owns the button + persistence.
@@ -84,34 +117,60 @@ function runSteps(n, stepFn, delay, onDone) {
   var root = document.documentElement;
   var btn = document.getElementById('theme-toggle');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var activeTransition = null;
 
   function setTheme(mode, persist) {
     root.dataset.theme = mode;
-    var isLight = mode === 'light';
-    if (btn) {
-      btn.setAttribute('aria-pressed', String(isLight));
-      btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
-    }
+    syncButton();
     if (persist) {
       try { localStorage.setItem('ahmed-theme', mode); } catch (e) {}
     }
   }
 
-  if (btn) {
+  function syncButton() {
+    if (!btn) return;
     var isLight = root.dataset.theme === 'light';
     btn.setAttribute('aria-pressed', String(isLight));
     btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+
+  // A bfcache restore keeps the DOM exactly as it was frozen, so JS-set state
+  // can be stale; re-sync the toggle's ARIA from the actual data-theme.
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) syncButton();
+  });
+
+  if (btn) {
+    syncButton();
     btn.addEventListener('click', function () {
+      if (activeTransition) return; // already cross-fading
       var next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      if (reduceMotion || typeof document.startViewTransition !== 'function') {
+      if (reduceMotion || typeof document.startViewTransition !== 'function' ||
+          document.visibilityState !== 'visible') {
         setTheme(next, true);
         return;
       }
-      document.startViewTransition(function () {
+      activeTransition = document.startViewTransition(function () {
         setTheme(next, true);
+      });
+      Promise.resolve(activeTransition.finished).then(function () {
+        activeTransition = null;
+      }, function () {
+        activeTransition = null;
       });
     });
   }
+
+  // Never let a view transition be frozen mid-flight into the back/forward
+  // cache. Skipping it on pagehide keeps the cached snapshot free of
+  // ::view-transition state instead of relying on the browser to clean up on
+  // restore.
+  window.addEventListener('pagehide', function () {
+    if (activeTransition) {
+      try { activeTransition.skipTransition(); } catch (e) {}
+      activeTransition = null;
+    }
+  });
 })();
 
 
