@@ -153,6 +153,60 @@ html.theme-switching *::after{
   transform: translate(2px, -2px);
 }
 
+/* ===== Scroll-to-top button =====
+   Floating bottom-right control revealed once the hero has fully scrolled past
+   (script.js toggles .is-visible). Same circular surface + accent hover as the
+   theme toggle; fade+scale reveal. Hidden via visibility/pointer-events so it
+   is never focusable or clickable while off-screen. Reduced-motion users get
+   an instant appear/disappear (the override below beats the base transition). */
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+  opacity: 0;
+  transform: scale(0.8);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
+    visibility 0s linear 0.25s;
+}
+.to-top.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.to-top:hover,
+.to-top:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(143, 186, 199, 0.12);
+}
+.to-top:focus-visible {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .to-top,
+  .to-top.is-visible {
+    transition: none;
+  }
+}
+
 /* ===== Version tag ===== */
 .version-tag {
   display: inline-flex;

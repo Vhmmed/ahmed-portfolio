@@ -1,13 +1,3 @@
-// ===== Config =====
-var LAST_UPDATED = "Jul 2026";
-
-// Fill the "Last updated" indicator in the navbar.
-(function () {
-  var el = document.querySelector('.update-date');
-  if (el) el.textContent = LAST_UPDATED;
-})();
-
-
 // ===== Shared helpers =====
 // damp(): easing for rAF loops. Used by the hero parallax/grid-glow and the
 // custom cursor ring (one loop pattern, not duplicated). Damping per frame;
@@ -243,14 +233,24 @@ function runSteps(n, stepFn, delay, onDone) {
   function update() {
     ticking = false;
     var current = null;
-    // Sub-pixel layouts (height:auto lazy images) can land a section's top a
-    // fraction of a pixel above/below the line after scroll-margin alignment,
-    // so "reached the line" allows a 1px epsilon rather than a strict <= 0.
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].el.getBoundingClientRect().top - NAV_LINE <= 1) {
-        current = sections[i].id; // top has reached the line — it's current
-      } else {
-        break; // document order — first section still below the line
+    // Last-section fallback: Contact sits right above the footer, so on tall
+    // viewports there is no scroll room left to push its top above the nav
+    // line — its link would never activate and the section above it would
+    // keep the highlight. Treat being within NAV_LINE of the document's
+    // bottom as "the last section is current" so the bottom always resolves.
+    var docH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    if (window.innerHeight + window.scrollY >= docH - NAV_LINE) {
+      current = sections[sections.length - 1].id;
+    } else {
+      // Sub-pixel layouts (height:auto lazy images) can land a section's top a
+      // fraction of a pixel above/below the line after scroll-margin alignment,
+      // so "reached the line" allows a 1px epsilon rather than a strict <= 0.
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].el.getBoundingClientRect().top - NAV_LINE <= 1) {
+          current = sections[i].id; // top has reached the line — it's current
+        } else {
+          break; // document order — first section still below the line
+        }
       }
     }
     setActive(current); // null → still in the Hero → clear everything
@@ -265,6 +265,48 @@ function runSteps(n, stepFn, delay, onDone) {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   window.addEventListener('load', onScroll); // re-eval after images settle
+  update();
+})();
+
+
+// ===== Scroll-to-hero button =====
+// Floating bottom-right control that appears once the hero has fully scrolled
+// past and smooth-scrolls back to the top on click. Visibility is driven by the
+// hero's own geometry (never a pixel threshold), so it can't desync from
+// layout. Reduced-motion users still get the button — it's a control, not
+// decoration — but an instant jump instead of a smooth scroll; the fade/scale
+// reveal is disabled for them in CSS. The nav-brand logo keeps its own
+// click-to-top behaviour; this is purely additive.
+(function () {
+  var btn = document.getElementById('to-top');
+  var hero = document.querySelector('.hero');
+  if (!btn || !hero) return;
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var shown = false;
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var past = hero.getBoundingClientRect().bottom <= 0;
+    if (past !== shown) {
+      shown = past;
+      btn.classList.toggle('is-visible', shown);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+  });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   update();
 })();
 

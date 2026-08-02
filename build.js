@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execSync } = require('child_process');
 
 const ROOT = __dirname;
 const TEMPLATE = path.join(ROOT, 'index.template.html');
@@ -26,6 +27,24 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
+// "Last updated" stamp injected into the footer + nav markers (<!-- BUILD_DATE -->).
+// Prefers the latest git commit's date — that's when the site content last
+// changed, which is what "last updated" means — and falls back to the moment
+// the build runs, so a build outside a git checkout still gets a fresh date.
+function lastUpdate() {
+  try {
+    const out = execSync('git log -1 --format=%cI', {
+      cwd: ROOT,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).toString().trim();
+    const d = new Date(out);
+    if (!isNaN(d.getTime())) {
+      return d.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+    }
+  } catch (e) {}
+  return new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
+}
+
 // ---- Build index.html ----
 let result = fs.readFileSync(TEMPLATE, 'utf8');
 const included = [];
@@ -45,6 +64,8 @@ for (const name of PARTIAL_NAMES) {
   result = result.replace(marker, content);
   included.push(name);
 }
+
+result = result.replace(/<!-- BUILD_DATE -->/g, lastUpdate());
 
 if (!result.endsWith('\n')) result += '\n';
 fs.writeFileSync(OUTPUT, result, 'utf8');
@@ -155,6 +176,8 @@ projects.forEach((p, i) => {
   if (!p.heroImage) {
     page = page.replace('<section class="pp-hero"', '<section class="pp-hero pp-hero-noplaceholder"');
   }
+
+  page = page.replace(/<!-- BUILD_DATE -->/g, lastUpdate());
 
   if (!page.endsWith('\n')) page += '\n';
   fs.writeFileSync(path.join(PROJECTS_OUT, `${p.slug}.html`), page, 'utf8');
