@@ -105,6 +105,26 @@ window.addEventListener('pageshow', function (event) {
 });
 
 
+// ===== Safari page-cache restore integrity =====
+// Safari's back/forward cache can restore a page whose stylesheet never
+// re-applied, leaving it rendered with pure UA defaults (Times font, white
+// background, underlined links) — as if the CSS file never loaded. Chrome and
+// Firefox restore the styled snapshot correctly, which is why this only shows
+// up in Safari. pageshow(persisted) is the first reliable hook after a restore;
+// if the computed styles say the page is unstyled, force a clean reload. The
+// inline <head> snippet re-applies the stored theme pre-paint and boot-shown
+// keeps the splash off, so the reload never replays the boot sequence.
+window.addEventListener('pageshow', function (event) {
+  if (!event.persisted) return;
+  var bg = getComputedStyle(document.body).backgroundColor;
+  var font = getComputedStyle(document.body).fontFamily;
+  if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)' ||
+      !/sans-serif|Geist/i.test(font)) {
+    window.location.reload();
+  }
+});
+
+
 // ===== Theme toggle (dark/light) =====
 // Default is dark. A small inline snippet in the <head> applies a stored
 // theme before first paint; this script owns the button + persistence.
