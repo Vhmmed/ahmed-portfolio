@@ -12,7 +12,7 @@ const DATA_FILE = path.join(ROOT, 'data', 'projects.json');
 const PROJECTS_OUT = path.join(ROOT, 'projects');
 
 const PARTIAL_NAMES = [
-  'head', 'nav', 'hero', 'about', 'experience',
+  'head', 'splash', 'nav', 'hero', 'about', 'experience',
   'skills', 'work', 'process', 'education', 'connect', 'footer'
 ];
 
@@ -163,3 +163,23 @@ projects.forEach((p, i) => {
 
 console.log(`\nBuilt ${generated.length} project pages in /projects:`);
 console.log('  ' + generated.join(' → '));
+
+// ---- Build styles.css (merge the @import chain into one built stylesheet) ----
+// The repo keeps CSS in styles/{tokens,base,components,sections}.css; this step
+// concatenates them in dependency order into the single styles.css that every
+// page links, so the browser fetches one render-blocking stylesheet instead of
+// a serial @import chain. Rebuild with `node build.js` after any CSS edit.
+const CSS_PARTS = ['tokens', 'base', 'components', 'sections'];
+const CSS_OUT = path.join(ROOT, 'styles.css');
+const cssParts = [];
+for (const name of CSS_PARTS) {
+  const file = path.join(ROOT, 'styles', `${name}.css`);
+  if (!fs.existsSync(file)) {
+    console.error(`Error: styles/${name}.css not found`);
+    process.exit(1);
+  }
+  cssParts.push(`/* ============ styles/${name}.css ============ */\n` + fs.readFileSync(file, 'utf8').trim());
+}
+const cssBundle = cssParts.join('\n\n') + '\n';
+fs.writeFileSync(CSS_OUT, cssBundle, 'utf8');
+console.log(`\nBuilt styles.css (${cssBundle.split('\n').length} lines) from styles/{${CSS_PARTS.join(',')}}.css`);

@@ -8,10 +8,21 @@
     <meta name="description" content="Medical appointment booking app connecting patients and doctors — real-time clinic chat, live notifications, and role-based dashboards, secured with row-level database policies." />
     <link rel="icon" type="image/webp" href="../assets/logo/favicon.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Geist loaded non-blocking (media=print trick); display=swap keeps
+         fallback text readable until the font CSS swaps in. -->
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="../styles/projects.css" />
     <script>
@@ -24,6 +35,7 @@
     </script>
   </head>
   <body>
+    <div class="bg-fx" aria-hidden="true"><span class="bg-fx-grid"></span><span class="bg-fx-glow"></span></div>
     <header class="site-header">
       <div class="nav-inner pp-topbar">
         <a href="../index.html" class="nav-brand" aria-label="Ahmed Adel — Home">
@@ -34,23 +46,6 @@
           />
         </a>
         <div class="pp-actions">
-          <a href="../index.html#work" class="pp-back" aria-label="Back to projects">
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M19 12H5" />
-              <path d="m12 19-7-7 7-7" />
-            </svg>
-            <span>Back to projects</span>
-          </a>
           <button
             class="theme-toggle"
             id="theme-toggle"
@@ -95,6 +90,29 @@
     <main>
       <section class="pp-hero" aria-label="Project overview">
         <img class="pp-hero-bg" src="../assets/icons/docara.jpg" alt="Docara cover image" />
+        <div class="pp-back-wrap">
+          <a
+            href="../index.html#work"
+            class="btn-ghost pp-back"
+            aria-label="Back to projects"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            <span>Back to projects</span>
+          </a>
+        </div>
         <div class="pp-hero-body">
           <div class="eyebrow">MVP · active · Founder & Developer</div>
           <h1>Docara</h1>
@@ -134,7 +152,7 @@
         <div class="eyebrow">up next</div>
         <a class="pp-next-card" href="dari.html">
           <div>
-            <h3>DARI</h3>
+            <h2>DARI</h2>
             <p>Student housing rental platform for Egypt — Arabic-first design, listings, booking requests, and separate Student/Landlord onboarding flows.</p>
           </div>
           <svg

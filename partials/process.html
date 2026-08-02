@@ -12,121 +12,149 @@
           </p>
         </div>
 
-        <div class="commit-log" role="list" aria-label="Commit history">
-          <div class="commit" role="listitem">
-            <div class="commit-tag"><span class="v">v1.0</span> — design</div>
-            <h3>Designed a ticket-style appointment card</h3>
-            <p>
-              Replaced a generic list-row card with a boarding-pass layout: a
-              dashed divider with a circular notch, a rotated status stamp, and
-              a decorative barcode.
-            </p>
-            <div class="ticket-mini">
-              <div class="row1">
-                <span>AL SALAM MEDICAL</span><span>No. 014</span>
-              </div>
-              <div class="doc">
-                <div class="av" aria-hidden="true">NR</div>
-                <div>
-                  <div class="name">Dr. Nadia Rushdy</div>
-                  <div class="spec">Dermatology</div>
+        <!-- Same scroll-driven timeline system as Experience (see
+             .timeline--experience): a two-layer line (track + accent fill)
+             that fills with scroll, plus per-point dot pops and staggered card
+             reveals driven by the shared initScrollTimeline() in script.js.
+             The .commit-log/.commit classes are kept so all commit content
+             styling stays intact — the timeline only adds the line + animation
+             treatment. -->
+        <div
+          class="timeline timeline--process commit-log"
+          role="list"
+          aria-label="Commit history"
+        >
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-track-fill"></div>
+          </div>
+
+          <div class="commit timeline-item" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="commit-tag"><span class="v">v1.0</span> — design</div>
+              <h3>Designed a ticket-style appointment card</h3>
+              <p>
+                Replaced a generic list-row card with a boarding-pass layout: a
+                dashed divider with a circular notch, a rotated status stamp,
+                and a decorative barcode.
+              </p>
+              <div class="ticket-mini">
+                <div class="row1">
+                  <span>AL SALAM MEDICAL</span><span>No. 014</span>
                 </div>
-              </div>
-              <div class="divider"></div>
-              <div class="foot">
-                <span class="ok">Thu Jul 16 · 5:30 PM</span
-                ><span class="ok">CONFIRMED</span>
+                <div class="doc">
+                  <div class="av" aria-hidden="true">NR</div>
+                  <div>
+                    <div class="name">Dr. Nadia Rushdy</div>
+                    <div class="spec">Dermatology</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="foot">
+                  <span class="ok">Thu Jul 16 · 5:30 PM</span
+                  ><span class="ok">CONFIRMED</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="commit" role="listitem">
-            <div class="commit-tag">
-              <span class="v">v1.1</span> — wire to real data
-            </div>
-            <h3>Connected it to the live Cubit, not mock data</h3>
-            <p>
-              Required raw <span class="mono">flutter analyze</span> and
-              <span class="mono">flutter test</span> output before accepting the
-              implementation.
-            </p>
-            <div class="diff-box">
-              <div class="neutral">$ flutter test</div>
-              <div class="add">+ 00:00 +6: All tests passed!</div>
+          <div class="commit timeline-item" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="commit-tag">
+                <span class="v">v1.1</span> — wire to real data
+              </div>
+              <h3>Connected it to the live Cubit, not mock data</h3>
+              <p>
+                Required raw <span class="mono">flutter analyze</span> and
+                <span class="mono">flutter test</span> output before accepting
+                the implementation.
+              </p>
+              <div class="diff-box">
+                <div class="neutral">$ flutter test</div>
+                <div class="add">+ 00:00 +6: All tests passed!</div>
+              </div>
             </div>
           </div>
 
-          <div class="commit fix" role="listitem">
-            <div class="commit-tag">
-              <span class="v">v1.2</span> — bug found on reuse
-            </div>
-            <h3>
-              Reusing the card on the home screen silently dropped the date
-            </h3>
-            <p>
-              Adding a "Join video call" button replaced the whole footer
-              instead of extending it — the card rendered with no date at all.
-            </p>
-            <div class="diff-box">
-              <div class="rm">- child: trailingAction ?? _defaultFooter(d)</div>
-              <div class="add">
-                + child: Column(children: [_defaultFooter(d), if (trailingAction
-                != null) trailingAction])
+          <div class="commit fix timeline-item" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="commit-tag">
+                <span class="v">v1.2</span> — bug found on reuse
               </div>
-            </div>
-            <div class="ticket-mini" id="bug-demo">
-              <div class="row1">
-                <span>AL SALAM MEDICAL</span><span>No. 014</span>
-              </div>
-              <div class="doc">
-                <div class="av" aria-hidden="true">NR</div>
-                <div>
-                  <div class="name">Dr. Nadia Rushdy</div>
-                  <div class="spec">Dermatology</div>
+              <h3>
+                Reusing the card on the home screen silently dropped the date
+              </h3>
+              <p>
+                Adding a "Join video call" button replaced the whole footer
+                instead of extending it — the card rendered with no date at
+                all.
+              </p>
+              <div class="diff-box">
+                <div class="rm">- child: trailingAction ?? _defaultFooter(d)</div>
+                <div class="add">
+                  + child: Column(children: [_defaultFooter(d), if
+                  (trailingAction != null) trailingAction])
                 </div>
               </div>
-              <div class="divider"></div>
-              <div class="foot">
-                <span class="ok bug-date">Thu Jul 16 · 5:30 PM</span
-                ><span class="ok">CONFIRMED</span>
+              <div class="ticket-mini" id="bug-demo">
+                <div class="row1">
+                  <span>AL SALAM MEDICAL</span><span>No. 014</span>
+                </div>
+                <div class="doc">
+                  <div class="av" aria-hidden="true">NR</div>
+                  <div>
+                    <div class="name">Dr. Nadia Rushdy</div>
+                    <div class="spec">Dermatology</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="foot">
+                  <span class="ok bug-date">Thu Jul 16 · 5:30 PM</span
+                  ><span class="ok">CONFIRMED</span>
+                </div>
+                <button
+                  class="bug-toggle"
+                  id="bug-toggle"
+                  type="button"
+                  aria-label="Toggle bug demonstration"
+                >
+                  Simulate the bug
+                </button>
               </div>
-              <button
-                class="bug-toggle"
-                id="bug-toggle"
-                type="button"
-                aria-label="Toggle bug demonstration"
-              >
-                Simulate the bug
-              </button>
             </div>
           </div>
 
-          <div class="commit verify" role="listitem">
-            <div class="commit-tag">
-              <span class="v">v1.3</span> — verified, not assumed
-            </div>
-            <h3>Added a test that would have caught it the first time</h3>
-            <p>
-              A new test asserts date, time, and the trailing action all render
-              together — so this regression can't ship silently again.
-            </p>
-            <div class="ticket-mini">
-              <div class="row1">
-                <span>AL SALAM MEDICAL</span><span>No. 014</span>
+          <div class="commit verify timeline-item" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="commit-tag">
+                <span class="v">v1.3</span> — verified, not assumed
               </div>
-              <div class="doc">
-                <div class="av" aria-hidden="true">NR</div>
-                <div>
-                  <div class="name">Dr. Nadia Rushdy</div>
-                  <div class="spec">Dermatology</div>
+              <h3>Added a test that would have caught it the first time</h3>
+              <p>
+                A new test asserts date, time, and the trailing action all
+                render together — so this regression can't ship silently again.
+              </p>
+              <div class="ticket-mini">
+                <div class="row1">
+                  <span>AL SALAM MEDICAL</span><span>No. 014</span>
                 </div>
+                <div class="doc">
+                  <div class="av" aria-hidden="true">NR</div>
+                  <div>
+                    <div class="name">Dr. Nadia Rushdy</div>
+                    <div class="spec">Dermatology</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="foot">
+                  <span class="ok">Thu Jul 16 · 5:30 PM</span
+                  ><span class="ok">PENDING</span>
+                </div>
+                <div class="btn">Join video call</div>
               </div>
-              <div class="divider"></div>
-              <div class="foot">
-                <span class="ok">Thu Jul 16 · 5:30 PM</span
-                ><span class="ok">PENDING</span>
-              </div>
-              <div class="btn">Join video call</div>
             </div>
           </div>
         </div>

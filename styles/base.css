@@ -18,7 +18,7 @@ section{ padding:80px 0; }
 .eyebrow::before{ content:"$"; color:var(--ink-soft); }
 
 /* Global transitions for all interactive elements */
-a, button, input, textarea, .project, .skill-card, .hobby, .commit,
+a, button, input, textarea, .project, .skill-chip, .hobby, .commit,
 .timeline-card, .social-icon, .project-link,
 .nav-brand, .tag, .ticket-mini{
   transition:all .25s cubic-bezier(.4,0,.2,1);
@@ -30,9 +30,30 @@ a, button, input, textarea, .project, .skill-card, .hobby, .commit,
   transition:opacity .6s cubic-bezier(.25,.1,.25,1) var(--d,0s), transform .6s cubic-bezier(.25,.1,.25,1) var(--d,0s);
 }
 .reveal.visible{ opacity:1; transform:translateY(0); }
+
+/*
+ * Theme-switch transition.
+ * Gated by .theme-switching (added to <html> in script.js during the toggle
+ * and removed ~300ms later), so it only animates themed properties while a
+ * switch happens — it never permanently overrides element transitions and
+ * includes opacity/transform so mid-flight reveal animations keep working.
+ */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after{
+  transition-property:background-color, color, border-color, box-shadow, fill, stroke, opacity, transform !important;
+  transition-duration:300ms !important;
+  transition-timing-function:cubic-bezier(.4,0,.2,1) !important;
+}
+
 @media (prefers-reduced-motion:reduce){
   .reveal{ opacity:1; transform:none; transition:none; }
-  a, button, input, textarea, .project, .skill-card, .hobby, .commit,
+  a, button, input, textarea, .project, .skill-chip, .hobby, .commit,
   .timeline-card, .tag{ transition:none; }
   .projects .project{ transition:none; }
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after{ transition:none !important; }
 }

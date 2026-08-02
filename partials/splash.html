@@ -1,0 +1,27 @@
+
+    <!-- ===== Terminal boot splash (homepage only, once per session) =====
+         The overlay never blocks loading — it sits on top while the page
+         renders behind it. Removed instantly for prefers-reduced-motion or
+         repeat visits by the inline script below; the typewriter sequence for
+         everyone else runs from script.js. -->
+    <div class="splash" id="splash" aria-hidden="true">
+      <div class="splash-console">
+        <div class="splash-line"><span class="splash-prompt">&gt;</span> booting developer environment<span class="splash-dots">...</span></div>
+        <div class="splash-line"><span class="splash-prompt">&gt;</span> loading flutter sdk<span class="splash-dots">...</span><span class="splash-ok"> done</span></div>
+        <div class="splash-line"><span class="splash-prompt">&gt;</span> initializing widgets<span class="splash-dots">...</span><span class="splash-ok"> done</span></div>
+        <div class="splash-line"><span class="splash-prompt">&gt;</span> compiling portfolio<span class="splash-dots">...</span><span class="splash-ok"> done</span></div>
+        <div class="splash-line splash-line--welcome"><span class="splash-prompt">&gt;</span> welcome, ahmed</div>
+        <span class="splash-cursor" aria-hidden="true"></span>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var s = document.getElementById('splash');
+        if (!s) return;
+        var reduced = false, seen = false;
+        try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+        try { seen = sessionStorage.getItem('boot-shown') === '1'; } catch (e) {}
+        if (reduced || seen) s.remove();
+      })();
+    </script>
+    <noscript><style>#splash{display:none}</style></noscript>

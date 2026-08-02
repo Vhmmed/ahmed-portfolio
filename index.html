@@ -11,10 +11,22 @@
     />
     <link rel="icon" type="image/webp" href="assets/logo/favicon.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Geist via Google Fonts, loaded non-blocking: the CSS is only fetched
+         once paint is allowed (media=print trick), so it can't delay first
+         paint. display=swap keeps fallback text readable until the swap. -->
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="stylesheet" href="styles.css" />
     <script>
       (function () {
@@ -26,6 +38,35 @@
     </script>
   </head>
   <body>
+    <div class="bg-fx" aria-hidden="true"><span class="bg-fx-grid"></span><span class="bg-fx-glow"></span></div>
+
+    <!-- ===== Terminal boot splash (homepage only, once per session) =====
+         The overlay never blocks loading — it sits on top while the page
+         renders behind it. Removed instantly for prefers-reduced-motion or
+         repeat visits by the inline script below; the typewriter sequence for
+         everyone else runs from script.js. -->
+    <div class="splash" id="splash" aria-hidden="true">
+      <div class="splash-console">
+        <div class="splash-line"><span class="splash-prompt">&gt;</span> booting developer environment<span class="splash-dots">...</span></div>
+        <div class="splash-line"><span class="splash-prompt">&gt;</span> loading flutter sdk<span class="splash-dots">...</span><span class="splash-ok"> done</span></div>
+        <div class="splash-line"><span class="splash-prompt">&gt;</span> initializing widgets<span class="splash-dots">...</span><span class="splash-ok"> done</span></div>
+        <div class="splash-line"><span class="splash-prompt">&gt;</span> compiling portfolio<span class="splash-dots">...</span><span class="splash-ok"> done</span></div>
+        <div class="splash-line splash-line--welcome"><span class="splash-prompt">&gt;</span> welcome, ahmed</div>
+        <span class="splash-cursor" aria-hidden="true"></span>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var s = document.getElementById('splash');
+        if (!s) return;
+        var reduced = false, seen = false;
+        try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+        try { seen = sessionStorage.getItem('boot-shown') === '1'; } catch (e) {}
+        if (reduced || seen) s.remove();
+      })();
+    </script>
+    <noscript><style>#splash{display:none}</style></noscript>
+
 
     <!-- ===== Site header — floating pill ===== -->
     <header class="site-header" role="banner">
@@ -38,9 +79,11 @@
           />
         </a>
         <nav class="nav-links" aria-label="Section navigation">
-          <a href="#work" class="nav-link">Work</a>
-          <a href="#skills" class="nav-link">Skills</a>
           <a href="#about" class="nav-link">About</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#education" class="nav-link">Education &amp; Certifications</a>
           <a href="#connect" class="nav-link">Contact</a>
         </nav>
         <button
@@ -115,9 +158,7 @@
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#work" class="nav-link">Work</a>
-        <a href="#process" class="nav-link">Process</a>
-        <a href="#education" class="nav-link">Education</a>
-        <a href="#hobbies" class="nav-link">Hobbies</a>
+        <a href="#education" class="nav-link">Education &amp; Certifications</a>
         <a href="#connect" class="nav-link">Contact</a>
       </nav>
       <div class="last-updated">
@@ -126,12 +167,46 @@
       </div>
     </div>
 
+    <main id="content">
 
     <!-- ===== Hero ===== -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-bg" aria-hidden="true">
-        <div class="hero-blob hero-blob--1"></div>
-        <div class="hero-blob hero-blob--2"></div>
+        <div class="hero-blob-wrap"><div class="hero-blob hero-blob--1"></div></div>
+        <div class="hero-blob-wrap"><div class="hero-blob hero-blob--2"></div></div>
+        <div class="hero-icons">
+          <div class="hero-icon hero-icon--1">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14.314 0L2.3 12 6 15.7 21.684 0h-7.37zm.014 11.2L7.857 17.657 14.314 24l6.47-6.47z"/>
+            </svg>
+          </div>
+          <div class="hero-icon hero-icon--2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/>
+            </svg>
+          </div>
+          <div class="hero-icon hero-icon--3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2a4 4 0 0 1 0 8 4 4 0 0 1 0-8z"/>
+              <path d="M6 12a4 4 0 0 1-3.5 4"/>
+              <path d="M18 12a4 4 0 0 0 3.5 4"/>
+              <path d="M12 20a4 4 0 0 1 0-8 4 4 0 0 1 0 8z"/>
+            </svg>
+          </div>
+          <div class="hero-icon hero-icon--4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="7" y="2" width="10" height="20" rx="2"/>
+              <path d="M11 18h2"/>
+            </svg>
+          </div>
+          <div class="hero-icon hero-icon--5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18"/><path d="M9 3v18"/>
+            </svg>
+          </div>
+        </div>
       </div>
       <div class="wrap hero-center">
         <h1>Ahmed Adel</h1>
@@ -144,6 +219,7 @@
           <a
             href="https://github.com/Vhmmed"
             class="social-icon"
+            role="listitem"
             aria-label="GitHub profile"
             target="_blank"
             rel="noopener noreferrer"
@@ -167,6 +243,7 @@
           <a
             href="https://www.linkedin.com/in/ahmedaaddel/"
             class="social-icon"
+            role="listitem"
             aria-label="LinkedIn profile"
             target="_blank"
             rel="noopener noreferrer"
@@ -191,6 +268,7 @@
           <a
             href="mailto:ahmedelazab.co@gmail.com"
             class="social-icon"
+            role="listitem"
             aria-label="Send email"
           >
             <svg
@@ -231,118 +309,207 @@
     </section>
 
     <!-- ===== About ===== -->
-    <section id="about" class="reveal" aria-label="About me">
+    <section id="about" aria-label="About me">
+      <div class="about-cards" aria-hidden="true">
+        <div class="code-card code-card--1">
+          <div class="code-card-head">
+            <span class="code-card-dot code-card-dot--1"></span>
+            <span class="code-card-dot code-card-dot--2"></span>
+            <span class="code-card-dot code-card-dot--3"></span>
+          </div>
+          <div class="code-card-body">
+            <span class="code-card-line" style="width:85%"></span>
+            <span class="code-card-line" style="width:60%"></span>
+            <span class="code-card-line" style="width:45%"></span>
+          </div>
+        </div>
+        <div class="code-card code-card--2">
+          <div class="code-card-head">
+            <span class="code-card-dot code-card-dot--1"></span>
+            <span class="code-card-dot code-card-dot--2"></span>
+            <span class="code-card-dot code-card-dot--3"></span>
+          </div>
+          <div class="code-card-body">
+            <span class="code-card-line" style="width:75%"></span>
+            <span class="code-card-line" style="width:55%"></span>
+            <span class="code-card-line" style="width:80%"></span>
+          </div>
+        </div>
+        <div class="code-card code-card--3">
+          <div class="code-card-head">
+            <span class="code-card-dot code-card-dot--1"></span>
+            <span class="code-card-dot code-card-dot--2"></span>
+            <span class="code-card-dot code-card-dot--3"></span>
+          </div>
+          <div class="code-card-body">
+            <span class="code-card-line" style="width:70%"></span>
+            <span class="code-card-line" style="width:90%"></span>
+          </div>
+        </div>
+      </div>
       <div class="wrap">
-        <div class="about-header">
-          <div class="eyebrow">whoami</div>
+        <div class="about-header reveal">
+          <div class="eyebrow">about me</div>
           <h2>A developer who verifies before he claims.</h2>
         </div>
-        <div class="about-grid">
-          <div class="about-intro">
-            <p class="about-lead">
-              I'm a Computer Science student at <strong>MUST</strong>,
-              graduating 2028, and a Flutter developer with about a year of
-              hands-on experience building <strong>production apps</strong> —
-              not tutorials.
-            </p>
-            <p>
-              Entrepreneurially minded: I'm not just building features for other
-              people's products, I'm building my own —
-              <strong>Docara</strong> and <strong>DARI</strong> are both
-              original ideas I designed and built from the ground up.
-            </p>
-            <div class="about-tags">
-              <span class="about-tag">Flutter</span>
-              <span class="about-tag">BLoC</span>
-              <span class="about-tag">Clean Architecture</span>
-              <span class="about-tag">Supabase</span>
-              <span class="about-tag">Firebase</span>
+        <div class="about-terminal reveal">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="code-card-dot code-card-dot--1"></span>
+            <span class="code-card-dot code-card-dot--2"></span>
+            <span class="code-card-dot code-card-dot--3"></span>
+            <span class="terminal-title">ahmed@dev — ~/about</span>
+          </div>
+          <div class="terminal-body">
+            <div class="term-step">
+              <div class="term-line" data-text="whoami" aria-label="whoami">
+                <span class="term-prompt">&gt;</span>
+                <span class="term-cmd"></span>
+                <span class="term-cursor" aria-hidden="true"></span>
+              </div>
+              <div class="term-out">
+                <div class="term-out-line">ahmed@dev — Flutter developer, CS @ MUST</div>
+              </div>
+            </div>
+            <div class="term-step">
+              <div class="term-line" data-text="cat bio.txt" aria-label="cat bio.txt">
+                <span class="term-prompt">&gt;</span>
+                <span class="term-cmd"></span>
+                <span class="term-cursor" aria-hidden="true"></span>
+              </div>
+              <div class="term-out">
+                <div class="term-out-line">I'm a Computer Science student at <strong>MUST</strong>, graduating 2028, and</div>
+                <div class="term-out-line">a Flutter developer with about a year of hands-on experience</div>
+                <div class="term-out-line">building <strong>production apps</strong> — not tutorials.</div>
+                <div class="term-out-line">&nbsp;</div>
+                <div class="term-out-line">Entrepreneurially minded: I'm not just building features for</div>
+                <div class="term-out-line">other people's products, I'm building my own —</div>
+                <div class="term-out-line"><strong>Docara</strong> and <strong>DARI</strong> are both original ideas I designed and</div>
+                <div class="term-out-line">built from the ground up.</div>
+              </div>
+            </div>
+            <div class="term-step">
+              <div class="term-line" data-text="ls skills/" aria-label="ls skills/">
+                <span class="term-prompt">&gt;</span>
+                <span class="term-cmd"></span>
+                <span class="term-cursor" aria-hidden="true"></span>
+              </div>
+              <div class="term-out">
+                <div class="term-out-line term-out-line--chips">
+                  <span class="about-tag">Flutter</span>
+                  <span class="about-tag">BLoC</span>
+                  <span class="about-tag">Clean Architecture</span>
+                  <span class="about-tag">Supabase</span>
+                  <span class="about-tag">Firebase</span>
+                </div>
+              </div>
+            </div>
+            <div class="term-step">
+              <div class="term-line" data-text="status --current" aria-label="status --current">
+                <span class="term-prompt">&gt;</span>
+                <span class="term-cmd"></span>
+                <span class="term-cursor" aria-hidden="true"></span>
+              </div>
+              <div class="term-out">
+                <div class="term-out-line"><span class="term-ok">✓</span> building Docara &amp; DARI · 1+ yrs Flutter · 6 apps shipped · 5+ stack tools</div>
+              </div>
             </div>
           </div>
-          <div class="about-stats">
-            <div class="about-stat-card">
-              <div class="about-stat-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="var(--accent)"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="2" y="7" width="20" height="14" rx="2" />
-                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-                </svg>
-              </div>
-              <div class="about-stat-label">role</div>
-              <div class="about-stat-value">Flutter Developer</div>
+        </div>
+        <div class="about-stats">
+          <div class="about-stat-card reveal">
+            <div class="about-stat-icon">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+              </svg>
             </div>
-            <div class="about-stat-card">
-              <div class="about-stat-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="var(--accent)"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                </svg>
-              </div>
-              <div class="about-stat-label">studying</div>
-              <div class="about-stat-value">CS · MUST · class of 2028</div>
+            <div class="about-stat-value">
+              <span class="about-stat-num" data-count="1">0</span
+              ><span class="about-stat-suffix">+</span>
             </div>
-            <div class="about-stat-card">
-              <div class="about-stat-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="var(--accent)"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
-                  />
-                </svg>
-              </div>
-              <div class="about-stat-label">stack</div>
-              <div class="about-stat-value">Flutter · BLoC · Clean Arch</div>
+            <div class="about-stat-label">years of flutter</div>
+          </div>
+          <div class="about-stat-card reveal">
+            <div class="about-stat-icon">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m7.5 4.27 9 5.15" />
+                <path
+                  d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"
+                />
+                <path d="m3.3 7 8.7 5 8.7-5" />
+                <path d="M12 22V12" />
+              </svg>
             </div>
-            <div class="about-stat-card">
-              <div class="about-stat-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="var(--accent)"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <ellipse cx="12" cy="5" rx="9" ry="3" />
-                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
-                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-                </svg>
-              </div>
-              <div class="about-stat-label">backend</div>
-              <div class="about-stat-value">Supabase · Firebase</div>
+            <div class="about-stat-value">
+              <span class="about-stat-num" data-count="6">0</span>
             </div>
+            <div class="about-stat-label">apps shipped</div>
+          </div>
+          <div class="about-stat-card reveal">
+            <div class="about-stat-icon">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                />
+              </svg>
+            </div>
+            <div class="about-stat-value">
+              <span class="about-stat-num" data-count="5">0</span
+              ><span class="about-stat-suffix">+</span>
+            </div>
+            <div class="about-stat-label">stack tools</div>
+          </div>
+          <div class="about-stat-card reveal">
+            <div class="about-stat-icon">
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="var(--accent)"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+            <div class="about-stat-value">
+              <span class="about-stat-num" data-count="2028">0</span>
+            </div>
+            <div class="about-stat-label">class of · CS@MUST</div>
           </div>
         </div>
       </div>
     </section>
-ب
     <!-- ===== Experience ===== -->
     <section id="experience" class="reveal" aria-label="Work experience">
       <div class="wrap">
@@ -351,7 +518,10 @@
           <h2>What I've been doing.</h2>
           <div class="section-accent-bar" aria-hidden="true"></div>
         </div>
-        <div class="timeline" role="list" aria-label="Experience timeline">
+        <div class="timeline timeline--experience" role="list" aria-label="Experience timeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-track-fill"></div>
+          </div>
           <div class="timeline-item" role="listitem">
             <div class="timeline-node" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -368,15 +538,15 @@
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  <span>Oct 2025 — May 2026</span>
+                  <span>Oct 2025 — May 2026 · Part-time</span>
                 </div>
-                <h4>Flutter UI Instructor</h4>
+                <h3>Flutter UI Instructor</h3>
                 <div class="timeline-card-org">
                   <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                   </svg>
-                  <span>Microsoft Student Club · Obur Institute</span>
+                  <span>Microsoft Student Club (Obur Institute)</span>
                 </div>
               </div>
               <ul class="timeline-list">
@@ -414,7 +584,7 @@
                   </svg>
                   <span>2025 — present</span>
                 </div>
-                <h4>Founder & Developer</h4>
+                <h3>Founder & Developer</h3>
                 <div class="timeline-card-org">
                   <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -450,7 +620,7 @@
                   </svg>
                   <span>2025 — present</span>
                 </div>
-                <h4>Founder & Developer</h4>
+                <h3>Founder & Developer</h3>
                 <div class="timeline-card-org">
                   <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -479,306 +649,587 @@
           <h2>What I actually reach for.</h2>
         </div>
 
-        <h3 class="skill-cat-title">Flutter & Dart</h3>
-        <div class="skill-cards" role="list">
-          <div class="skill-card" role="listitem">
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path
-                fill="#0175C2"
-                d="M14.314 0L2.3 12 6 15.7 21.684 0h-7.37zm.014 11.2L7.857 17.657 14.314 24l6.47-6.47z"
-              />
-            </svg>
-            <span>Dart</span>
+        <div class="skills-marquee">
+          <!-- Row 1 — core development & architecture (drifts left → right) -->
+          <div class="marquee-row marquee-row--right">
+            <div class="marquee-track">
+              <ul class="marquee-group" role="list">
+                <li class="skill-chip" role="listitem">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#0175C2"
+                      d="M14.314 0L2.3 12 6 15.7 21.684 0h-7.37zm.014 11.2L7.857 17.657 14.314 24l6.47-6.47z"
+                    />
+                  </svg>
+                  <span>Dart</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#02569B"
+                      d="M14.314 0L2.3 12 6 15.7 21.684 0h-7.37zm.014 11.2L7.857 17.657 14.314 24l6.47-6.47z"
+                    />
+                  </svg>
+                  <span>Flutter</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 2a4 4 0 0 1 0 8 4 4 0 0 1 0-8z" />
+                    <path d="M6 12a4 4 0 0 1-3.5 4" />
+                    <path d="M18 12a4 4 0 0 0 3.5 4" />
+                    <path d="M12 20a4 4 0 0 1 0-8 4 4 0 0 1 0 8z" />
+                  </svg>
+                  <span>OOP</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="18" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="18" r="3" />
+                    <path d="M9 6h6" />
+                    <path d="M6 9v6" />
+                    <path d="M18 9v6" />
+                    <path d="M9 18h6" />
+                  </svg>
+                  <span>Data Structures</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <path d="M8 12h8" />
+                    <path d="M12 8v8" />
+                  </svg>
+                  <span>BLoC (Cubit)</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2v4" />
+                    <path d="M12 18v4" />
+                    <path d="M4.93 4.93l2.83 2.83" />
+                    <path d="M16.24 16.24l2.83 2.83" />
+                    <path d="M2 12h4" />
+                    <path d="M18 12h4" />
+                    <path d="M4.93 19.07l2.83-2.83" />
+                    <path d="M16.24 7.76l2.83-2.83" />
+                  </svg>
+                  <span>Provider</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 4h16v4H4z" />
+                    <path d="M4 10h16v4H4z" />
+                    <path d="M4 16h16v4H4z" />
+                    <path d="M8 6v-2" />
+                    <path d="M16 6v-2" />
+                  </svg>
+                  <span>MVVM</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3h18v18H3z" />
+                    <path d="M3 9h18" />
+                    <path d="M9 3v18" />
+                  </svg>
+                  <span>Clean Architecture</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v4l3 3" />
+                  </svg>
+                  <span>Dependency Injection</span>
+                </li>
+              </ul>
+              <ul class="marquee-group" aria-hidden="true">
+                <li class="skill-chip">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#0175C2"
+                      d="M14.314 0L2.3 12 6 15.7 21.684 0h-7.37zm.014 11.2L7.857 17.657 14.314 24l6.47-6.47z"
+                    />
+                  </svg>
+                  <span>Dart</span>
+                </li>
+                <li class="skill-chip">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#02569B"
+                      d="M14.314 0L2.3 12 6 15.7 21.684 0h-7.37zm.014 11.2L7.857 17.657 14.314 24l6.47-6.47z"
+                    />
+                  </svg>
+                  <span>Flutter</span>
+                </li>
+                <li class="skill-chip">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 2a4 4 0 0 1 0 8 4 4 0 0 1 0-8z" />
+                    <path d="M6 12a4 4 0 0 1-3.5 4" />
+                    <path d="M18 12a4 4 0 0 0 3.5 4" />
+                    <path d="M12 20a4 4 0 0 1 0-8 4 4 0 0 1 0 8z" />
+                  </svg>
+                  <span>OOP</span>
+                </li>
+                <li class="skill-chip">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="18" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="18" r="3" />
+                    <path d="M9 6h6" />
+                    <path d="M6 9v6" />
+                    <path d="M18 9v6" />
+                    <path d="M9 18h6" />
+                  </svg>
+                  <span>Data Structures</span>
+                </li>
+                <li class="skill-chip">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <path d="M8 12h8" />
+                    <path d="M12 8v8" />
+                  </svg>
+                  <span>BLoC (Cubit)</span>
+                </li>
+                <li class="skill-chip">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2v4" />
+                    <path d="M12 18v4" />
+                    <path d="M4.93 4.93l2.83 2.83" />
+                    <path d="M16.24 16.24l2.83 2.83" />
+                    <path d="M2 12h4" />
+                    <path d="M18 12h4" />
+                    <path d="M4.93 19.07l2.83-2.83" />
+                    <path d="M16.24 7.76l2.83-2.83" />
+                  </svg>
+                  <span>Provider</span>
+                </li>
+                <li class="skill-chip">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 4h16v4H4z" />
+                    <path d="M4 10h16v4H4z" />
+                    <path d="M4 16h16v4H4z" />
+                    <path d="M8 6v-2" />
+                    <path d="M16 6v-2" />
+                  </svg>
+                  <span>MVVM</span>
+                </li>
+                <li class="skill-chip">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3h18v18H3z" />
+                    <path d="M3 9h18" />
+                    <path d="M9 3v18" />
+                  </svg>
+                  <span>Clean Architecture</span>
+                </li>
+                <li class="skill-chip">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v4l3 3" />
+                  </svg>
+                  <span>Dependency Injection</span>
+                </li>
+              </ul>
+            </div>
           </div>
-          <div class="skill-card" role="listitem">
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path
-                fill="#02569B"
-                d="M14.314 0L2.3 12 6 15.7 21.684 0h-7.37zm.014 11.2L7.857 17.657 14.314 24l6.47-6.47z"
-              />
-            </svg>
-            <span>Flutter</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg
-              class="skill-icon-generic"
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="3" />
-              <path d="M12 2a4 4 0 0 1 0 8 4 4 0 0 1 0-8z" />
-              <path d="M6 12a4 4 0 0 1-3.5 4" />
-              <path d="M18 12a4 4 0 0 0 3.5 4" />
-              <path d="M12 20a4 4 0 0 1 0-8 4 4 0 0 1 0 8z" />
-            </svg>
-            <span>OOP</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg
-              class="skill-icon-generic"
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="6" cy="6" r="3" />
-              <circle cx="18" cy="6" r="3" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="18" r="3" />
-              <path d="M9 6h6" />
-              <path d="M6 9v6" />
-              <path d="M18 9v6" />
-              <path d="M9 18h6" />
-            </svg>
-            <span>Data Structures</span>
-          </div>
-        </div>
 
-        <h3 class="skill-cat-title">Architecture & State Management</h3>
-        <div class="skill-cards skill-cards--5" role="list">
-          <div class="skill-card" role="listitem">
-            <svg
-              class="skill-icon-generic"
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="3" y="3" width="18" height="18" rx="3" />
-              <path d="M8 12h8" />
-              <path d="M12 8v8" />
-            </svg>
-            <span>BLoC (Cubit)</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg
-              class="skill-icon-generic"
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 2v4" />
-              <path d="M12 18v4" />
-              <path d="M4.93 4.93l2.83 2.83" />
-              <path d="M16.24 16.24l2.83 2.83" />
-              <path d="M2 12h4" />
-              <path d="M18 12h4" />
-              <path d="M4.93 19.07l2.83-2.83" />
-              <path d="M16.24 7.76l2.83-2.83" />
-            </svg>
-            <span>Provider</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg
-              class="skill-icon-generic"
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M4 4h16v4H4z" />
-              <path d="M4 10h16v4H4z" />
-              <path d="M4 16h16v4H4z" />
-              <path d="M8 6v-2" />
-              <path d="M16 6v-2" />
-            </svg>
-            <span>MVVM</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg
-              class="skill-icon-generic"
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 3h18v18H3z" />
-              <path d="M3 9h18" />
-              <path d="M9 3v18" />
-            </svg>
-            <span>Clean Architecture</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg
-              class="skill-icon-generic"
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 8v4l3 3" />
-            </svg>
-            <span>Dependency Injection</span>
-          </div>
-        </div>
-
-        <h3 class="skill-cat-title">Backend & Storage</h3>
-        <div class="skill-cards skill-cards--5" role="list">
-          <div class="skill-card" role="listitem">
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path
-                fill="#FFCA28"
-                d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"
-              />
-            </svg>
-            <span>Firebase</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path
-                fill="#3ECF8E"
-                d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"
-              />
-            </svg>
-            <span>Supabase</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg
-              class="skill-icon-generic"
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
-              />
-              <path
-                d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
-              />
-            </svg>
-            <span>REST APIs</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg
-              class="skill-icon-generic"
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"
-              />
-            </svg>
-            <span>Dio</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg
-              class="skill-icon-generic"
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <ellipse cx="12" cy="5" rx="9" ry="3" />
-              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
-              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-            </svg>
-            <span>SQL</span>
-          </div>
-        </div>
-
-        <h3 class="skill-cat-title">Tools</h3>
-        <div class="skill-cards skill-cards--5" role="list">
-          <div class="skill-card" role="listitem">
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path
-                fill="#F05032"
-                d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"
-              />
-            </svg>
-            <span>Git</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path
-                fill="#F0F0F0"
-                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-              />
-            </svg>
-            <span>GitHub</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path
-                fill="#007ACC"
-                d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"
-              />
-            </svg>
-            <span>VS Code</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path
-                fill="#3DDC84"
-                d="M19.2693 10.3368c-.3321 0-.6026.2705-.6026.6031v9.8324h-1.7379l-3.3355-6.9396c.476-.5387.6797-1.286.5243-2.0009a2.2862 2.2862 0 0 0-1.2893-1.6248v-.8124c.0121-.2871-.1426-.5787-.4043-.7407-.1391-.0825-.2884-.1234-.4402-.1234a.8478.8478 0 0 0-.4318.1182c-.2701.1671-.4248.4587-.4123.7662l-.0003.721c-1.0149.3668-1.6619 1.4153-1.4867 2.5197a2.282 2.282 0 0 0 .5916 1.2103l-3.2096 6.9064H4.0928c-1.0949-.007-1.9797-.8948-1.9832-1.9896V5.016c-.0055 1.1024.8836 2.0006 1.9859 2.0062a2.024 2.024 0 0 0 .1326-.0037h14.7453s2.5343-.2189 2.8619 1.5392c-.2491.0287-.4449.2321-.4449.4889 0 .7115-.5791 1.2901-1.3028 1.2901h-.8183zM17.222 22.5366c.2347.4837.0329 1.066-.4507 1.3007-.1296.0629-.2666.0895-.4018.0927a.9738.9738 0 0 1-.3194-.0455c-.024-.0078-.046-.0209-.0694-.0305a.9701.9701 0 0 1-.2277-.1321c-.0247-.0192-.0495-.038-.0724-.0598-.0825-.0783-.1574-.1672-.21-.2757l-1.2554-2.6143-1.5585-3.2452a.7725.7725 0 0 0-.6995-.4443h-.0024a.792.792 0 0 0-.7083.4443l-1.5109 3.2452-1.2321 2.6464a.9722.9722 0 0 1-.7985.5795c-.0626.0053-.1238-.0024-.185-.0087-.0344-.0036-.069-.0053-.1025-.0124-.0489-.0103-.0954-.0278-.142-.0452-.0301-.0113-.0613-.0197-.0901-.0339-.0496-.0244-.0948-.0565-.1397-.0889-.0217-.0156-.0457-.0275-.0662-.045a.9862.9862 0 0 1-.1695-.1844.9788.9788 0 0 1-.0708-.9852l.8469-1.8223 3.2676-7.0314a1.7964 1.7964 0 0 1-.7072-1.1637c-.1555-.9799.5129-1.9003 1.4928-2.0559V9.3946a.3542.3542 0 0 1 .1674-.3155.3468.3468 0 0 1 .3541 0 .354.354 0 0 1 .1674.3155v1.159l.0129.0064a1.8028 1.8028 0 0 1 1.2878 1.378 1.7835 1.7835 0 0 1-.6439 1.7836l3.3889 7.0507.8481 1.7643zM12.9841 12.306c.0042-.6081-.4854-1.1044-1.0935-1.1085a1.1204 1.1204 0 0 0-.7856.3219 1.101 1.101 0 0 0-.323.7716c-.0042.6081.4854 1.1044 1.0935 1.1085h.0077c.6046 0 1.0967-.488 1.1009-1.0935zm-1.027 5.2768c-.1119.0005-.2121.0632-.2571.1553l-1.4127 3.0342h3.3733l-1.4564-3.0328a.274.274 0 0 0-.2471-.1567zm8.1432-6.7459l-.0129-.0001h-.8177a.103.103 0 0 0-.103.103v12.9103a.103.103 0 0 0 .0966.103h.8435c.9861-.0035 1.7836-.804 1.7836-1.79V9.0468c0 .9887-.8014 1.7901-1.7901 1.7901zM2.6098 5.0161v.019c.0039.816.6719 1.483 1.4874 1.4869a12.061 12.061 0 0 1 .1309-.0034h1.1286c.1972-1.315.7607-2.525 1.638-3.4859H4.0993c-.9266.0031-1.6971.6401-1.9191 1.4975.2417.0355.4296.235.4296.4859zm6.3381-2.8977L7.9112.3284a.219.219 0 0 1 0-.2189A.2384.2384 0 0 1 8.098 0a.219.219 0 0 1 .1867.1094l1.0496 1.8158a6.4907 6.4907 0 0 1 5.3186 0L15.696.1094a.2189.2189 0 0 1 .3734.2189l-1.0302 1.79c1.6671.9125 2.7974 2.5439 3.0975 4.4018l-12.286-.0014c.3004-1.8572 1.4305-3.488 3.0972-4.4003zm5.3774 2.6202a.515.515 0 0 0 .5271.5028.515.515 0 0 0 .5151-.5151.5213.5213 0 0 0-.8885-.367.5151.5151 0 0 0-.1537.3793zm-5.7178-.0067a.5151.5151 0 0 0 .5207.5095.5086.5086 0 0 0 .367-.1481.5215.5215 0 1 0-.734-.7341.515.515 0 0 0-.1537.3727z"
-              />
-            </svg>
-            <span>Android Studio</span>
-          </div>
-          <div class="skill-card" role="listitem">
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path
-                fill="#FF6C37"
-                d="M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"
-              />
-            </svg>
-            <span>Postman</span>
+          <!-- Row 2 — backend, storage & tooling (drifts right → left) -->
+          <div class="marquee-row">
+            <div class="marquee-track">
+              <ul class="marquee-group" role="list">
+                <li class="skill-chip" role="listitem">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#FFCA28"
+                      d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"
+                    />
+                  </svg>
+                  <span>Firebase</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#3ECF8E"
+                      d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"
+                    />
+                  </svg>
+                  <span>Supabase</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                  <span>REST APIs</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9" />
+                  </svg>
+                  <span>Dio</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                  </svg>
+                  <span>SQL</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#F05032"
+                      d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"
+                    />
+                  </svg>
+                  <span>Git</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#F0F0F0"
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    />
+                  </svg>
+                  <span>GitHub</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#007ACC"
+                      d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"
+                    />
+                  </svg>
+                  <span>VS Code</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#3DDC84"
+                      d="M19.2693 10.3368c-.3321 0-.6026.2705-.6026.6031v9.8324h-1.7379l-3.3355-6.9396c.476-.5387.6797-1.286.5243-2.0009a2.2862 2.2862 0 0 0-1.2893-1.6248v-.8124c.0121-.2871-.1426-.5787-.4043-.7407-.1391-.0825-.2884-.1234-.4402-.1234a.8478.8478 0 0 0-.4318.1182c-.2701.1671-.4248.4587-.4123.7662l-.0003.721c-1.0149.3668-1.6619 1.4153-1.4867 2.5197a2.282 2.282 0 0 0 .5916 1.2103l-3.2096 6.9064H4.0928c-1.0949-.007-1.9797-.8948-1.9832-1.9896V5.016c-.0055 1.1024.8836 2.0006 1.9859 2.0062a2.024 2.024 0 0 0 .1326-.0037h14.7453s2.5343-.2189 2.8619 1.5392c-.2491.0287-.4449.2321-.4449.4889 0 .7115-.5791 1.2901-1.3028 1.2901h-.8183zM17.222 22.5366c.2347.4837.0329 1.066-.4507 1.3007-.1296.0629-.2666.0895-.4018.0927a.9738.9738 0 0 1-.3194-.0455c-.024-.0078-.046-.0209-.0694-.0305a.9701.9701 0 0 1-.2277-.1321c-.0247-.0192-.0495-.038-.0724-.0598-.0825-.0783-.1574-.1672-.21-.2757l-1.2554-2.6143-1.5585-3.2452a.7725.7725 0 0 0-.6995-.4443h-.0024a.792.792 0 0 0-.7083.4443l-1.5109 3.2452-1.2321 2.6464a.9722.9722 0 0 1-.7985.5795c-.0626.0053-.1238-.0024-.185-.0087-.0344-.0036-.069-.0053-.1025-.0124-.0489-.0103-.0954-.0278-.142-.0452-.0301-.0113-.0613-.0197-.0901-.0339-.0496-.0244-.0948-.0565-.1397-.0889-.0217-.0156-.0457-.0275-.0662-.045a.9862.9862 0 0 1-.1695-.1844.9788.9788 0 0 1-.0708-.9852l.8469-1.8223 3.2676-7.0314a1.7964 1.7964 0 0 1-.7072-1.1637c-.1555-.9799.5129-1.9003 1.4928-2.0559V9.3946a.3542.3542 0 0 1 .1674-.3155.3468.3468 0 0 1 .3541 0 .354.354 0 0 1 .1674.3155v1.159l.0129.0064a1.8028 1.8028 0 0 1 1.2878 1.378 1.7835 1.7835 0 0 1-.6439 1.7836l3.3889 7.0507.8481 1.7643zM12.9841 12.306c.0042-.6081-.4854-1.1044-1.0935-1.1085a1.1204 1.1204 0 0 0-.7856.3219 1.101 1.101 0 0 0-.323.7716c-.0042.6081.4854 1.1044 1.0935 1.1085h.0077c.6046 0 1.0967-.488 1.1009-1.0935zm-1.027 5.2768c-.1119.0005-.2121.0632-.2571.1553l-1.4127 3.0342h3.3733l-1.4564-3.0328a.274.274 0 0 0-.2471-.1567zm8.1432-6.7459l-.0129-.0001h-.8177a.103.103 0 0 0-.103.103v12.9103a.103.103 0 0 0 .0966.103h.8435c.9861-.0035 1.7836-.804 1.7836-1.79V9.0468c0 .9887-.8014 1.7901-1.7901 1.7901zM2.6098 5.0161v.019c.0039.816.6719 1.483 1.4874 1.4869a12.061 12.061 0 0 1 .1309-.0034h1.1286c.1972-1.315.7607-2.525 1.638-3.4859H4.0993c-.9266.0031-1.6971.6401-1.9191 1.4975.2417.0355.4296.235.4296.4859zm6.3381-2.8977L7.9112.3284a.219.219 0 0 1 0-.2189A.2384.2384 0 0 1 8.098 0a.219.219 0 0 1 .1867.1094l1.0496 1.8158a6.4907 6.4907 0 0 1 5.3186 0L15.696.1094a.2189.2189 0 0 1 .3734.2189l-1.0302 1.79c1.6671.9125 2.7974 2.5439 3.0975 4.4018l-12.286-.0014c.3004-1.8572 1.4305-3.488 3.0972-4.4003zm5.3774 2.6202a.515.515 0 0 0 .5271.5028.515.515 0 0 0 .5151-.5151.5213.5213 0 0 0-.8885-.367.5151.5151 0 0 0-.1537.3793zm-5.7178-.0067a.5151.5151 0 0 0 .5207.5095.5086.5086 0 0 0 .367-.1481.5215.5215 0 1 0-.734-.7341.515.515 0 0 0-.1537.3727z"
+                    />
+                  </svg>
+                  <span>Android Studio</span>
+                </li>
+                <li class="skill-chip" role="listitem">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#FF6C37"
+                      d="M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"
+                    />
+                  </svg>
+                  <span>Postman</span>
+                </li>
+              </ul>
+              <ul class="marquee-group" aria-hidden="true">
+                <li class="skill-chip">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#FFCA28"
+                      d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"
+                    />
+                  </svg>
+                  <span>Firebase</span>
+                </li>
+                <li class="skill-chip">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#3ECF8E"
+                      d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"
+                    />
+                  </svg>
+                  <span>Supabase</span>
+                </li>
+                <li class="skill-chip">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                  <span>REST APIs</span>
+                </li>
+                <li class="skill-chip">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9" />
+                  </svg>
+                  <span>Dio</span>
+                </li>
+                <li class="skill-chip">
+                  <svg
+                    class="skill-icon-generic"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                  </svg>
+                  <span>SQL</span>
+                </li>
+                <li class="skill-chip">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#F05032"
+                      d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"
+                    />
+                  </svg>
+                  <span>Git</span>
+                </li>
+                <li class="skill-chip">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#F0F0F0"
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    />
+                  </svg>
+                  <span>GitHub</span>
+                </li>
+                <li class="skill-chip">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#007ACC"
+                      d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"
+                    />
+                  </svg>
+                  <span>VS Code</span>
+                </li>
+                <li class="skill-chip">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#3DDC84"
+                      d="M19.2693 10.3368c-.3321 0-.6026.2705-.6026.6031v9.8324h-1.7379l-3.3355-6.9396c.476-.5387.6797-1.286.5243-2.0009a2.2862 2.2862 0 0 0-1.2893-1.6248v-.8124c.0121-.2871-.1426-.5787-.4043-.7407-.1391-.0825-.2884-.1234-.4402-.1234a.8478.8478 0 0 0-.4318.1182c-.2701.1671-.4248.4587-.4123.7662l-.0003.721c-1.0149.3668-1.6619 1.4153-1.4867 2.5197a2.282 2.282 0 0 0 .5916 1.2103l-3.2096 6.9064H4.0928c-1.0949-.007-1.9797-.8948-1.9832-1.9896V5.016c-.0055 1.1024.8836 2.0006 1.9859 2.0062a2.024 2.024 0 0 0 .1326-.0037h14.7453s2.5343-.2189 2.8619 1.5392c-.2491.0287-.4449.2321-.4449.4889 0 .7115-.5791 1.2901-1.3028 1.2901h-.8183zM17.222 22.5366c.2347.4837.0329 1.066-.4507 1.3007-.1296.0629-.2666.0895-.4018.0927a.9738.9738 0 0 1-.3194-.0455c-.024-.0078-.046-.0209-.0694-.0305a.9701.9701 0 0 1-.2277-.1321c-.0247-.0192-.0495-.038-.0724-.0598-.0825-.0783-.1574-.1672-.21-.2757l-1.2554-2.6143-1.5585-3.2452a.7725.7725 0 0 0-.6995-.4443h-.0024a.792.792 0 0 0-.7083.4443l-1.5109 3.2452-1.2321 2.6464a.9722.9722 0 0 1-.7985.5795c-.0626.0053-.1238-.0024-.185-.0087-.0344-.0036-.069-.0053-.1025-.0124-.0489-.0103-.0954-.0278-.142-.0452-.0301-.0113-.0613-.0197-.0901-.0339-.0496-.0244-.0948-.0565-.1397-.0889-.0217-.0156-.0457-.0275-.0662-.045a.9862.9862 0 0 1-.1695-.1844.9788.9788 0 0 1-.0708-.9852l.8469-1.8223 3.2676-7.0314a1.7964 1.7964 0 0 1-.7072-1.1637c-.1555-.9799.5129-1.9003 1.4928-2.0559V9.3946a.3542.3542 0 0 1 .1674-.3155.3468.3468 0 0 1 .3541 0 .354.354 0 0 1 .1674.3155v1.159l.0129.0064a1.8028 1.8028 0 0 1 1.2878 1.378 1.7835 1.7835 0 0 1-.6439 1.7836l3.3889 7.0507.8481 1.7643zM12.9841 12.306c.0042-.6081-.4854-1.1044-1.0935-1.1085a1.1204 1.1204 0 0 0-.7856.3219 1.101 1.101 0 0 0-.323.7716c-.0042.6081.4854 1.1044 1.0935 1.1085h.0077c.6046 0 1.0967-.488 1.1009-1.0935zm-1.027 5.2768c-.1119.0005-.2121.0632-.2571.1553l-1.4127 3.0342h3.3733l-1.4564-3.0328a.274.274 0 0 0-.2471-.1567zm8.1432-6.7459l-.0129-.0001h-.8177a.103.103 0 0 0-.103.103v12.9103a.103.103 0 0 0 .0966.103h.8435c.9861-.0035 1.7836-.804 1.7836-1.79V9.0468c0 .9887-.8014 1.7901-1.7901 1.7901zM2.6098 5.0161v.019c.0039.816.6719 1.483 1.4874 1.4869a12.061 12.061 0 0 1 .1309-.0034h1.1286c.1972-1.315.7607-2.525 1.638-3.4859H4.0993c-.9266.0031-1.6971.6401-1.9191 1.4975.2417.0355.4296.235.4296.4859zm6.3381-2.8977L7.9112.3284a.219.219 0 0 1 0-.2189A.2384.2384 0 0 1 8.098 0a.219.219 0 0 1 .1867.1094l1.0496 1.8158a6.4907 6.4907 0 0 1 5.3186 0L15.696.1094a.2189.2189 0 0 1 .3734.2189l-1.0302 1.79c1.6671.9125 2.7974 2.5439 3.0975 4.4018l-12.286-.0014c.3004-1.8572 1.4305-3.488 3.0972-4.4003zm5.3774 2.6202a.515.515 0 0 0 .5271.5028.515.515 0 0 0 .5151-.5151.5213.5213 0 0 0-.8885-.367.5151.5151 0 0 0-.1537.3793zm-5.7178-.0067a.5151.5151 0 0 0 .5207.5095.5086.5086 0 0 0 .367-.1481.5215.5215 0 1 0-.734-.7341.515.515 0 0 0-.1537.3727z"
+                    />
+                  </svg>
+                  <span>Android Studio</span>
+                </li>
+                <li class="skill-chip">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path
+                      fill="#FF6C37"
+                      d="M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"
+                    />
+                  </svg>
+                  <span>Postman</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -801,198 +1252,200 @@
       </div>
     </section>
 
-    <!-- ===== Work ===== -->
-    <section id="work" aria-label="Selected projects">
-      <div class="wrap">
-        <div class="section-head section-head--split reveal">
-          <div>
-            <div class="eyebrow">selected work</div>
-            <h2>Products I designed and built.</h2>
-          </div>
-          <div class="section-head-actions">
-            <a
-              href="https://github.com/Vhmmed"
-              class="btn-ghost"
-              target="_blank"
-              rel="noopener noreferrer"
-              >View GitHub
-              <svg
-                viewBox="0 0 24 24"
-                width="15"
-                height="15"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
-              </svg></a
-            >
-          </div>
+
+<!-- ===== Work ===== -->
+<section id="work" aria-label="Selected projects">
+  <div class="wrap">
+    <div class="section-head section-head--split reveal">
+      <div>
+        <div class="eyebrow">selected work</div>
+        <h2>Products I designed and built.</h2>
         </div>
-        <div class="projects">
-          <article class="project reveal" data-slug="docara">
-            <div class="project-thumb" aria-hidden="true">
-              <img
-                src="assets/icons/docara.jpg"
-                alt="Docara app screenshot"
-                loading="lazy"
-              />
+      <div class="section-head-actions">
+        <a
+        href="https://github.com/Vhmmed"
+        class="btn-ghost"
+        target="_blank"
+        rel="noopener noreferrer"
+        >View GitHub
+        <svg
+        viewBox="0 0 24 24"
+        width="15"
+        height="15"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        >
+        <path d="M7 17 17 7" />
+        <path d="M7 7h10v10" />
+        </svg></a
+      >
+      </div>
+    </div>
+  <div class="projects">
+
+    <div class="project reveal">
+      <a class="project-main" href="projects/docara.html" data-slug="docara" aria-label="Open Docara project details">
+
+        <div class="project-thumb" aria-hidden="true">
+          <img
+          src="assets/icons/docara.jpg"
+          alt="Docara app screenshot"
+          loading="lazy"
+          width="1600"
+          height="688"
+          />
+          </div>
+        <div class="project-body">
+          <div class="ptop">
+            <h3>Docara</h3>
+            <div class="project-links">
+              <span class="status">MVP · active</span>
+              </div>
             </div>
-            <div class="project-body">
-              <div class="ptop">
-                <h3>Docara</h3>
-                <div class="project-links">
-                  <span class="status">MVP · active</span
-                  ><a
-                    href="https://github.com/Vhmmed/Docara"
-                    class="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Docara on GitHub"
-                    ><svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
-                      />
-                      <path d="M9 18c-4.51 2-5-2-7-2" /></svg
-                  ></a>
+          <p>
+            Medical appointment booking app connecting patients and doctors
+            — real-time clinic chat, live notifications, and role-based
+            dashboards, secured with row-level database policies.
+            </p>
+          <div class="tags">
+            <span class="tag">Flutter</span><span class="tag">Supabase</span
+              ><span class="tag">BLoC</span
+                ><span class="tag">Clean Architecture</span>
                 </div>
               </div>
-              <p>
-                Medical appointment booking app connecting patients and doctors
-                — real-time clinic chat, live notifications, and role-based
-                dashboards, secured with row-level database policies.
-              </p>
-              <div class="tags">
-                <span class="tag">Flutter</span><span class="tag">Supabase</span
-                ><span class="tag">BLoC</span
-                ><span class="tag">Clean Architecture</span>
-              </div>
-            </div>
-          </article>
+            </a>
+          <a class="project-link project-link-gh" href="https://github.com/Vhmmed/Docara" target="_blank" rel="noopener noreferrer" aria-label="Docara on GitHub"><svg
+            viewBox="0 0 24 24"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            >
+            <path
+            d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
+            />
+            <path d="M9 18c-4.51 2-5-2-7-2" /></svg
+            ></a>
+          </div>
 
-          <article class="project reveal" data-slug="dari">
+
+        <div class="project reveal">
+          <a class="project-main" href="projects/dari.html" data-slug="dari" aria-label="Open DARI project details">
+
             <div class="project-thumb" aria-hidden="true">
               <svg viewBox="0 0 280 120" fill="none">
                 <rect width="280" height="120" rx="10" fill="#151A1F" />
                 <path
-                  d="M50 80V42l20-14 20 14v38"
-                  stroke="#8FBAC7"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                d="M50 80V42l20-14 20 14v38"
+                stroke="#8FBAC7"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
                 />
                 <rect
-                  x="56"
-                  y="58"
-                  width="12"
-                  height="14"
-                  rx="1"
-                  fill="#1a2830"
-                  stroke="#8FBAC7"
-                  stroke-width="1.2"
+                x="56"
+                y="58"
+                width="12"
+                height="14"
+                rx="1"
+                fill="#1a2830"
+                stroke="#8FBAC7"
+                stroke-width="1.2"
                 />
                 <path
-                  d="M100 40h56M100 54h40M100 68h48"
-                  stroke="#242B31"
-                  stroke-width="5"
-                  stroke-linecap="round"
+                d="M100 40h56M100 54h40M100 68h48"
+                stroke="#242B31"
+                stroke-width="5"
+                stroke-linecap="round"
                 />
                 <circle
-                  cx="220"
-                  cy="60"
-                  r="24"
-                  fill="none"
-                  stroke="#8FBAC7"
-                  stroke-width="1.5"
+                cx="220"
+                cy="60"
+                r="24"
+                fill="none"
+                stroke="#8FBAC7"
+                stroke-width="1.5"
                 />
                 <path
-                  d="M212 60l5 5 11-11"
-                  stroke="#8FBAC7"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                d="M212 60l5 5 11-11"
+                stroke="#8FBAC7"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
                 />
-              </svg>
-            </div>
+                </svg>
+              </div>
             <div class="project-body">
               <div class="ptop">
                 <h3>DARI</h3>
                 <div class="project-links">
-                  <span class="status">MVP · active</span
-                  ><a
-                    href="https://github.com/Vhmmed"
-                    class="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="DARI on GitHub"
-                    ><svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
-                      />
-                      <path d="M9 18c-4.51 2-5-2-7-2" /></svg
-                  ></a>
+                  <span class="status">MVP · active</span>
+                  </div>
                 </div>
-              </div>
               <p>
                 Student housing rental platform for Egypt — Arabic-first design,
                 listings, booking requests, and separate Student/Landlord
                 onboarding flows.
-              </p>
+                </p>
               <div class="tags">
                 <span class="tag">Flutter</span><span class="tag">Supabase</span
-                ><span class="tag">RTL Design</span>
-              </div>
+                  ><span class="tag">RTL Design</span>
+                  </div>
+                </div>
+              </a>
+            <a class="project-link project-link-gh" href="https://github.com/Vhmmed" target="_blank" rel="noopener noreferrer" aria-label="DARI on GitHub"><svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              >
+              <path
+              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
+              />
+              <path d="M9 18c-4.51 2-5-2-7-2" /></svg
+              ></a>
             </div>
-          </article>
 
-          <article class="project reveal" data-slug="voyage">
-            <div class="project-thumb" aria-hidden="true">
-              <svg viewBox="0 0 280 120" fill="none">
-                <rect width="280" height="120" rx="10" fill="#151A1F" />
-                <circle
+
+          <div class="project reveal">
+            <a class="project-main" href="projects/voyage.html" data-slug="voyage" aria-label="Open Voyage project details">
+
+              <div class="project-thumb" aria-hidden="true">
+                <svg viewBox="0 0 280 120" fill="none">
+                  <rect width="280" height="120" rx="10" fill="#151A1F" />
+                  <circle
                   cx="60"
                   cy="60"
                   r="26"
                   fill="#1a2830"
                   stroke="#8FBAC7"
                   stroke-width="1.5"
-                />
-                <path
+                  />
+                  <path
                   d="M60 38v24l14 8"
                   stroke="#8FBAC7"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                />
-                <path
+                  />
+                  <path
                   d="M110 42h60M110 56h44M110 70h52"
                   stroke="#242B31"
                   stroke-width="5"
                   stroke-linecap="round"
-                />
-                <rect
+                  />
+                  <rect
                   x="210"
                   y="38"
                   width="52"
@@ -1001,242 +1454,235 @@
                   fill="#1a2830"
                   stroke="#8FBAC7"
                   stroke-width="1.5"
-                />
-                <path
+                  />
+                  <path
                   d="M222 52h28M222 62h20"
                   stroke="#8FBAC7"
                   stroke-width="1.5"
                   stroke-linecap="round"
-                />
-              </svg>
-            </div>
-            <div class="project-body">
-              <div class="ptop">
-                <h3>Voyage</h3>
-                <div class="project-links">
-                  <span class="status">graduation project</span
-                  ><a
-                    href="https://github.com/Vhmmed/VOYAGE"
-                    class="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Voyage on GitHub"
-                    ><svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
-                      />
-                      <path d="M9 18c-4.51 2-5-2-7-2" /></svg
-                  ></a>
+                  />
+                  </svg>
                 </div>
-              </div>
-              <p>
-                Luxury travel booking app — refactored to a feature-based
-                architecture and built out Search, Booking Confirmation, and My
-                Bookings end to end.
-              </p>
-              <div class="tags">
-                <span class="tag">Flutter</span
-                ><span class="tag">Feature-first</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project reveal" data-slug="eazy">
-            <div class="project-thumb" aria-hidden="true">
-              <img
-                src="assets/icons/eazy.jpg"
-                alt="Eazy app screenshot"
-                loading="lazy"
-              />
-            </div>
-            <div class="project-body">
-              <div class="ptop">
-                <h3>Eazy</h3>
-                <div class="project-links">
-                  <span class="status">shipped</span
-                  ><a
-                    href="https://github.com/Vhmmed"
-                    class="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Eazy on GitHub"
-                    ><svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
-                      />
-                      <path d="M9 18c-4.51 2-5-2-7-2" /></svg
-                  ></a>
-                </div>
-              </div>
-              <p>
-                Arabic-first English-learning app with a full custom backend —
-                auth flow with OTP, standardized animated dialogs, feature-first
-                refactor.
-              </p>
-              <div class="tags">
-                <span class="tag">Flutter</span><span class="tag">Node.js</span
-                ><span class="tag">PostgreSQL</span
-                ><span class="tag">Firebase</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project reveal" data-slug="bookly">
-            <div class="project-thumb" aria-hidden="true">
-              <img
-                src="assets/icons/bookly.png"
-                alt="Bookly app screenshot"
-                loading="lazy"
-              />
-            </div>
-            <div class="project-body">
-              <div class="ptop">
-                <h3>Bookly App</h3>
-                <div class="project-links">
-                  <span class="status">built</span
-                  ><a
-                    href="https://github.com/Vhmmed/Bookly_App"
-                    class="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Bookly App on GitHub"
-                    ><svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
-                      />
-                      <path d="M9 18c-4.51 2-5-2-7-2" /></svg
-                  ></a>
-                </div>
-              </div>
-              <p>
-                Flutter app for browsing books online, with search and filtering
-                backed by pagination.
-              </p>
-              <div class="tags">
-                <span class="tag">Flutter</span
-                ><span class="tag">BLoC (Cubit)</span
-                ><span class="tag">MVVM</span><span class="tag">REST API</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project reveal" data-slug="shopping">
-            <div class="project-thumb" aria-hidden="true">
-              <svg viewBox="0 0 280 120" fill="none">
-                <rect width="280" height="120" rx="10" fill="#151A1F" />
-                <rect
-                  x="36"
-                  y="28"
-                  width="52"
-                  height="56"
-                  rx="6"
-                  fill="#1a2830"
-                  stroke="#8FBAC7"
-                  stroke-width="1.5"
-                />
+              <div class="project-body">
+                <div class="ptop">
+                  <h3>Voyage</h3>
+                  <div class="project-links">
+                    <span class="status">graduation project</span>
+                    </div>
+                  </div>
+                <p>
+                  Luxury travel booking app — refactored to a feature-based
+                  architecture and built out Search, Booking Confirmation, and My
+                  Bookings end to end.
+                  </p>
+                <div class="tags">
+                  <span class="tag">Flutter</span
+                    ><span class="tag">Feature-first</span>
+                    </div>
+                  </div>
+                </a>
+              <a class="project-link project-link-gh" href="https://github.com/Vhmmed/VOYAGE" target="_blank" rel="noopener noreferrer" aria-label="Voyage on GitHub"><svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                >
                 <path
-                  d="M52 44h20M52 52h14M52 60h18"
-                  stroke="#8FBAC7"
-                  stroke-width="1.2"
-                  stroke-linecap="round"
-                  opacity=".5"
+                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
                 />
-                <circle cx="62" cy="72" r="4" fill="#8FBAC7" opacity=".3" />
-                <path
-                  d="M108 42h60M108 56h44M108 70h52"
-                  stroke="#242B31"
-                  stroke-width="5"
-                  stroke-linecap="round"
-                />
-                <rect
-                  x="206"
-                  y="36"
-                  width="50"
-                  height="40"
-                  rx="8"
-                  fill="#1a2830"
-                  stroke="#8FBAC7"
-                  stroke-width="1.5"
-                />
-                <path
-                  d="M220 50l6 6 10-10"
-                  stroke="#8FBAC7"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </div>
-            <div class="project-body">
-              <div class="ptop">
-                <h3>Shopping App</h3>
-                <div class="project-links">
-                  <span class="status">built</span
-                  ><a
-                    href="https://github.com/Vhmmed"
-                    class="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Shopping App on GitHub"
-                    ><svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
+                <path d="M9 18c-4.51 2-5-2-7-2" /></svg
+                ></a>
+              </div>
+
+
+            <div class="project reveal">
+              <a class="project-main" href="projects/eazy.html" data-slug="eazy" aria-label="Open Eazy project details">
+
+                <div class="project-thumb" aria-hidden="true">
+                  <img
+                  src="assets/icons/eazy.jpg"
+                  alt="Eazy app screenshot"
+                  loading="lazy"
+                  width="1024"
+                  height="559"
+                  />
+                  </div>
+                <div class="project-body">
+                  <div class="ptop">
+                    <h3>Eazy</h3>
+                    <div class="project-links">
+                      <span class="status">shipped</span>
+                      </div>
+                    </div>
+                  <p>
+                    Arabic-first English-learning app with a full custom backend —
+                    auth flow with OTP, standardized animated dialogs, feature-first
+                    refactor.
+                    </p>
+                  <div class="tags">
+                    <span class="tag">Flutter</span><span class="tag">Node.js</span
+                      ><span class="tag">PostgreSQL</span
+                        ><span class="tag">Firebase</span>
+                        </div>
+                      </div>
+                    </a>
+                  <a class="project-link project-link-gh" href="https://github.com/Vhmmed" target="_blank" rel="noopener noreferrer" aria-label="Eazy on GitHub"><svg
+                    viewBox="0 0 24 24"
+                    width="15"
+                    height="15"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
                     >
-                      <path
-                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
+                    <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
+                    />
+                    <path d="M9 18c-4.51 2-5-2-7-2" /></svg
+                    ></a>
+                  </div>
+
+
+                <div class="project reveal">
+                  <a class="project-main" href="projects/bookly.html" data-slug="bookly" aria-label="Open Bookly App project details">
+
+                    <div class="project-thumb" aria-hidden="true">
+                      <img
+                      src="assets/icons/bookly.webp"
+                      alt="Bookly app screenshot"
+                      loading="lazy"
+                      width="640"
+                      height="216"
                       />
-                      <path d="M9 18c-4.51 2-5-2-7-2" /></svg
-                  ></a>
-                </div>
-              </div>
-              <p>
-                Flutter e-commerce app with Firebase Auth, cart and checkout
-                backed by real-time Firestore state, and full Arabic RTL
-                support.
-              </p>
-              <div class="tags">
-                <span class="tag">Flutter</span><span class="tag">Firebase</span
-                ><span class="tag">BLoC (Cubit)</span
-                ><span class="tag">Hive</span><span class="tag">RTL</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+                      </div>
+                    <div class="project-body">
+                      <div class="ptop">
+                        <h3>Bookly App</h3>
+                        <div class="project-links">
+                          <span class="status">built</span>
+                          </div>
+                        </div>
+                      <p>
+                        Flutter app for browsing books online, with search and filtering
+                        backed by pagination.
+                        </p>
+                      <div class="tags">
+                        <span class="tag">Flutter</span
+                          ><span class="tag">BLoC (Cubit)</span
+                            ><span class="tag">MVVM</span><span class="tag">REST API</span>
+                            </div>
+                          </div>
+                        </a>
+                      <a class="project-link project-link-gh" href="https://github.com/Vhmmed/Bookly_App" target="_blank" rel="noopener noreferrer" aria-label="Bookly App on GitHub"><svg
+                        viewBox="0 0 24 24"
+                        width="15"
+                        height="15"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        >
+                        <path
+                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
+                        />
+                        <path d="M9 18c-4.51 2-5-2-7-2" /></svg
+                        ></a>
+                      </div>
+
+
+                    <div class="project reveal">
+                      <a class="project-main" href="projects/shopping.html" data-slug="shopping" aria-label="Open Shopping App project details">
+
+                        <div class="project-thumb" aria-hidden="true">
+                          <svg viewBox="0 0 280 120" fill="none">
+                            <rect width="280" height="120" rx="10" fill="#151A1F" />
+                            <rect
+                            x="36"
+                            y="28"
+                            width="52"
+                            height="56"
+                            rx="6"
+                            fill="#1a2830"
+                            stroke="#8FBAC7"
+                            stroke-width="1.5"
+                            />
+                            <path
+                            d="M52 44h20M52 52h14M52 60h18"
+                            stroke="#8FBAC7"
+                            stroke-width="1.2"
+                            stroke-linecap="round"
+                            opacity=".5"
+                            />
+                            <circle cx="62" cy="72" r="4" fill="#8FBAC7" opacity=".3" />
+                            <path
+                            d="M108 42h60M108 56h44M108 70h52"
+                            stroke="#242B31"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                            />
+                            <rect
+                            x="206"
+                            y="36"
+                            width="50"
+                            height="40"
+                            rx="8"
+                            fill="#1a2830"
+                            stroke="#8FBAC7"
+                            stroke-width="1.5"
+                            />
+                            <path
+                            d="M220 50l6 6 10-10"
+                            stroke="#8FBAC7"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            />
+                            </svg>
+                          </div>
+                        <div class="project-body">
+                          <div class="ptop">
+                            <h3>Shopping App</h3>
+                            <div class="project-links">
+                              <span class="status">built</span>
+                              </div>
+                            </div>
+                          <p>
+                            Flutter e-commerce app with Firebase Auth, cart and checkout
+                            backed by real-time Firestore state, and full Arabic RTL
+                            support.
+                            </p>
+                          <div class="tags">
+                            <span class="tag">Flutter</span><span class="tag">Firebase</span
+                              ><span class="tag">BLoC (Cubit)</span
+                                ><span class="tag">Hive</span><span class="tag">RTL</span>
+                                </div>
+                              </div>
+                            </a>
+                          <a class="project-link project-link-gh" href="https://github.com/Vhmmed" target="_blank" rel="noopener noreferrer" aria-label="Shopping App on GitHub"><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            >
+                            <path
+                            d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
+                            />
+                            <path d="M9 18c-4.51 2-5-2-7-2" /></svg
+                            ></a>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
 
     <!-- ===== Process ===== -->
     <section id="process" class="reveal" aria-label="Development process">
@@ -1251,126 +1697,155 @@
           </p>
         </div>
 
-        <div class="commit-log" role="list" aria-label="Commit history">
-          <div class="commit" role="listitem">
-            <div class="commit-tag"><span class="v">v1.0</span> — design</div>
-            <h3>Designed a ticket-style appointment card</h3>
-            <p>
-              Replaced a generic list-row card with a boarding-pass layout: a
-              dashed divider with a circular notch, a rotated status stamp, and
-              a decorative barcode.
-            </p>
-            <div class="ticket-mini">
-              <div class="row1">
-                <span>AL SALAM MEDICAL</span><span>No. 014</span>
-              </div>
-              <div class="doc">
-                <div class="av" aria-hidden="true">NR</div>
-                <div>
-                  <div class="name">Dr. Nadia Rushdy</div>
-                  <div class="spec">Dermatology</div>
+        <!-- Same scroll-driven timeline system as Experience (see
+             .timeline--experience): a two-layer line (track + accent fill)
+             that fills with scroll, plus per-point dot pops and staggered card
+             reveals driven by the shared initScrollTimeline() in script.js.
+             The .commit-log/.commit classes are kept so all commit content
+             styling stays intact — the timeline only adds the line + animation
+             treatment. -->
+        <div
+          class="timeline timeline--process commit-log"
+          role="list"
+          aria-label="Commit history"
+        >
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-track-fill"></div>
+          </div>
+
+          <div class="commit timeline-item" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="commit-tag"><span class="v">v1.0</span> — design</div>
+              <h3>Designed a ticket-style appointment card</h3>
+              <p>
+                Replaced a generic list-row card with a boarding-pass layout: a
+                dashed divider with a circular notch, a rotated status stamp,
+                and a decorative barcode.
+              </p>
+              <div class="ticket-mini">
+                <div class="row1">
+                  <span>AL SALAM MEDICAL</span><span>No. 014</span>
                 </div>
-              </div>
-              <div class="divider"></div>
-              <div class="foot">
-                <span class="ok">Thu Jul 16 · 5:30 PM</span
-                ><span class="ok">CONFIRMED</span>
+                <div class="doc">
+                  <div class="av" aria-hidden="true">NR</div>
+                  <div>
+                    <div class="name">Dr. Nadia Rushdy</div>
+                    <div class="spec">Dermatology</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="foot">
+                  <span class="ok">Thu Jul 16 · 5:30 PM</span
+                  ><span class="ok">CONFIRMED</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="commit" role="listitem">
-            <div class="commit-tag">
-              <span class="v">v1.1</span> — wire to real data
-            </div>
-            <h3>Connected it to the live Cubit, not mock data</h3>
-            <p>
-              Required raw <span class="mono">flutter analyze</span> and
-              <span class="mono">flutter test</span> output before accepting the
-              implementation.
-            </p>
-            <div class="diff-box">
-              <div class="neutral">$ flutter test</div>
-              <div class="add">+ 00:00 +6: All tests passed!</div>
+          <div class="commit timeline-item" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="commit-tag">
+                <span class="v">v1.1</span> — wire to real data
+              </div>
+              <h3>Connected it to the live Cubit, not mock data</h3>
+              <p>
+                Required raw <span class="mono">flutter analyze</span> and
+                <span class="mono">flutter test</span> output before accepting
+                the implementation.
+              </p>
+              <div class="diff-box">
+                <div class="neutral">$ flutter test</div>
+                <div class="add">+ 00:00 +6: All tests passed!</div>
+              </div>
             </div>
           </div>
 
-          <div class="commit fix" role="listitem">
-            <div class="commit-tag">
-              <span class="v">v1.2</span> — bug found on reuse
-            </div>
-            <h3>
-              Reusing the card on the home screen silently dropped the date
-            </h3>
-            <p>
-              Adding a "Join video call" button replaced the whole footer
-              instead of extending it — the card rendered with no date at all.
-            </p>
-            <div class="diff-box">
-              <div class="rm">- child: trailingAction ?? _defaultFooter(d)</div>
-              <div class="add">
-                + child: Column(children: [_defaultFooter(d), if (trailingAction
-                != null) trailingAction])
+          <div class="commit fix timeline-item" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="commit-tag">
+                <span class="v">v1.2</span> — bug found on reuse
               </div>
-            </div>
-            <div class="ticket-mini" id="bug-demo">
-              <div class="row1">
-                <span>AL SALAM MEDICAL</span><span>No. 014</span>
-              </div>
-              <div class="doc">
-                <div class="av" aria-hidden="true">NR</div>
-                <div>
-                  <div class="name">Dr. Nadia Rushdy</div>
-                  <div class="spec">Dermatology</div>
+              <h3>
+                Reusing the card on the home screen silently dropped the date
+              </h3>
+              <p>
+                Adding a "Join video call" button replaced the whole footer
+                instead of extending it — the card rendered with no date at
+                all.
+              </p>
+              <div class="diff-box">
+                <div class="rm">- child: trailingAction ?? _defaultFooter(d)</div>
+                <div class="add">
+                  + child: Column(children: [_defaultFooter(d), if
+                  (trailingAction != null) trailingAction])
                 </div>
               </div>
-              <div class="divider"></div>
-              <div class="foot">
-                <span class="ok bug-date">Thu Jul 16 · 5:30 PM</span
-                ><span class="ok">CONFIRMED</span>
+              <div class="ticket-mini" id="bug-demo">
+                <div class="row1">
+                  <span>AL SALAM MEDICAL</span><span>No. 014</span>
+                </div>
+                <div class="doc">
+                  <div class="av" aria-hidden="true">NR</div>
+                  <div>
+                    <div class="name">Dr. Nadia Rushdy</div>
+                    <div class="spec">Dermatology</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="foot">
+                  <span class="ok bug-date">Thu Jul 16 · 5:30 PM</span
+                  ><span class="ok">CONFIRMED</span>
+                </div>
+                <button
+                  class="bug-toggle"
+                  id="bug-toggle"
+                  type="button"
+                  aria-label="Toggle bug demonstration"
+                >
+                  Simulate the bug
+                </button>
               </div>
-              <button
-                class="bug-toggle"
-                id="bug-toggle"
-                type="button"
-                aria-label="Toggle bug demonstration"
-              >
-                Simulate the bug
-              </button>
             </div>
           </div>
 
-          <div class="commit verify" role="listitem">
-            <div class="commit-tag">
-              <span class="v">v1.3</span> — verified, not assumed
-            </div>
-            <h3>Added a test that would have caught it the first time</h3>
-            <p>
-              A new test asserts date, time, and the trailing action all render
-              together — so this regression can't ship silently again.
-            </p>
-            <div class="ticket-mini">
-              <div class="row1">
-                <span>AL SALAM MEDICAL</span><span>No. 014</span>
+          <div class="commit verify timeline-item" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="commit-tag">
+                <span class="v">v1.3</span> — verified, not assumed
               </div>
-              <div class="doc">
-                <div class="av" aria-hidden="true">NR</div>
-                <div>
-                  <div class="name">Dr. Nadia Rushdy</div>
-                  <div class="spec">Dermatology</div>
+              <h3>Added a test that would have caught it the first time</h3>
+              <p>
+                A new test asserts date, time, and the trailing action all
+                render together — so this regression can't ship silently again.
+              </p>
+              <div class="ticket-mini">
+                <div class="row1">
+                  <span>AL SALAM MEDICAL</span><span>No. 014</span>
                 </div>
+                <div class="doc">
+                  <div class="av" aria-hidden="true">NR</div>
+                  <div>
+                    <div class="name">Dr. Nadia Rushdy</div>
+                    <div class="spec">Dermatology</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="foot">
+                  <span class="ok">Thu Jul 16 · 5:30 PM</span
+                  ><span class="ok">PENDING</span>
+                </div>
+                <div class="btn">Join video call</div>
               </div>
-              <div class="divider"></div>
-              <div class="foot">
-                <span class="ok">Thu Jul 16 · 5:30 PM</span
-                ><span class="ok">PENDING</span>
-              </div>
-              <div class="btn">Join video call</div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
 
     <!-- ===== Education & Certifications ===== -->
     <section
@@ -1434,13 +1909,49 @@
             </svg>
             Certifications
           </h3>
+          <div class="cert-filters" role="group" aria-label="Filter certifications by year">
+            <button type="button" class="cert-filter is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="cert-filter" data-filter="2026" aria-pressed="false">2026</button>
+            <button type="button" class="cert-filter" data-filter="2025" aria-pressed="false">2025</button>
+          </div>
           <div class="certs-grid" role="list">
-            <div class="cert-card" role="listitem">
-              <div class="cert-card-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="8" r="7"></circle>
-                  <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                </svg>
+            <div class="cert-card reveal" role="listitem" data-year="2026">
+              <div class="cert-card-thumb">
+                <img src="assets/certificate/Google.webp" data-full="assets/certificate/Google.png" alt="Google AI Career Certificate" loading="lazy" width="600" height="463" />
+              </div>
+              <div class="cert-card-content">
+                <h4 class="cert-card-title">Google AI Career Certificate</h4>
+                <div class="cert-card-meta">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  <span>Coursera</span>
+                </div>
+                <div class="cert-card-meta">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span>2026</span>
+                </div>
+                <span class="cert-card-link">
+                  View certificate
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path>
+                    <path d="M9 21H3v-6"></path>
+                    <path d="M21 3l-7 7"></path>
+                    <path d="M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="cert-card reveal" role="listitem" data-year="2026">
+              <div class="cert-card-thumb">
+                <img src="assets/certificate/HCIA.webp" data-full="assets/certificate/HCIA.png" alt="HCIA-AI V4.0 certificate" loading="lazy" width="600" height="848" />
               </div>
               <div class="cert-card-content">
                 <h4 class="cert-card-title">HCIA-AI V4.0</h4>
@@ -1460,23 +1971,21 @@
                   </svg>
                   <span>May 2026</span>
                 </div>
-                <span class="cert-card-link cert-card-link--pending" aria-disabled="true">
-                  Coming soon
+                <span class="cert-card-link">
+                  View certificate
                   <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="8" x2="12" y2="12"></line>
-                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    <path d="M15 3h6v6"></path>
+                    <path d="M9 21H3v-6"></path>
+                    <path d="M21 3l-7 7"></path>
+                    <path d="M3 21l7-7"></path>
                   </svg>
                 </span>
               </div>
             </div>
 
-            <div class="cert-card" role="listitem">
-              <div class="cert-card-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="8" r="7"></circle>
-                  <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                </svg>
+            <div class="cert-card reveal" role="listitem" data-year="2025">
+              <div class="cert-card-thumb">
+                <img src="assets/certificate/spring.webp" data-full="assets/certificate/spring.png" alt="Mobile Development certificate" loading="lazy" width="600" height="423" />
               </div>
               <div class="cert-card-content">
                 <h4 class="cert-card-title">Mobile Development</h4>
@@ -1496,23 +2005,21 @@
                   </svg>
                   <span>Oct 2025</span>
                 </div>
-                <span class="cert-card-link cert-card-link--pending" aria-disabled="true">
-                  Coming soon
+                <span class="cert-card-link">
+                  View certificate
                   <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="8" x2="12" y2="12"></line>
-                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    <path d="M15 3h6v6"></path>
+                    <path d="M9 21H3v-6"></path>
+                    <path d="M21 3l-7 7"></path>
+                    <path d="M3 21l7-7"></path>
                   </svg>
                 </span>
               </div>
             </div>
 
-            <div class="cert-card" role="listitem">
-              <div class="cert-card-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="8" r="7"></circle>
-                  <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                </svg>
+            <div class="cert-card reveal" role="listitem" data-year="2025">
+              <div class="cert-card-thumb">
+                <img src="assets/certificate/Flutter.webp" data-full="assets/certificate/Flutter.png" alt="Flutter Diploma certificate" loading="lazy" width="600" height="424" />
               </div>
               <div class="cert-card-content">
                 <h4 class="cert-card-title">Flutter Diploma</h4>
@@ -1532,12 +2039,13 @@
                   </svg>
                   <span>Jun 2025</span>
                 </div>
-                <span class="cert-card-link cert-card-link--pending" aria-disabled="true">
-                  Coming soon
+                <span class="cert-card-link">
+                  View certificate
                   <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="8" x2="12" y2="12"></line>
-                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    <path d="M15 3h6v6"></path>
+                    <path d="M9 21H3v-6"></path>
+                    <path d="M21 3l-7 7"></path>
+                    <path d="M3 21l7-7"></path>
                   </svg>
                 </span>
               </div>
@@ -1555,8 +2063,8 @@
           <h2>Things I build for fun and learning.</h2>
         </div>
         <div class="hobby-grid" role="list">
-          <div class="hobby" role="listitem">
-            <h4>RFID Attendance System</h4>
+          <div class="hobby reveal" role="listitem">
+            <h3>RFID Attendance System</h3>
             <p>
               MFRC522/PN532 reader with DS3231 RTC, I2C LCD display, and ESP8266
               — logs attendance to Google Sheets over HTTP.
@@ -1566,8 +2074,8 @@
               ><span class="tag">RFID</span>
             </div>
           </div>
-          <div class="hobby" role="listitem">
-            <h4>Seven-Segment Counter</h4>
+          <div class="hobby reveal" role="listitem">
+            <h3>Seven-Segment Counter</h3>
             <p>
               Display counter with LED animation on Arduino — hardware-level
               timing and multiplexing.
@@ -1576,8 +2084,8 @@
               <span class="tag">Arduino</span><span class="tag">Hardware</span>
             </div>
           </div>
-          <div class="hobby" role="listitem">
-            <h4>Hangery App</h4>
+          <div class="hobby reveal" role="listitem">
+            <h3>Hangery App</h3>
             <p>
               Food delivery app project — debugged Dio/Laravel API integration
               (auth headers, expired tokens, 401 handling).
@@ -1710,8 +2218,9 @@
         </div>
       </div>
     </section>
+    </main>
 
-    <footer role="contentinfo">
+    <footer role="contentinfo" class="reveal">
       <div class="wrap footer-inner">
         <span class="version-tag" style="margin-bottom: 0"
           ><span class="live-dot" aria-hidden="true"></span> currently shipping
@@ -1723,6 +2232,35 @@
         >
       </div>
     </footer>
+
+    <!-- Certificate preview lightbox -->
+    <div
+      class="cert-lightbox"
+      id="cert-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="Certificate preview"
+    >
+      <div class="cert-lightbox-backdrop" data-lightbox-close></div>
+      <div class="cert-lightbox-panel">
+        <button
+          type="button"
+          class="cert-lightbox-close"
+          data-lightbox-close
+          aria-label="Close certificate preview"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <figure class="cert-lightbox-figure">
+          <img class="cert-lightbox-img" src="" alt="" />
+          <figcaption class="cert-lightbox-caption"></figcaption>
+        </figure>
+      </div>
+    </div>
 
     <script src="script.js"></script>
   </body>

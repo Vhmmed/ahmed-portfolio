@@ -33,8 +33,10 @@
 .nav-link:hover{ color:var(--ink); background:var(--bg-2); }
 .nav-link.active{ color:var(--bg); background:var(--ink); }
 
-/* Theme toggle — dark shows sun (switch to light), light shows moon */
+/* Theme toggle — dark shows sun (switch to light), light shows moon.
+   Both icons are stacked and cross-fade with a small rotate/scale on swap. */
 .theme-toggle{
+  position:relative;
   width:38px; height:38px; border-radius:50%; flex-shrink:0;
   display:flex; align-items:center; justify-content:center;
   background:var(--surface); border:1px solid var(--line-strong);
@@ -45,9 +47,23 @@
   border-color:var(--accent); color:var(--accent);
   box-shadow:0 0 0 3px rgba(143,186,199,0.12);
 }
-.theme-toggle .icon-moon{ display:none; }
-[data-theme="light"] .theme-toggle .icon-sun{ display:none; }
-[data-theme="light"] .theme-toggle .icon-moon{ display:block; }
+.theme-toggle svg{
+  position:absolute; top:50%; left:50%;
+  width:17px; height:17px;
+  transition:transform .45s cubic-bezier(.4,0,.2,1), opacity .25s ease-out;
+}
+.theme-toggle .icon-sun{
+  transform:translate(-50%,-50%) rotate(0deg) scale(1); opacity:1;
+}
+.theme-toggle .icon-moon{
+  transform:translate(-50%,-50%) rotate(-90deg) scale(.35); opacity:0;
+}
+[data-theme="light"] .theme-toggle .icon-sun{
+  transform:translate(-50%,-50%) rotate(90deg) scale(.35); opacity:0;
+}
+[data-theme="light"] .theme-toggle .icon-moon{
+  transform:translate(-50%,-50%) rotate(0deg) scale(1); opacity:1;
+}
 
 /* Burger (mobile) */
 .nav-burger{
@@ -103,12 +119,18 @@
 @media (prefers-reduced-motion:reduce){
   .pulse-dot{ animation:none; box-shadow:0 0 0 3px rgba(95,184,138,0.2); }
   .nav-menu{ transition:none; }
+  .theme-toggle svg{ transition:none; }
 }
 
 /* ===== Hero ===== */
 .hero{
-  min-height:85vh; display:flex; align-items:center;
-  padding:150px 0  0  0 ;
+  /* Full viewport height (dvh tracks the mobile URL bar; vh is the fallback).
+     min-height (not height) so tall content can still grow the section. */
+  min-height:100vh; min-height:100dvh;
+  display:flex; align-items:center;
+  /* 150px top clears the fixed floating nav; mirrored on the bottom so the
+     flex centering keeps hero content centered within the full-height section */
+  padding:150px 0;
   position:relative; overflow:hidden;
 }
 .hero-bg{
@@ -119,6 +141,13 @@
   background:
     radial-gradient(ellipse 60% 50% at 50% 45%, rgba(143,186,199,0.07) 0%, transparent 70%),
     radial-gradient(circle at 20% 80%, rgba(95,184,138,0.04) 0%, transparent 50%);
+}
+/* Parallax wrapper for each blob. JS writes `transform` here (universally
+   supported) so it never collides with the blob's own float keyframe
+   animation, which animates `transform` on the child instead. */
+.hero-blob-wrap{
+  position:absolute; inset:0; pointer-events:none;
+  will-change:transform;
 }
 .hero-blob{
   position:absolute; border-radius:50%;
@@ -143,8 +172,69 @@
   0%,100%{ transform:translate(0,0) scale(1); }
   50%{ transform:translate(25px,-20px) scale(1.08); }
 }
+
+/* ===== Site-wide fixed grid + cursor glow =====
+   The faint dot grid moves out of the hero into one shared full-page layer
+   (position:fixed, behind all content via z-index:-1) so it stays visible
+   while scrolling through every section. The cursor-following glow rides the
+   same layer, driven by --gx/--gy written once per frame by the site-wide
+   IIFE in script.js. Intensity is toggled by .glow-subtle on <html> (added
+   when the hero is NOT in view): full in the hero, ~45% elsewhere. The layer
+   is pointer-events:none throughout — it can never intercept a click/hover. */
+.bg-fx{
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  --gx:50%; --gy:50%;
+}
+.bg-fx-grid{
+  position:absolute; inset:0; opacity:.35;
+  background-image:radial-gradient(circle, var(--line-strong) 1px, transparent 1.6px);
+  background-size:28px 28px;
+}
+.bg-fx-glow{
+  position:absolute; inset:0; opacity:0; /* JS writes fade * strength each frame */
+  background:radial-gradient(circle 260px at var(--gx,50%) var(--gy,50%), var(--accent) 0%, transparent 60%);
+}
+/* Reduced-motion: static faint grid, no glow (JS adds no listener either). */
+@media (prefers-reduced-motion:reduce){
+  .bg-fx-grid{ opacity:.3; }
+  .bg-fx-glow{ display:none; }
+}
+
+/* Floating Dart/Flutter-tech icon layer — pure CSS, purely atmospheric.
+   Glyphs reuse the existing Dart/Flutter logo paths and generic line-art from
+   the skills section, tinted with currentColor (token) at very low opacity so
+   they never compete with the headline, blobs, or grid/glow. No JS. */
+.hero-icons{
+  position:absolute; inset:0; pointer-events:none;
+}
+.hero-icon{
+  position:absolute; color:var(--ink-soft); opacity:0.12;
+}
+.hero-icon svg{ width:100%; height:100%; display:block; }
+.hero-icon--1{ top:14%; right:8%; width:38px; animation:hero-orbit1 26s ease-in-out infinite; }
+.hero-icon--2{ top:34%; left:7%; width:28px; animation:hero-orbit2 30s ease-in-out infinite; }
+.hero-icon--3{ bottom:16%; right:13%; width:32px; animation:hero-orbit3 28s ease-in-out infinite; }
+.hero-icon--4{ bottom:30%; left:12%; width:24px; animation:hero-orbit1 34s ease-in-out infinite; }
+.hero-icon--5{ top:56%; right:4%; width:22px; animation:hero-orbit2 32s ease-in-out infinite; }
+@keyframes hero-orbit1{
+  0%,100%{ transform:translate(0,0) rotate(0deg); }
+  33%{ transform:translate(12px,-16px) rotate(12deg); }
+  66%{ transform:translate(-8px,-8px) rotate(-6deg); }
+}
+@keyframes hero-orbit2{
+  0%,100%{ transform:translate(0,0) rotate(0deg); }
+  40%{ transform:translate(-12px,14px) rotate(-10deg); }
+  80%{ transform:translate(8px,4px) rotate(6deg); }
+}
+@keyframes hero-orbit3{
+  0%,100%{ transform:translate(0,0) rotate(0deg); }
+  50%{ transform:translate(10px,12px) rotate(8deg); }
+}
+
 @media (prefers-reduced-motion:reduce){
   .hero-blob{ animation:none; }
+  .hero-icon{ animation:none; opacity:0.14; } /* static positions, no drift */
+  .code-card{ animation:none; } /* about decorative cards — static */
 }
 
 .hero-center{ text-align:center; display:flex; flex-direction:column; align-items:center; width:100%; position:relative; z-index:1; }
@@ -160,38 +250,130 @@
 .social-icon:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-2px); box-shadow:0 4px 16px rgba(143,186,199,0.15); }
 .hero-actions{ display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; justify-content:center; }
 
+/* Headline scramble cells. Widths are frozen inline by JS to each glyph's
+   natural width, so swapping characters never changes the layout (zero CLS). */
+.dec-char{
+  display:inline-block; overflow:hidden; text-align:center; white-space:pre;
+}
+
 /* ===== About ===== */
-#about{ min-height:85vh; display:flex; flex-direction:column; justify-content:center; }
-.about-header{ max-width:640px; margin:0 auto 40px; text-align:center; }
+#about{ min-height:85vh; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; }
+/* Lift readable content above the decorative card layer behind it */
+#about .wrap{ position:relative; z-index:1; }
+
+/* Floating code-editor cards — decorative only (abstract lines, no real code).
+   Reuse the hero blob float keyframes for a consistent drift; low opacity so
+   they sit behind the copy. Purely atmospheric, no JS. */
+.about-cards{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+}
+.code-card{
+  position:absolute; border-radius:10px;
+  background:var(--surface); border:1px solid var(--line);
+  box-shadow:0 12px 32px rgba(0,0,0,0.22);
+  opacity:0.5;
+}
+.code-card--1{ top:22%; right:5%; width:150px; animation:float1 18s ease-in-out infinite; }
+.code-card--2{ bottom:20%; left:4%; width:135px; animation:float2 22s ease-in-out infinite; }
+.code-card--3{ top:56%; right:12%; width:115px; animation:float1 24s ease-in-out infinite; }
+.code-card-head{ display:flex; gap:5px; padding:8px 10px; border-bottom:1px solid var(--line); }
+.code-card-dot{ width:7px; height:7px; border-radius:50%; }
+.code-card-dot--1{ background:var(--remove); opacity:.75; }
+.code-card-dot--2{ background:var(--add); opacity:.75; }
+.code-card-dot--3{ background:var(--accent); opacity:.75; }
+.code-card-body{ padding:10px 12px; display:flex; flex-direction:column; gap:7px; }
+.code-card-line{ height:6px; border-radius:3px; background:var(--line-strong); opacity:.5; }
+.about-header{ max-width:640px; margin:0 auto 36px; text-align:center; }
 .about-header .eyebrow{ justify-content:center; }
-.about-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:start; }
-.about-intro p{ color:var(--ink-soft); font-size:16px; margin-top:0; line-height:1.7; }
-.about-intro p strong{ color:var(--ink); font-weight:600; }
-.about-lead{ font-size:17px !important; }
-.about-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+
+/* About terminal — simulated CLI persona card. Reuses the code-card traffic-light
+   dot language for the window bar and the splash line-reveal transition for the
+   output lines (script.js types each command, then fades its output in). */
+.about-terminal{
+  max-width:720px; margin:0 auto;
+  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.28);
+  overflow:hidden;
+}
+.terminal-bar{
+  display:flex; align-items:center; gap:6px;
+  padding:12px 16px; border-bottom:1px solid var(--line);
+  background:rgba(11,14,17,0.45);
+}
+.terminal-bar .code-card-dot{ width:10px; height:10px; opacity:.9; }
+.terminal-title{
+  font-family:'Geist Mono', monospace; font-size:12px; color:var(--ink-soft);
+  margin-left:8px; opacity:.75; letter-spacing:.02em;
+}
+.terminal-body{
+  padding:20px 22px 24px; overflow-x:auto;
+  font-family:'Geist Mono', monospace; font-size:14px; line-height:1.8;
+  color:var(--ink-soft);
+}
+.term-line{ display:flex; align-items:baseline; white-space:nowrap; }
+.term-prompt{ color:var(--accent); margin-right:10px; user-select:none; }
+.term-cmd{ color:var(--ink); }
+.term-cursor{
+  display:inline-block; width:8px; height:15px; margin-left:5px;
+  vertical-align:-2px; background:var(--accent);
+  animation:splash-blink 0.9s steps(1) infinite;
+}
+.about-terminal.done .term-cursor{ display:none; }
+.term-out{ display:flex; flex-direction:column; }
+.term-out-line{ opacity:0; transform:translateY(3px); }
+.term-out-line.on{
+  opacity:1; transform:none;
+  transition:opacity 0.12s ease-out, transform 0.12s ease-out;
+}
+.term-out-line strong{ color:var(--ink); font-weight:600; }
+.term-out-line--chips{ display:flex; flex-wrap:wrap; gap:8px; padding:4px 0 2px; }
+.term-ok{ color:var(--add); }
 .about-tag{
   font-family:'Geist Mono', monospace; font-size:11.5px;
   padding:5px 14px; border-radius:100px;
   border:1px solid var(--line-strong); color:var(--ink-soft);
 }
 
-/* About stat cards */
-.about-stats{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+/* About stat cards — full-width number-led row under the terminal. */
+.about-stats{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
+  margin-top:28px;
+}
 .about-stat-card{
   background:var(--surface); border:1px solid var(--line); border-radius:14px;
-  padding:20px; display:flex; flex-direction:column; gap:6px;
-  transition:border-color .25s ease, box-shadow .25s ease;
+  padding:22px 20px; display:flex; flex-direction:column; gap:6px;
 }
+/* reveal + stagger (same pattern as project cards), while keeping the hover
+   border/shadow transition — one combined list so reveal doesn't kill hover. */
+.about-stat-card.reveal{
+  transition:
+    opacity .55s cubic-bezier(.25,.1,.25,1) var(--d,0s),
+    transform .55s cubic-bezier(.25,.1,.25,1) var(--d,0s),
+    border-color .25s cubic-bezier(.4,0,.2,1),
+    box-shadow .25s cubic-bezier(.4,0,.2,1);
+}
+.about-stat-card:nth-child(2){ --d:.08s; }
+.about-stat-card:nth-child(3){ --d:.16s; }
+.about-stat-card:nth-child(4){ --d:.24s; }
 .about-stat-card:hover{
   border-color:var(--accent);
   box-shadow:0 4px 20px rgba(143,186,199,0.1);
 }
-.about-stat-icon{ margin-bottom:4px; }
+.about-stat-icon{ margin-bottom:2px; }
+.about-stat-value{
+  font-size:34px; line-height:1; font-weight:800; color:var(--accent);
+  letter-spacing:-0.02em; font-variant-numeric:tabular-nums;
+}
+.about-stat-suffix{ color:var(--accent); }
 .about-stat-label{
   font-family:'Geist Mono', monospace; font-size:11px; color:var(--ink-soft);
-  text-transform:uppercase; letter-spacing:.08em;
+  text-transform:uppercase; letter-spacing:.08em; margin-top:4px;
 }
-.about-stat-value{ font-size:14px; color:var(--ink); font-weight:500; }
+/* Reduced-motion: land revealed with no transition (must come after the
+   .about-stat-card.reveal rule above so it wins). */
+@media (prefers-reduced-motion:reduce){
+  .about-stat-card.reveal{ transition:none; }
+}
 
 /* ===== Section accent underline ===== */
 .section-accent-bar{
@@ -281,7 +463,7 @@
   white-space:nowrap; width:fit-content;
 }
 .timeline-date-badge svg{ flex-shrink:0; color:var(--ink-soft); }
-.timeline-card-header h4{
+.timeline-card-header h3{
   font-size:16px; font-family:'Geist',sans-serif; font-weight:700; color:var(--ink);
   margin-top:4px;
 }
@@ -333,6 +515,83 @@
 .timeline--single .edu-meta svg{ flex-shrink:0; color:var(--ink-soft); }
 .timeline--single .edu-meta strong{ color:var(--ink); font-weight:600; }
 
+/* ===== Timeline — scroll-driven progress (Experience only) =====
+ * Adds a single continuous two-layer line (track + accent fill) replacing the
+ * base per-item segments for the Experience variant. Education (the
+ * .timeline--single modifier) is untouched.
+ * The fill and per-item reveals are driven by script.js: it adds .tl-js to the
+ * timeline, after which items start hidden and pop in as the accent line
+ * reaches each node. Without .tl-js (no JS / prefers-reduced-motion) the
+ * timeline renders in its final, fully-visible static state. */
+.timeline--experience .timeline-item:not(:last-child)::before{ display:none; }
+
+.timeline-track{
+  position:absolute; left:50%; top:28px; bottom:28px;
+  width:2px; transform:translateX(-50%);
+  background:var(--line-strong); opacity:.5;
+  z-index:0; pointer-events:none;
+}
+.timeline-track-fill{
+  position:absolute; inset:0;
+  background:var(--accent);
+  transform:scaleY(1); transform-origin:top center;
+  will-change:transform;
+}
+/* `scale`/`translate` individual properties (not transform) so the dot pop and
+ * card slide never collide with the node's translateX centering or the card's
+ * hover translateX(4px). */
+.tl-js .timeline-node{
+  opacity:.35; scale:.75;
+  transition:opacity .4s cubic-bezier(.4,0,.2,1), scale .4s cubic-bezier(.4,0,.2,1), box-shadow .4s cubic-bezier(.4,0,.2,1);
+}
+.tl-js .timeline-item--in .timeline-node{
+  opacity:1; scale:1;
+  animation:tl-glow .9s ease-out;
+}
+.tl-js .timeline-card{
+  opacity:0; translate:0 14px;
+  transition:opacity .55s cubic-bezier(.4,0,.2,1) var(--d,0ms), translate .55s cubic-bezier(.4,0,.2,1) var(--d,0ms);
+}
+.tl-js .timeline-item--in .timeline-card{ opacity:1; translate:0 0; }
+
+@keyframes tl-glow{
+  0%{ box-shadow:0 0 0 0 rgba(143,186,199,.55); }
+  100%{ box-shadow:0 0 0 14px rgba(143,186,199,0); }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .tl-js .timeline-node{ opacity:1; scale:1; animation:none; }
+  .tl-js .timeline-card{ opacity:1; translate:none; }
+  .tl-js .timeline-track-fill{ transform:scaleY(1); }
+}
+
+/* ===== Timeline — single left rail, scroll-driven (Process / "How I Actually Work") =====
+ * Same system as the Experience variant (two-layer track + accent fill, dot
+ * pop, staggered card reveal) but laid out as a single left rail matching the
+ * original commit log. The .commit-log/.commit classes stay on the elements so
+ * all commit content styling (.commit-tag, .commit h3, .commit p, .diff-box,
+ * .ticket-mini, .bug-toggle) is untouched — this block only positions the
+ * shared .timeline-track/.timeline-node/.timeline-card pieces and neutralises
+ * the base zigzag card box. The scroll/reveal behaviour comes from the same
+ * initScrollTimeline() in script.js that drives .timeline--experience. */
+.timeline--process{
+  margin-top:40px; padding-left:32px; border-left:none;
+}
+.timeline--process .timeline-item{
+  display:block; position:relative; margin-bottom:0;
+}
+.timeline--process .timeline-item::before{ display:none; }
+.timeline--process .timeline-track{ left:0; transform:none; }
+.timeline--process .timeline-node{ left:-37px; top:20px; transform:none; }
+/* plain card wrapper — no box, just the reveal target for the shared CSS */
+.timeline--process .timeline-card{
+  width:100%; background:none; border:none; border-left:0; border-radius:0; padding:0;
+}
+.timeline--process .timeline-card:hover{
+  border-color:transparent; box-shadow:none; transform:none;
+}
+.timeline--process .timeline-card::after{ display:none; }
+
 /* ===== Education & Certifications ===== */
 .edu-subsection{ margin-top:40px; }
 .edu-subsection:first-of-type{ margin-top:36px; }
@@ -344,6 +603,24 @@
 .edu-subsection-title svg{ color:var(--accent); flex-shrink:0; }
 .certs-subsection{ margin-top:40px; }
 
+/* ===== Certifications filters ===== */
+.cert-filters{
+  display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;
+}
+.cert-filter{
+  font-family:'Geist Mono', monospace; font-size:12px;
+  color:var(--ink-soft);
+  background:var(--surface); border:1px solid var(--line-strong);
+  padding:7px 14px; border-radius:999px; cursor:pointer;
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+}
+.cert-filter:hover{ color:var(--ink); border-color:var(--accent); }
+.cert-filter.is-active{
+  color:var(--bg); background:var(--accent); border-color:var(--accent);
+  font-weight:600;
+}
+.cert-filter:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
 /* ===== Certifications grid ===== */
 .certs-grid{
   display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
@@ -351,17 +628,26 @@
 .cert-card{
   background:var(--surface); border:1px solid var(--line); border-radius:14px;
   padding:24px; display:flex; flex-direction:column; gap:12px;
+  cursor:pointer;
   transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.cert-card:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.cert-card.is-hidden{ display:none; }
+.cert-card-thumb{
+  border-radius:10px; overflow:hidden; border:1px solid var(--line);
+  background:var(--bg-2); aspect-ratio:7/4; line-height:0;
+}
+.cert-card-thumb img{
+  width:100%; height:100%; object-fit:cover; display:block;
 }
 .cert-card:hover{
   border-color:var(--accent);
   box-shadow:0 4px 20px rgba(143,186,199,0.1);
   transform:translateY(-2px);
 }
-.cert-card-icon{
-  width:44px; height:44px; border-radius:12px; background:rgba(143,186,199,0.08);
-  display:flex; align-items:center; justify-content:center; color:var(--accent);
-}
+.certs-grid .cert-card:nth-child(2){ --d:.06s; }
+.certs-grid .cert-card:nth-child(3){ --d:.12s; }
+.certs-grid .cert-card:nth-child(4){ --d:.18s; }
 .cert-card-content{ display:flex; flex-direction:column; gap:6px; }
 .cert-card-title{
   font-size:15px; font-family:'Geist',sans-serif; font-weight:700; color:var(--ink);
@@ -378,11 +664,53 @@
   margin-top:4px; text-decoration:none; width:fit-content;
   transition:color .2s ease;
 }
-.cert-card-link--pending{
-  color:var(--ink-soft); opacity:.55; cursor:default;
-  border-bottom:1px dashed var(--line-strong);
-}
 .cert-card-link svg{ flex-shrink:0; }
+
+/* ===== Certificate lightbox ===== */
+.cert-lightbox{
+  position:fixed; inset:0; z-index:1000;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px; pointer-events:none; visibility:hidden;
+}
+.cert-lightbox.is-open{ pointer-events:auto; visibility:visible; }
+.cert-lightbox-backdrop{
+  position:absolute; inset:0;
+  background:rgba(11,14,17,0.82);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  opacity:0; transition:opacity .25s ease;
+}
+.cert-lightbox.is-open .cert-lightbox-backdrop{ opacity:1; }
+.cert-lightbox-panel{
+  position:relative; max-width:min(920px, 94vw); max-height:88vh;
+  background:var(--surface); border:1px solid var(--line-strong); border-radius:14px;
+  padding:16px; box-shadow:0 24px 60px rgba(0,0,0,.5);
+  opacity:0; transform:scale(.96) translateY(8px);
+  transition:opacity .25s ease, transform .25s ease;
+}
+.cert-lightbox.is-open .cert-lightbox-panel{ opacity:1; transform:none; }
+.cert-lightbox-figure{ margin:0; display:flex; flex-direction:column; gap:10px; }
+.cert-lightbox-img{
+  display:block; max-width:100%; max-height:calc(88vh - 60px);
+  object-fit:contain; border-radius:8px; margin:0 auto;
+}
+.cert-lightbox-caption{
+  font-family:'Geist Mono', monospace; font-size:12px; color:var(--ink-soft);
+  text-align:center;
+}
+.cert-lightbox-close{
+  position:absolute; top:8px; right:8px; z-index:2;
+  width:32px; height:32px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--ink-soft); background:rgba(255,255,255,.04);
+  border:1px solid var(--line-strong); cursor:pointer;
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+}
+.cert-lightbox-close:hover{ color:var(--ink); border-color:var(--accent); }
+.cert-lightbox-close:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce){
+  .cert-lightbox-backdrop, .cert-lightbox-panel{ transition:none; }
+}
+body.lightbox-open{ overflow:hidden; }
 
 /* ===== Second CTA ===== */
 .cta-bottom{
@@ -403,16 +731,29 @@ footer{ border-top:1px solid var(--line); padding:32px 0; }
 section[id]{ scroll-margin-top:84px; }
 
 @media (max-width: 880px){
-  .about-grid, .hobby-grid{ grid-template-columns:1fr; }
+  .hobby-grid{ grid-template-columns:1fr; }
+  .about-stats{ grid-template-columns:repeat(2,1fr); }
   .projects{ grid-template-columns:repeat(2,1fr); }
-  .skill-cards, .skill-cards--5{ grid-template-columns:repeat(3,1fr); }
   section{ padding:60px 0; }
   .nav-links{ display:none; }
   .nav-burger{ display:flex; }
   .last-updated{ font-size:10px; }
-  .hero{ padding:80px 0 60px; }
+  .hero{ padding:80px 0; }
+  /* Scale decorative floaters down so they never crowd the content on mobile */
+  .hero-icon--1{ top:12%; right:5%; width:26px; }
+  .hero-icon--2{ width:20px; }
+  .hero-icon--3{ width:22px; }
+  .hero-icon--4{ width:18px; }
+  .hero-icon--5{ width:16px; }
+  .code-card{ opacity:0.4; }
+  .code-card--1{ right:2%; width:110px; }
+  .code-card--2{ left:2%; width:100px; }
+  .code-card--3{ right:5%; width:90px; }
   .timeline{ padding-left:22px; }
   .timeline-item:not(:last-child)::before{ left:4px; transform:none; }
+  .timeline--experience .timeline-track{ left:4px; top:25px; bottom:25px; transform:none; }
+  .timeline--process{ padding-left:32px; }
+  .timeline--process .timeline-node{ left:-36px; width:10px; height:10px; }
   .timeline-item{ display:block; }
   .timeline-item:nth-child(odd),
   .timeline-item:nth-child(even){ justify-content:flex-start; }
@@ -423,16 +764,16 @@ section[id]{ scroll-margin-top:84px; }
   .timeline--single .timeline-node{ left:-64px; width:48px; height:48px; }
   .footer-inner{ flex-direction:column; text-align:center; }
   .certs-grid{ grid-template-columns:1fr; }
+  .about-stat-value{ font-size:30px; }
+  .terminal-body{ padding:16px 14px 18px; font-size:13px; }
 }
 @media (max-width: 560px){
-  .skill-cards, .skill-cards--5{ grid-template-columns:repeat(2,1fr); }
   .projects{ grid-template-columns:1fr; }
   .site-header{ top:10px; padding:6px 8px; }
   .timeline-card-header{ flex-direction:column; gap:8px; }
   .cert-card{ padding:20px; }
 }
 @media (max-width: 560px){
-  .skill-cards, .skill-cards--5{ grid-template-columns:repeat(2,1fr); }
   .projects{ grid-template-columns:1fr; }
   .last-updated{ display:none; }
   .timeline-card-header{ flex-direction:column; gap:8px; }

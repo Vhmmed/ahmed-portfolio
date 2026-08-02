@@ -7,10 +7,22 @@
     />
     <link rel="icon" type="image/webp" href="assets/logo/favicon.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Geist via Google Fonts, loaded non-blocking: the CSS is only fetched
+         once paint is allowed (media=print trick), so it can't delay first
+         paint. display=swap keeps fallback text readable until the swap. -->
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="stylesheet" href="styles.css" />
     <script>
       (function () {
