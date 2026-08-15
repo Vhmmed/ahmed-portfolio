@@ -227,6 +227,9 @@ a, button, input, textarea, .project, .skill-chip, .hobby, .commit,
   border-radius: 50%;
   background: var(--add);
   box-shadow: 0 0 0 3px rgba(95, 184, 138, 0.18);
+  /* Same "alive" pulse as the nav menu's .pulse-dot — one shared language for
+     live indicators (animation:none for reduced-motion in sections.css). */
+  animation: pulse 2s ease-in-out infinite;
 }
 
 /* ===== Section head ===== */
@@ -860,6 +863,10 @@ a, button, input, textarea, .project, .skill-chip, .hobby, .commit,
   align-items: center;
   justify-content: center;
   color: var(--accent);
+  transition: background 0.25s ease;
+}
+.contact-card:hover .contact-card-icon {
+  background: rgba(143, 186, 199, 0.16); /* same intensify as .tag / .project-link */
 }
 .contact-card-label {
   font-family: "Geist Mono", monospace;
@@ -1160,6 +1167,7 @@ html.has-cursor [contenteditable="true"] {
 }
 @media (prefers-reduced-motion:reduce){
   .pulse-dot{ animation:none; box-shadow:0 0 0 3px rgba(95,184,138,0.2); }
+  .live-dot{ animation:none; }
   .nav-menu{ transition:none; }
   .theme-toggle svg{ transition:none; }
 }
@@ -1706,7 +1714,15 @@ html.has-cursor [contenteditable="true"] {
   margin-top:4px; text-decoration:none; width:fit-content;
   transition:color .2s ease;
 }
-.cert-card-link svg{ flex-shrink:0; }
+.cert-card-link svg{
+  flex-shrink:0; transition:transform .25s ease;
+}
+.cert-card-link:hover{
+  color:var(--ink);
+}
+.cert-card-link:hover svg{
+  transform:translate(2px,-2px); /* same arrow nudge as .btn-ghost */
+}
 
 /* ===== Certificate lightbox ===== */
 .cert-lightbox{

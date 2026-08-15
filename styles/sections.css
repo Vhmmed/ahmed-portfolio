@@ -130,6 +130,7 @@
 }
 @media (prefers-reduced-motion:reduce){
   .pulse-dot{ animation:none; box-shadow:0 0 0 3px rgba(95,184,138,0.2); }
+  .live-dot{ animation:none; }
   .nav-menu{ transition:none; }
   .theme-toggle svg{ transition:none; }
 }
@@ -676,7 +677,15 @@
   margin-top:4px; text-decoration:none; width:fit-content;
   transition:color .2s ease;
 }
-.cert-card-link svg{ flex-shrink:0; }
+.cert-card-link svg{
+  flex-shrink:0; transition:transform .25s ease;
+}
+.cert-card-link:hover{
+  color:var(--ink);
+}
+.cert-card-link:hover svg{
+  transform:translate(2px,-2px); /* same arrow nudge as .btn-ghost */
+}
 
 /* ===== Certificate lightbox ===== */
 .cert-lightbox{

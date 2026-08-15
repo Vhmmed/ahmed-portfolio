@@ -127,6 +127,9 @@
   border-radius: 50%;
   background: var(--add);
   box-shadow: 0 0 0 3px rgba(95, 184, 138, 0.18);
+  /* Same "alive" pulse as the nav menu's .pulse-dot — one shared language for
+     live indicators (animation:none for reduced-motion in sections.css). */
+  animation: pulse 2s ease-in-out infinite;
 }
 
 /* ===== Section head ===== */
@@ -760,6 +763,10 @@
   align-items: center;
   justify-content: center;
   color: var(--accent);
+  transition: background 0.25s ease;
+}
+.contact-card:hover .contact-card-icon {
+  background: rgba(143, 186, 199, 0.16); /* same intensify as .tag / .project-link */
 }
 .contact-card-label {
   font-family: "Geist Mono", monospace;

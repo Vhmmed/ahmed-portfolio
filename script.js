@@ -105,24 +105,140 @@ window.addEventListener('pageshow', function (event) {
 });
 
 
-// ===== Safari page-cache restore integrity =====
+// ===== Safari page-cache restore integrity (multi-signal self-heal) =====
 // Safari's back/forward cache can restore a page whose stylesheet never
 // re-applied, leaving it rendered with pure UA defaults (Times font, white
-// background, underlined links) — as if the CSS file never loaded. Chrome and
-// Firefox restore the styled snapshot correctly, which is why this only shows
-// up in Safari. pageshow(persisted) is the first reliable hook after a restore;
-// if the computed styles say the page is unstyled, force a clean reload. The
-// inline <head> snippet re-applies the stored theme pre-paint and boot-shown
-// keeps the splash off, so the reload never replays the boot sequence.
-window.addEventListener('pageshow', function (event) {
-  if (!event.persisted) return;
-  var bg = getComputedStyle(document.body).backgroundColor;
-  var font = getComputedStyle(document.body).fontFamily;
-  if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)' ||
-      !/sans-serif|Geist/i.test(font)) {
+// background, underlined links). The first attempt only self-healed on
+// pageshow(persisted=true) — real-device Safari testing showed that never fires
+// on the broken restore, so the page stayed unstyled with no reload.
+//
+// This version listens to every plausible restore signal — pageshow (regardless
+// of its persisted flag, since Safari's flag is unreliable here), a
+// visibilitychange to 'visible', and window focus — and after whichever one
+// fires, verifies the computed styles twice (next frame + ~300ms later, in case
+// a restored stylesheet applies late) before reloading.
+//
+// The unstyled check is tripled so no single value miscomputed early can cause
+// a false negative: a transparent body background, a font stack without
+// sans-serif/Geist (Safari's unstyled default is Times), and the --bg custom
+// property being undefined on :root — the most direct "did styles.css apply"
+// signal, since the entire palette lives in CSS custom properties.
+//
+// The reload stays clean: the inline <head> snippet re-applies the stored theme
+// before paint and sessionStorage['boot-shown'] keeps the splash off, so the
+// reload never replays the boot sequence.
+//
+// TEMP DEBUG (remove after Safari confirmation): every signal + check result is
+// console.log'd under the [SafariHeal] prefix, and the pre-reload diagnostic is
+// written to sessionStorage so it can be read back on the reloaded page (Safari
+// may clear the console across the reload).
+(function () {
+  var HEAL_TS_KEY = 'ahmed-heal-ts';
+  var HEAL_DIAG_KEY = 'ahmed-heal-diag';
+  var LOOP_GUARD = 5000; // ms — never reload-storm if the stylesheet is broken
+  var healing = false;
+  var pending = false;
+
+  function log() {
+    var args = ['[SafariHeal]'].concat(Array.prototype.slice.call(arguments));
+    try { console.log.apply(console, args); } catch (e) {}
+  }
+
+  function healTs() {
+    var ts = 0;
+    try { ts = parseInt(sessionStorage.getItem(HEAL_TS_KEY), 10) || 0; } catch (e) {}
+    if (!ts) { try { ts = parseInt(localStorage.getItem(HEAL_TS_KEY), 10) || 0; } catch (e2) {} }
+    return ts;
+  }
+  function setHealTs(ts) {
+    try { sessionStorage.setItem(HEAL_TS_KEY, String(ts)); } catch (e) {}
+    try { localStorage.setItem(HEAL_TS_KEY, String(ts)); } catch (e) {}
+  }
+
+  function diagnose() {
+    var cs = getComputedStyle(document.body);
+    return {
+      bg: cs.backgroundColor,
+      font: cs.fontFamily,
+      cssVarBg: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),
+      readyState: document.readyState,
+      visibility: document.visibilityState
+    };
+  }
+
+  function isUnstyled() {
+    var d = diagnose();
+    var unstyled =
+      !d.bg || d.bg === 'transparent' || d.bg === 'rgba(0, 0, 0, 0)' ||
+      !/sans-serif|Geist/i.test(d.font) ||
+      d.cssVarBg === '';
+    log('check', { bg: d.bg, font: d.font, cssVarBg: d.cssVarBg || '(empty)',
+      readyState: d.readyState, visibility: d.visibilityState }, 'unstyled=' + unstyled);
+    return unstyled;
+  }
+
+  function heal(source, d) {
+    if (healing) return;
+    healing = true;
+    if (Date.now() - healTs() < LOOP_GUARD) {
+      log('skip reload (' + source + ') — recent heal, guarding loop');
+      return;
+    }
+    log('RELOAD (' + source + ') — page still unstyled after restore');
+    try { sessionStorage.setItem(HEAL_DIAG_KEY, JSON.stringify(d)); } catch (e) {}
+    setHealTs(Date.now());
     window.location.reload();
   }
-});
+
+  // After any signal: observe once on the next frame, then confirm ~300ms
+  // later. Only reload if BOTH observations are unstyled, so a style that
+  // re-applies late (or a check that simply ran too early) can't cause a
+  // needless reload.
+  function scheduleCheck(source) {
+    log('signal', source);
+    if (pending) return;
+    pending = true;
+    var failed = false;
+
+    function first() {
+      failed = isUnstyled();
+      if (!failed) pending = false;
+    }
+    function confirm() {
+      if (!failed) return;
+      if (isUnstyled()) heal(source, diagnose());
+      pending = false;
+    }
+
+    if (window.requestAnimationFrame) requestAnimationFrame(first);
+    else setTimeout(first, 50);
+    setTimeout(confirm, 300);
+  }
+
+  // If the previous page self-healed, dump its diagnostic now — a reload in
+  // Safari can clear the console, and this preserves the evidence across it.
+  var prevDiag = null;
+  try { prevDiag = sessionStorage.getItem(HEAL_DIAG_KEY); } catch (e) {}
+  if (prevDiag) {
+    log('previous restore diagnostic:', prevDiag);
+    try { sessionStorage.removeItem(HEAL_DIAG_KEY); } catch (e) {}
+  }
+
+  window.addEventListener('pageshow', function (event) {
+    log('pageshow fired', 'persisted=' + event.persisted);
+    scheduleCheck(event.persisted ? 'pageshow(persisted)' : 'pageshow');
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    log('visibilitychange fired', 'state=' + document.visibilityState);
+    if (document.visibilityState === 'visible') scheduleCheck('visibilitychange');
+  });
+
+  window.addEventListener('focus', function () {
+    log('focus fired');
+    scheduleCheck('focus');
+  });
+})();
 
 
 // ===== Theme toggle (dark/light) =====
