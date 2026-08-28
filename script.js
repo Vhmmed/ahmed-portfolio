@@ -704,6 +704,50 @@ window.addEventListener('pageshow', function (event) {
   });
 })();
 
+// ===== Hero role typing effect =====
+// Types "Software Engineer", pauses, erases, types "Flutter Engineer", then loops.
+(function () {
+  var el = document.querySelector('.hero-role-text');
+  var cursor = document.querySelector('.hero-role-cursor');
+  if (!el) return;
+
+  var roles = ['Software Engineer', 'Flutter Engineer'];
+  var TYPE_DELAY = 55;
+  var ERASE_DELAY = 30;
+  var PAUSE_AFTER = 1400;
+  var PAUSE_BEFORE = 600;
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) { el.textContent = roles[roles.length - 1]; return; }
+
+  function type(text, i, cb) {
+    if (i > text.length) { cb(); return; }
+    el.textContent = text.slice(0, i);
+    setTimeout(function () { type(text, i + 1, cb); }, TYPE_DELAY);
+  }
+
+  function erase(len, i, cb) {
+    if (i < 0) { cb(); return; }
+    el.textContent = el.textContent.slice(0, i);
+    setTimeout(function () { erase(len, i - 1, cb); }, ERASE_DELAY);
+  }
+
+  (function loop(index) {
+    var role = roles[index % roles.length];
+    setTimeout(function () {
+      type(role, 0, function () {
+        setTimeout(function () {
+          erase(role.length, role.length, function () {
+            setTimeout(function () {
+              loop(index + 1);
+            }, PAUSE_BEFORE);
+          });
+        }, PAUSE_AFTER);
+      });
+    }, index === 0 ? 400 : 0);
+  })(0);
+})();
+
 // ===== Site-wide fixed grid + cursor glow (replaces the hero-local grid) =====
 // One shared layer (.bg-fx) behind the whole page: a faint dot grid that stays
 // visible while scrolling, plus a lerped accent glow that follows the cursor
