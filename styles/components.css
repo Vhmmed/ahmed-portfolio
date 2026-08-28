@@ -149,6 +149,11 @@
   color: var(--ink-soft);
   font-size: 16px;
 }
+.section-head .section-head-actions {
+  margin-top: 16px;
+  justify-content: center;
+  display: flex;
+}
 
 /* Split variant — heading left, action right (used in #work) */
 .section-head--split {

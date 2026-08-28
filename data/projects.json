@@ -12,7 +12,12 @@
         "Designed and built a medical appointment booking app from scratch — real-time clinic chat, live notifications, role-based dashboards, and row-level database policies rather than UI checks alone. Currently in MVP.",
         "One feature almost shipped with a silent regression: the appointment card, reused on the home screen, dropped its date when a \"Join video call\" action was added. A regression test now guards date, time, and the trailing action together — the full fix story is on the portfolio's process section."
       ],
-      "tags": ["Flutter", "Supabase", "BLoC", "Clean Architecture"],
+      "tags": [
+        "Flutter",
+        "Supabase",
+        "BLoC",
+        "Clean Architecture"
+      ],
       "github": "https://github.com/Vhmmed/Docara",
       "demo": null,
       "heroImage": "../assets/icons/docara.jpg",
@@ -22,47 +27,16 @@
           "alt": "Docara app screenshot",
           "caption": "Appointment card design"
         },
-        { "src": null, "label": "screenshot 02", "placeholder": true },
-        { "src": null, "label": "screenshot 03", "placeholder": true }
-      ]
-    },
-    {
-      "slug": "dari",
-      "name": "DARI",
-      "status": "MVP · active",
-      "role": "Founder & Developer",
-      "year": "2025 — present",
-      "tagline": "Student housing rental platform for Egypt, built Arabic-first.",
-      "summary": "Student housing rental platform for Egypt — Arabic-first design, listings, booking requests, and separate Student/Landlord onboarding flows.",
-      "story": [
-        "Built a student housing rental platform for Egypt — Arabic-first design, listings, booking requests, and separate Student/Landlord onboarding flows. Formerly RentWise, now DARI."
-      ],
-      "tags": ["Flutter", "Supabase", "RTL Design"],
-      "github": "https://github.com/Vhmmed",
-      "demo": null,
-      "heroImage": null,
-      "images": [
-        { "src": null, "label": "screenshot 01", "placeholder": true },
-        { "src": null, "label": "screenshot 02", "placeholder": true },
-        { "src": null, "label": "screenshot 03", "placeholder": true }
-      ]
-    },
-    {
-      "slug": "voyage",
-      "name": "Voyage",
-      "status": "graduation project",
-      "role": "Flutter Developer",
-      "year": "",
-      "tagline": "Luxury travel booking — Search, Booking Confirmation, and My Bookings.",
-      "summary": "Luxury travel booking app — refactored to a feature-based architecture and built out Search, Booking Confirmation, and My Bookings end to end.",
-      "story": [],
-      "tags": ["Flutter", "Feature-first"],
-      "github": "https://github.com/Vhmmed/VOYAGE",
-      "demo": null,
-      "heroImage": null,
-      "images": [
-        { "src": null, "label": "screenshot 01", "placeholder": true },
-        { "src": null, "label": "screenshot 02", "placeholder": true }
+        {
+          "src": null,
+          "label": "screenshot 02",
+          "placeholder": true
+        },
+        {
+          "src": null,
+          "label": "screenshot 03",
+          "placeholder": true
+        }
       ]
     },
     {
@@ -74,7 +48,12 @@
       "tagline": "Arabic-first English learning with a full custom backend.",
       "summary": "Arabic-first English-learning app with a full custom backend — auth flow with OTP, standardized animated dialogs, feature-first refactor.",
       "story": [],
-      "tags": ["Flutter", "Node.js", "PostgreSQL", "Firebase"],
+      "tags": [
+        "Flutter",
+        "Node.js",
+        "PostgreSQL",
+        "Firebase"
+      ],
       "github": "https://github.com/Vhmmed",
       "demo": null,
       "heroImage": "../assets/icons/eazy.jpg",
@@ -84,8 +63,16 @@
           "alt": "Eazy app screenshot",
           "caption": "Learning flow"
         },
-        { "src": null, "label": "screenshot 02", "placeholder": true },
-        { "src": null, "label": "screenshot 03", "placeholder": true }
+        {
+          "src": null,
+          "label": "screenshot 02",
+          "placeholder": true
+        },
+        {
+          "src": null,
+          "label": "screenshot 03",
+          "placeholder": true
+        }
       ]
     },
     {
@@ -97,7 +84,12 @@
       "tagline": "Browsing books online with search, filtering, and pagination.",
       "summary": "Flutter app for browsing books online, with search and filtering backed by pagination.",
       "story": [],
-      "tags": ["Flutter", "BLoC (Cubit)", "MVVM", "REST API"],
+      "tags": [
+        "Flutter",
+        "BLoC (Cubit)",
+        "MVVM",
+        "REST API"
+      ],
       "github": "https://github.com/Vhmmed/Bookly_App",
       "demo": null,
       "heroImage": "../assets/icons/bookly.png",
@@ -107,25 +99,11 @@
           "alt": "Bookly app screenshot",
           "caption": "Book browsing and search"
         },
-        { "src": null, "label": "screenshot 02", "placeholder": true }
-      ]
-    },
-    {
-      "slug": "shopping",
-      "name": "Shopping App",
-      "status": "built",
-      "role": "Flutter Developer",
-      "year": "",
-      "tagline": "E-commerce with Firebase Auth and real-time Firestore cart state.",
-      "summary": "Flutter e-commerce app with Firebase Auth, cart and checkout backed by real-time Firestore state, and full Arabic RTL support.",
-      "story": [],
-      "tags": ["Flutter", "Firebase", "BLoC (Cubit)", "Hive", "RTL"],
-      "github": "https://github.com/Vhmmed",
-      "demo": null,
-      "heroImage": null,
-      "images": [
-        { "src": null, "label": "screenshot 01", "placeholder": true },
-        { "src": null, "label": "screenshot 02", "placeholder": true }
+        {
+          "src": null,
+          "label": "screenshot 02",
+          "placeholder": true
+        }
       ]
     }
   ]
