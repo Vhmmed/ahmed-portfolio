@@ -1,34 +1,22 @@
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ahmed Adel | Portfolio</title>
-    <meta
-      name="description"
-      content="Ahmed Adel — Flutter developer building real products. View my work, skills, and experience."
-    />
-    <link rel="icon" type="image/webp" href="assets/logo/favicon.webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Geist via Google Fonts, loaded non-blocking: the CSS is only fetched
-         once paint is allowed (media=print trick), so it can't delay first
-         paint. display=swap keeps fallback text readable until the swap. -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <script>
       (function () {
         try {
           var t = localStorage.getItem("ahmed-theme");
-          if (t === "light") document.documentElement.dataset.theme = "light";
+          if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
         } catch (e) {}
+        // Scroll scenes only run with JS and when the visitor has not asked for less motion.
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
       })();
     </script>
+    <link rel="icon" type="image/svg+xml" href="<!-- ROOT -->brand/icon/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="<!-- ROOT -->brand/icon/icon-32.png" />
+    <link rel="apple-touch-icon" href="<!-- ROOT -->brand/icon/icon-180.png" />
+<!-- SHARE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Inter:opsz,wght@14..32,400..700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Inter:opsz,wght@14..32,400..700&display=swap" /></noscript>
+    <link rel="stylesheet" href="<!-- ROOT -->styles.css" />

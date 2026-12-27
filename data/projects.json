@@ -1,108 +1,791 @@
 {
   "projects": [
     {
-      "slug": "docara",
-      "name": "Docara",
-      "status": "MVP · active",
-      "role": "Founder & Developer",
-      "year": "2025 — present",
-      "tagline": "Medical appointment booking — real-time clinic chat, live notifications, role-based dashboards.",
-      "summary": "Medical appointment booking app connecting patients and doctors — real-time clinic chat, live notifications, and role-based dashboards, secured with row-level database policies.",
-      "story": [
-        "Designed and built a medical appointment booking app from scratch — real-time clinic chat, live notifications, role-based dashboards, and row-level database policies rather than UI checks alone. Currently in MVP.",
-        "One feature almost shipped with a silent regression: the appointment card, reused on the home screen, dropped its date when a \"Join video call\" action was added. A regression test now guards date, time, and the trailing action together — the full fix story is on the portfolio's process section."
+      "slug": "eddetak",
+      "name": "Eddetak",
+      "ar": "عدّتك",
+      "status": "Pre-launch",
+      "role": "Product design and full-stack development",
+      "year": "2026",
+      "platforms": "iOS, Android, web",
+      "tagline": "One place for every tool, book and course a student needs, sorted by faculty and year.",
+      "summary": "A marketplace for Egyptian university students: a Flutter app, three web panels, a landing page and a backend.",
+      "size": "full",
+      "color": {
+        "bg": "#2244CC",
+        "fg": "#FFFFFF",
+        "soft": "#D5DDFF",
+        "mark": "#FFCB2E"
+      },
+      "cover": [
+        {
+          "src": "eddetak/store.webp",
+          "kind": "desktop",
+          "alt": "Eddetak store dashboard with sales, orders and stock alerts"
+        },
+        {
+          "src": "eddetak/phone-home.webp",
+          "kind": "device",
+          "alt": "Eddetak app home, asking the student which faculty they are in"
+        },
+        {
+          "src": "eddetak/phone-shop.webp",
+          "kind": "device",
+          "alt": "Eddetak product list with prices and ratings"
+        }
       ],
-      "tags": [
+      "problem": [
+        "Every faculty has its own kit: drawing boards, lab coats, stethoscopes, books. Students hunt for it across shops and group chats, usually without knowing what a fair price is or whether the seller is reliable.",
+        "At the end of the year the same tools sit in a drawer, because selling them means posting ads and answering strangers."
+      ],
+      "built": [
+        {
+          "t": "A shop that knows your year",
+          "d": "Students pick a faculty and year once, and the app shows what fits. New and used items sit side by side with condition, price and seller rating."
+        },
+        {
+          "t": "Selling without the chatting",
+          "d": "A student sends the details of a used tool, and the team accepts it, sells it and transfers the money."
+        },
+        {
+          "t": "Courses from academies",
+          "d": "Students leave a number to register. The academy sees them in its own panel and calls back."
+        },
+        {
+          "t": "Panels for stores, academies and staff",
+          "d": "Orders, stock, performance, subscriptions and support, in light and dark, on desktop and phone."
+        },
+        {
+          "t": "Product import from any file",
+          "d": "Merchants drop in the spreadsheet, price list or photos they already have. The import reads their own column names and nothing is added until they approve it."
+        }
+      ],
+      "how": [
+        "The app is Flutter with BLoC. The store and academy panels are one React codebase built twice, and the admin panel is a second one. Access is enforced by row-level policies in the database, so the interface is never the only guard.",
+        "I also prepared a self-hosted copy of the whole backend that runs locally. One script walks the full journey through it: sign up, publish, buy, deliver, rate, and attempts to cheat at each step."
+      ],
+      "now": "Eddetak has not been released yet. The names, orders and figures in these pictures are sample data.",
+      "stack": [
         "Flutter",
-        "Supabase",
         "BLoC",
-        "Clean Architecture"
+        "React",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Edge Functions",
+        "Docker"
       ],
-      "github": "https://github.com/Vhmmed/Docara",
-      "demo": null,
-      "heroImage": "../assets/icons/docara.jpg",
-      "images": [
+      "links": [],
+      "video": {
+        "src": "eddetak/dashboard.mp4",
+        "poster": "eddetak/store.webp",
+        "kind": "wide",
+        "w": 1280,
+        "h": 800,
+        "loop": true,
+        "title": "The store panel",
+        "caption": "Dashboard, product performance, orders, import and dark mode, recorded from the demo build."
+      },
+      "gallery": [
         {
-          "src": "../assets/icons/docara.jpg",
-          "alt": "Docara app screenshot",
-          "caption": "Appointment card design"
+          "src": "eddetak/phone-filter.webp",
+          "kind": "device",
+          "alt": "Home filtered to first-year engineering",
+          "caption": "Filtered to first-year engineering"
         },
         {
-          "src": null,
-          "label": "screenshot 02",
-          "placeholder": true
+          "src": "eddetak/phone-shop.webp",
+          "kind": "device",
+          "alt": "Product list",
+          "caption": "New and used products"
         },
         {
-          "src": null,
-          "label": "screenshot 03",
-          "placeholder": true
+          "src": "eddetak/phone-sell.webp",
+          "kind": "device",
+          "alt": "First step of selling a tool",
+          "caption": "Selling a tool in three steps"
+        },
+        {
+          "src": "eddetak/phone-course.webp",
+          "kind": "device",
+          "alt": "Course registration sheet",
+          "caption": "Registering for a course"
+        },
+        {
+          "src": "eddetak/landing.webp",
+          "kind": "desktop",
+          "alt": "Eddetak landing page",
+          "caption": "Landing page, in Arabic and English"
+        },
+        {
+          "src": "eddetak/import.webp",
+          "kind": "desktop",
+          "alt": "Product import screen",
+          "caption": "Import from a spreadsheet, photos or a price list"
+        },
+        {
+          "src": "eddetak/admin.webp",
+          "kind": "desktop",
+          "alt": "Admin panel home",
+          "caption": "Admin panel: what is waiting for the team"
+        },
+        {
+          "src": "eddetak/store-dark.webp",
+          "kind": "desktop",
+          "alt": "Store dashboard in dark mode",
+          "caption": "Store panel in dark mode"
+        }
+      ],
+      "screens": [
+        "eddetak/screen-home.webp",
+        "eddetak/screen-shop.webp",
+        "eddetak/screen-course.webp"
+      ],
+      "island": false
+    },
+    {
+      "slug": "ewsafly",
+      "name": "Ewsafly",
+      "ar": "اوصفلي",
+      "status": "Preparing for launch",
+      "role": "Product design and development",
+      "year": "2026",
+      "platforms": "iOS, Android, web",
+      "tagline": "Find a nearby doctor, see the price first, and book without a phone call.",
+      "summary": "A doctor directory and booking app for Egypt, with a clinic workspace and an admin panel behind it.",
+      "size": "full",
+      "color": {
+        "bg": "#084F49",
+        "fg": "#FFFFFF",
+        "soft": "#C4EDE3",
+        "mark": "#5FE3C0"
+      },
+      "cover": [
+        {
+          "src": "ewsafly/doctor.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Doctor profile with price, clinic address and working hours"
+        },
+        {
+          "src": "ewsafly/home.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Ewsafly home with search, nearby doctors and prices"
+        },
+        {
+          "src": "ewsafly/bookings.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Bookings with a confirmed visit and place in the queue"
+        }
+      ],
+      "problem": [
+        "Finding a doctor in Egypt often starts with asking around: who is good, how much is the visit, where is the clinic, and when are they free? Each answer takes another call.",
+        "Clinics have the other half of the problem, with bookings and the waiting queue handled by phone."
+      ],
+      "built": [
+        {
+          "t": "Search that answers first",
+          "d": "Filter by specialty, distance or who is open now. The visit price is on the card before anyone books."
+        },
+        {
+          "t": "Open time slots",
+          "d": "Patients choose from open times. Taken ones are crossed out, and the clinic confirms the final appointment."
+        },
+        {
+          "t": "A place in the queue",
+          "d": "Upcoming visits show the date, the clinic's reply and the patient's number in line."
+        },
+        {
+          "t": "Directions to the door",
+          "d": "The route to the clinic opens inside the app."
+        },
+        {
+          "t": "An assistant for the unsure",
+          "d": "People who do not know which specialty they need can ask in Egyptian Arabic. It runs on the server with a limit per person."
+        },
+        {
+          "t": "Clinic and admin workspaces",
+          "d": "Clinics manage bookings, profile and reviews. Admins review doctors, subscriptions and support, behind two-step sign-in."
+        }
+      ],
+      "how": [
+        "The app is Flutter with BLoC, on Supabase with PostGIS for distance search. The website, clinic workspace and admin panel are one Next.js project where components only draw, hooks hold state, and services are the only layer that talks to the database.",
+        "I also made the brand and the promo film, and a bilingual site for the company behind it, EDS."
+      ],
+      "now": "The app is being prepared for the stores. Doctors, prices and bookings in these pictures are examples.",
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "PostGIS",
+        "Zod",
+        "Remotion"
+      ],
+      "links": [],
+      "video": {
+        "src": "ewsafly/promo.mp4",
+        "poster": "ewsafly/promo.webp",
+        "kind": "wide",
+        "w": 1280,
+        "h": 720,
+        "title": "Promo film",
+        "caption": "35 seconds, with an Arabic voice-over."
+      },
+      "gallery": [
+        {
+          "src": "ewsafly/home.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Ewsafly home",
+          "caption": "Search and nearby doctors"
+        },
+        {
+          "src": "ewsafly/doctor.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Doctor profile",
+          "caption": "Doctor profile"
+        },
+        {
+          "src": "ewsafly/slots.webp",
+          "kind": "phone",
+          "alt": "Booking sheet with time slots",
+          "caption": "Choosing a time"
+        },
+        {
+          "src": "ewsafly/bookings.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Bookings list",
+          "caption": "Bookings and queue number"
+        },
+        {
+          "src": "ewsafly/website.webp",
+          "kind": "desktop",
+          "alt": "Ewsafly website",
+          "caption": "Website for patients and clinics"
+        },
+        {
+          "src": "ewsafly/eds.webp",
+          "kind": "desktop",
+          "alt": "EDS company website in English",
+          "caption": "EDS, the company site"
+        }
+      ],
+      "screens": [
+        "ewsafly/home.webp",
+        "ewsafly/doctor.webp",
+        "ewsafly/bookings.webp"
+      ],
+      "island": true
+    },
+    {
+      "slug": "lamha",
+      "name": "Lamha",
+      "ar": "لمحة",
+      "status": "Coming soon",
+      "role": "Product design and development",
+      "year": "2026",
+      "platforms": "macOS 14+, Apple silicon",
+      "tagline": "The MacBook notch, awake: what is playing, prayer times, a timer and a file shelf.",
+      "summary": "A native Mac app that turns the notch into the quickest place on the screen, in Arabic from day one.",
+      "size": "full",
+      "color": {
+        "bg": "#140B22",
+        "fg": "#FFFFFF",
+        "soft": "#DCCBEF",
+        "mark": "#FF8A5C"
+      },
+      "cover": [
+        {
+          "src": "lamha/loop.mp4",
+          "poster": "lamha/loop.webp",
+          "kind": "loop",
+          "w": 1440,
+          "h": 810,
+          "alt": "Lamha opening from the notch and taking the colours of the album art"
+        }
+      ],
+      "problem": [
+        "The notch takes the best spot on a MacBook screen and gives nothing back. Meanwhile small daily checks, such as the next prayer, what is playing or how long is left, each need their own window."
+      ],
+      "built": [
+        {
+          "t": "Two fingers, six gestures",
+          "d": "Pull down to open, swipe to change page, push up to close. No buttons to look for."
+        },
+        {
+          "t": "Colours from the music",
+          "d": "The panel takes its background from the cover of whatever is playing."
+        },
+        {
+          "t": "Prayer times offline",
+          "d": "Calculated on the Mac with no internet, next to the Hijri date."
+        },
+        {
+          "t": "A shelf for files",
+          "d": "Drop files on the notch and send them together with AirDrop. The originals stay where they are."
+        },
+        {
+          "t": "Volume, brightness, notices",
+          "d": "Quiet indicators beside the notch instead of a large overlay."
+        }
+      ],
+      "how": [
+        "Lamha is written in Swift with SwiftUI and AppKit, with no third-party libraries. I also designed the icon, sounds, website and launch film.",
+        "It has no ads or trackers. The broad Accessibility permission is optional, and the rest of the app works without it."
+      ],
+      "now": "Version 2.1 is built. It is not on sale yet.",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "AppKit",
+        "Core Audio",
+        "Core Image"
+      ],
+      "links": [],
+      "video": {
+        "src": "lamha/film.mp4",
+        "poster": "lamha/film.webp",
+        "kind": "wide",
+        "w": 1280,
+        "h": 720,
+        "title": "Launch film",
+        "caption": "36 seconds, with sound."
+      },
+      "gallery": [
+        {
+          "src": "lamha/ui-media0.webp",
+          "kind": "panel",
+          "alt": "Now playing panel in warm colours",
+          "caption": "Now playing"
+        },
+        {
+          "src": "lamha/ui-media1.webp",
+          "kind": "panel",
+          "alt": "Now playing panel in green",
+          "caption": "Another cover, another colour"
+        },
+        {
+          "src": "lamha/ui-prayer.webp",
+          "kind": "panel",
+          "alt": "Prayer times panel",
+          "caption": "Prayer times and Hijri date"
+        },
+        {
+          "src": "lamha/ui-timer.webp",
+          "kind": "panel",
+          "alt": "Timer panel",
+          "caption": "Timer"
         }
       ]
     },
     {
+      "slug": "duemate",
+      "name": "DueMate",
+      "status": "Working prototype",
+      "role": "Product design and development",
+      "year": "2026",
+      "platforms": "iOS, Android, web",
+      "tagline": "A student planner that turns deadlines into a week you can actually finish.",
+      "summary": "Deadlines, study blocks and grades in one private planner that needs no account.",
+      "size": "half",
+      "color": {
+        "bg": "#CFE6EA",
+        "fg": "#0F3440",
+        "soft": "#2C5663",
+        "mark": "#0B8CA8"
+      },
+      "cover": [
+        {
+          "src": "duemate/home.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "DueMate dashboard with today's tasks"
+        },
+        {
+          "src": "duemate/forecast-dark.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "DueMate GPA calculator in dark mode"
+        }
+      ],
+      "problem": [
+        "A to-do list tells a student what is due. It does not say when to do it, or what the next quiz means for the grade."
+      ],
+      "built": [
+        {
+          "t": "Suggest my week",
+          "d": "DueMate drafts study blocks around deadlines, classes and preferred hours. The student ticks the ones to keep."
+        },
+        {
+          "t": "Grades and GPA forecast",
+          "d": "Enter marks and weights to see the current standing and where the term is heading."
+        },
+        {
+          "t": "Calendar files in and out",
+          "d": "Import a timetable from an .ics file, and export the plan to any calendar."
+        },
+        {
+          "t": "Reminders with quiet hours",
+          "d": "Local notifications that stay silent at night."
+        }
+      ],
+      "how": [
+        "I tested the idea first as a plain HTML, CSS and JavaScript web app, then rebuilt it in Flutter with clean layers per feature. Saved data carries a version, so older workspaces migrate instead of breaking.",
+        "Courses, tasks and grades are stored on the device."
+      ],
+      "now": "A working prototype. There is no account or sync between devices yet. The pictures use the built-in sample semester.",
+      "stack": [
+        "Flutter",
+        "Provider",
+        "Local storage",
+        "iCalendar",
+        "JavaScript",
+        "PWA"
+      ],
+      "links": [],
+      "video": {
+        "src": "duemate/demo.mp4",
+        "poster": "duemate/home.webp",
+        "kind": "phone",
+        "w": 600,
+        "h": 1304,
+        "loop": true,
+        "title": "From a task to a planned week",
+        "caption": "Ticking a task, moving to next week and asking for suggested study blocks."
+      },
+      "gallery": [
+        {
+          "src": "duemate/plan.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Weekly plan",
+          "caption": "Weekly plan"
+        },
+        {
+          "src": "duemate/suggest.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Suggested study blocks",
+          "caption": "Suggested study blocks"
+        },
+        {
+          "src": "duemate/courses.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Courses list",
+          "caption": "Courses"
+        },
+        {
+          "src": "duemate/forecast-dark.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "GPA forecast in dark mode",
+          "caption": "GPA and forecast, dark"
+        }
+      ],
+      "screens": [
+        "duemate/home.webp",
+        "duemate/suggest.webp",
+        "duemate/forecast-dark.webp"
+      ],
+      "island": true
+    },
+    {
+      "slug": "docara",
+      "name": "Docara",
+      "status": "MVP",
+      "role": "Founder and developer",
+      "year": "2025 to present",
+      "platforms": "iOS, Android",
+      "tagline": "Book a doctor, keep talking to them, and find it all in one place.",
+      "summary": "Medical booking with live chat and separate spaces for patients, doctors and admins.",
+      "size": "half",
+      "color": {
+        "bg": "#8FBAC7",
+        "fg": "#0E2A33",
+        "soft": "#163A45",
+        "mark": "#0E2A33"
+      },
+      "cover": [
+        {
+          "src": "docara/home.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Docara patient home with the next appointment as a ticket"
+        },
+        {
+          "src": "docara/chat.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Docara chat between a patient and a doctor"
+        }
+      ],
+      "problem": [
+        "Booking the visit is only the start. Questions come up before it and after it, and they usually end up in a private chat the clinic cannot keep track of."
+      ],
+      "built": [
+        {
+          "t": "Booking from open slots",
+          "d": "Doctors publish their times and patients choose one. The visit then appears as a ticket on the home screen."
+        },
+        {
+          "t": "Live chat",
+          "d": "Messages arrive in real time, with read receipts, last-seen status and voice notes."
+        },
+        {
+          "t": "A doctor's day",
+          "d": "Today's visits, the week ahead, patient list and monthly totals on one screen."
+        },
+        {
+          "t": "Admin review",
+          "d": "Doctors are approved before patients can find them."
+        }
+      ],
+      "how": [
+        "Flutter with BLoC on Supabase. Who can read a profile, a visit or a message is decided by row-level policies in the database, not by hiding buttons.",
+        "Reusing the appointment card once dropped its date without any error. That fix, and the test that now guards it, is told on the home page."
+      ],
+      "now": "An MVP in development. The call buttons are designed but calling is not connected yet. All people in these pictures are invented.",
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "Supabase",
+        "Realtime",
+        "Firebase Messaging",
+        "GetIt"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/Vhmmed/Docara"
+        }
+      ],
+      "video": {
+        "src": "docara/demo.mp4",
+        "poster": "docara/home.webp",
+        "kind": "phone",
+        "w": 600,
+        "h": 1304,
+        "loop": true,
+        "title": "Booking, then a message",
+        "caption": "Recorded from the app with an invented patient and doctors."
+      },
+      "gallery": [
+        {
+          "src": "docara/booking.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Booking sheet with a chosen time",
+          "caption": "Choosing a time"
+        },
+        {
+          "src": "docara/messages.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Conversation list",
+          "caption": "Conversations"
+        },
+        {
+          "src": "docara/doctor.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Doctor dashboard",
+          "caption": "Doctor's dashboard"
+        },
+        {
+          "src": "docara/schedule.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Doctor schedule",
+          "caption": "Doctor's schedule"
+        }
+      ],
+      "screens": [
+        "docara/home.webp",
+        "docara/booking.webp",
+        "docara/chat.webp"
+      ],
+      "island": true
+    },
+    {
       "slug": "eazy",
       "name": "Eazy",
-      "status": "shipped",
-      "role": "Flutter Developer",
+      "ar": "إيزي",
+      "status": "In development",
+      "role": "Flutter developer",
       "year": "",
-      "tagline": "Arabic-first English learning with a full custom backend.",
-      "summary": "Arabic-first English-learning app with a full custom backend — auth flow with OTP, standardized animated dialogs, feature-first refactor.",
-      "story": [],
-      "tags": [
-        "Flutter",
-        "Node.js",
-        "PostgreSQL",
-        "Firebase"
+      "platforms": "iOS, Android",
+      "tagline": "English lessons for people who think in Arabic.",
+      "summary": "An Arabic-first app for learning English in short lessons, with its own Node.js backend.",
+      "size": "half",
+      "color": {
+        "bg": "#FFB757",
+        "fg": "#0D2B45",
+        "soft": "#33475A",
+        "mark": "#175A92"
+      },
+      "cover": [
+        {
+          "src": "eazy/home.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Eazy home with grammar, vocabulary and listening sections"
+        },
+        {
+          "src": "eazy/signin.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Eazy sign-in screen"
+        }
       ],
-      "github": "https://github.com/Vhmmed",
-      "demo": null,
-      "heroImage": "../assets/icons/eazy.jpg",
-      "images": [
+      "problem": [
+        "Many English-learning apps assume you can already read their menus. Beginners need the instructions, questions and results in Arabic."
+      ],
+      "built": [
         {
-          "src": "../assets/icons/eazy.jpg",
-          "alt": "Eazy app screenshot",
-          "caption": "Learning flow"
+          "t": "Right-to-left throughout",
+          "d": "Every screen is laid out for Arabic, with grammar, vocabulary and listening sections."
         },
         {
-          "src": null,
-          "label": "screenshot 02",
-          "placeholder": true
+          "t": "Accounts",
+          "d": "Sign-up with a six-digit code, sign-in and a remembered session, connected to the backend."
         },
         {
-          "src": null,
-          "label": "screenshot 03",
-          "placeholder": true
+          "t": "A complete API",
+          "d": "Lessons, saved lessons, quizzes with scoring, plans, notifications and profile."
+        }
+      ],
+      "how": [
+        "Flutter with Provider in front of an Express and PostgreSQL server, with Prisma for the data and JWT for sessions."
+      ],
+      "now": "The API is ahead of the app: accounts are connected, while lessons and quizzes are still being linked to it.",
+      "stack": [
+        "Flutter",
+        "Provider",
+        "Node.js",
+        "Express",
+        "Prisma",
+        "PostgreSQL"
+      ],
+      "links": [],
+      "gallery": [
+        {
+          "src": "eazy/signin.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Sign-in",
+          "caption": "Sign-in"
+        },
+        {
+          "src": "eazy/home.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Home",
+          "caption": "Home"
+        },
+        {
+          "src": "eazy/account.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Account page",
+          "caption": "Account"
         }
       ]
     },
     {
       "slug": "bookly",
-      "name": "Bookly App",
-      "status": "built",
-      "role": "Flutter Developer",
-      "year": "",
-      "tagline": "Browsing books online with search, filtering, and pagination.",
-      "summary": "Flutter app for browsing books online, with search and filtering backed by pagination.",
-      "story": [],
-      "tags": [
-        "Flutter",
-        "BLoC (Cubit)",
-        "MVVM",
-        "REST API"
-      ],
-      "github": "https://github.com/Vhmmed/Bookly_App",
-      "demo": null,
-      "heroImage": "../assets/icons/bookly.png",
-      "images": [
+      "name": "Bookly",
+      "status": "Practice project",
+      "role": "Flutter developer",
+      "year": "2025",
+      "platforms": "iOS, Android",
+      "tagline": "Search, preview and collect books from the Google Books library.",
+      "summary": "A book browser on the Google Books API, with search, details and a cart.",
+      "size": "half",
+      "color": {
+        "bg": "#1B1230",
+        "fg": "#FFFFFF",
+        "soft": "#CFC4E6",
+        "mark": "#FFC107"
+      },
+      "cover": [
         {
-          "src": "../assets/icons/bookly.png",
-          "alt": "Bookly app screenshot",
-          "caption": "Book browsing and search"
+          "src": "bookly/home.webp",
+          "kind": "phone",
+          "alt": "Bookly home with featured books"
         },
         {
-          "src": null,
-          "label": "screenshot 02",
-          "placeholder": true
+          "src": "bookly/details.webp",
+          "kind": "phone",
+          "alt": "Bookly book details"
+        }
+      ],
+      "problem": [
+        "I wanted to practise a complete flow against a public API: loading, errors, search, details and state shared between screens."
+      ],
+      "built": [
+        {
+          "t": "Browse and search",
+          "d": "Featured and best-seller lists, and search by title or keyword."
+        },
+        {
+          "t": "Book details",
+          "d": "Cover, author, rating, description, a preview link and similar books."
+        },
+        {
+          "t": "Cart",
+          "d": "Add and remove books with a running total. Checkout is a simulation."
+        }
+      ],
+      "how": [
+        "Flutter with Cubit, organised by feature. Failures come back as values the interface must handle, so an error shows a message instead of a blank screen."
+      ],
+      "now": "Finished as a learning project.",
+      "stack": [
+        "Flutter",
+        "BLoC (Cubit)",
+        "Dio",
+        "GetIt",
+        "GoRouter",
+        "Google Books API"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/Vhmmed/Bookly_App"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "bookly/home.webp",
+          "kind": "phone",
+          "alt": "Home",
+          "caption": "Home"
+        },
+        {
+          "src": "bookly/search.webp",
+          "kind": "phone",
+          "alt": "Search results",
+          "caption": "Search"
+        },
+        {
+          "src": "bookly/details.webp",
+          "kind": "phone",
+          "alt": "Book details",
+          "caption": "Details"
+        },
+        {
+          "src": "bookly/cart.webp",
+          "kind": "phone",
+          "alt": "Cart",
+          "caption": "Cart"
         }
       ]
     }

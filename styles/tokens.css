@@ -1,34 +1,23 @@
+/* Follows the system theme until the visitor picks one with the button. */
 :root{
-  color-scheme:dark;
-  --bg:#0B0E11;
-  --bg-2:#0F1317;
-  --surface:#151A1F;
-  --ink:#F5F4F0;
-  --ink-soft:#9AA1A8;
-  --accent:#8FBAC7;
-  --add:#5FB88A;
-  --remove:#C97064;
-  --line:#242B31;
-  --line-strong:#333C43;
+  color-scheme:light dark;
+  --bg:light-dark(#FFFFFF, #000000);
+  --raise:light-dark(#F5F5F7, #161617);
+  --ink:light-dark(#1D1D1F, #F5F5F7);
+  --ink-2:light-dark(#65656A, #A1A1A6);
+  --line:light-dark(#D2D2D7, #2F2F33);
+  --accent:light-dark(#17645F, #86CFC4);
+  --on-accent:light-dark(#FFFFFF, #06201D);
+  --del:light-dark(#A5382C, #F0998D);
+  --ins:light-dark(#1D6B3F, #84D3A2);
+  /* San Francisco on Apple devices. Its licence does not allow serving it to others,
+     so they get Inter, with IBM Plex for Arabic. */
+  --text:-apple-system, BlinkMacSystemFont, 'Inter', 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
+  --display:var(--text);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --r:28px;
+  --gap:clamp(12px, 1.6vw, 24px);
+  --sec:clamp(88px, 11vw, 168px);
 }
-
-/*
- * Light theme — a small derived palette.
- * Reuses the 3 brand hues (accent/add/remove) darkened for contrast on light
- * backgrounds; neutrals are warm off-whites / near-blacks in the same family.
- * Toggled via [data-theme="light"] set by the theme button (persisted in
- * localStorage) and applied early by an inline snippet in the <head>.
- */
-[data-theme="light"]{
-  color-scheme:light;
-  --bg:#F2F0EA;
-  --bg-2:#E9E6DE;
-  --surface:#FAF9F5;
-  --ink:#131619;
-  --ink-soft:#5A6068;
-  --accent:#5E8C9E;
-  --add:#3E8F68;
-  --remove:#B4534A;
-  --line:#DAD7CF;
-  --line-strong:#C6C1B7;
-}
+[data-theme="light"]{ color-scheme:light only; }
+[data-theme="dark"]{ color-scheme:dark; }

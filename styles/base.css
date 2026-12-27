@@ -1,61 +1,26 @@
-*{box-sizing:border-box; margin:0; padding:0;}
-html{scroll-behavior:smooth;}
-body{
-  background:var(--bg); color:var(--ink);
-  font-family:'Geist', sans-serif; line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3{ font-family:'Geist', sans-serif; font-weight:800; letter-spacing:-0.01em; line-height:1.1; }
-a{ color:inherit; text-decoration:none; }
-.mono{ font-family:'Geist Mono', monospace; }
-.wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
-section{ padding:80px 0; }
-.eyebrow{
-  font-family:'Geist Mono', monospace; font-size:13px; color:var(--accent);
-  letter-spacing:0.1em; text-transform:uppercase; display:flex; align-items:center; gap:10px;
-  margin-bottom:20px;
-}
-.eyebrow::before{ content:"$"; color:var(--ink-soft); }
-
-/* Global transitions for all interactive elements */
-a, button, input, textarea, .project, .skill-chip, .hobby, .commit,
-.timeline-card, .social-icon, .project-link,
-.nav-brand, .tag, .ticket-mini{
-  transition:all .25s cubic-bezier(.4,0,.2,1);
-}
-
-/* Scroll reveal — stagger via --d (e.g. --d:.08s) set per element */
-.reveal{
-  opacity:0; transform:translateY(24px);
-  transition:opacity .6s cubic-bezier(.25,.1,.25,1) var(--d,0s), transform .6s cubic-bezier(.25,.1,.25,1) var(--d,0s);
-}
-.reveal.visible{ opacity:1; transform:translateY(0); }
-
-/*
- * Theme switch — View Transitions API.
- * The toggle (script.js) calls document.startViewTransition() and flips
- * data-theme inside the callback. The browser snapshots the page once in each
- * theme and cross-fades the two frames on the compositor, so the switch never
- * repaints the page per-frame — which was the measured bottleneck of the old
- * CSS-wide transition (full-document style recalc + repaint every frame).
- * Snapshotting also bakes the navbar's backdrop-blur in, so it cross-fades
- * smoothly instead of recomputing the blur per frame.
- *
- * Browsers without startViewTransition fall back to an instant swap (JS), and
- * reduced-motion users skip the animation entirely (also guarded in JS).
- * The theme toggle's sun/moon icon cross-fade is independent (sections.css).
- */
-::view-transition-old(root),
-::view-transition-new(root){
-  animation-duration:250ms;
-  animation-timing-function:cubic-bezier(.25,.1,.25,1);
-}
-
+*,*::before,*::after{ box-sizing:border-box; margin:0; }
+html{ scroll-behavior:smooth; scroll-padding-top:88px; -webkit-text-size-adjust:100%; }
+body{ background:var(--bg); color:var(--ink); font:400 1.0625rem/1.6 var(--text); -webkit-font-smoothing:antialiased; overflow-x:clip; }
+h1,h2,h3{ font-family:var(--display); font-weight:700; line-height:1.08; letter-spacing:-.03em; text-wrap:balance; }
+h2{ font-size:clamp(2.1rem, 4.6vw, 4rem); }
+h3{ font-size:1.25rem; line-height:1.25; letter-spacing:-.015em; }
+p{ text-wrap:pretty; }
+a{ color:inherit; }
+img,video{ display:block; max-width:100%; height:auto; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
+.wrap{ width:min(1320px, 100% - 2 * clamp(18px, 4vw, 56px)); margin-inline:auto; }
+.ar{ letter-spacing:0; }
+.skip{ position:fixed; inset-block-start:12px; inset-inline-start:12px; z-index:30; padding:10px 16px; background:var(--ink); color:var(--bg); border-radius:10px; translate:0 -80px; }
+.skip:focus{ translate:0 0; }
 @media (prefers-reduced-motion:reduce){
-  .reveal{ opacity:1; transform:none; transition:none; }
-  a, button, input, textarea, .project, .skill-chip, .hobby, .commit,
-  .timeline-card, .tag{ transition:none; }
-  .projects .project{ transition:none; }
-  ::view-transition-old(root),
-  ::view-transition-new(root){ animation:none; }
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ transition:none !important; animation:none !important; }
 }
+
+/* Things rise into place once. Only with .motion, which the head script sets. */
+.motion .rv{ opacity:0; translate:0 44px; filter:blur(8px); transition:opacity .9s var(--ease) var(--d,0s), translate .9s var(--ease) var(--d,0s), filter .9s var(--ease) var(--d,0s), scale .5s var(--ease); }
+.motion .rv.on{ opacity:1; translate:0 0; filter:none; }
+@view-transition{ navigation:auto; }
+@media (prefers-reduced-motion:reduce){ @view-transition{ navigation:none; } }
+@media print{ .motion .rv{ opacity:1; translate:none; filter:none; } }
