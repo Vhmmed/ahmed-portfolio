@@ -87,8 +87,9 @@ function slide(p) {
 
 function facts(p) {
   const rows = [['Status', p.status], ['Role', p.role], ['Year', p.year], ['Runs on', p.platforms], ['Built with', p.stack.join(', ')]];
-  const links = p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('');
-  return rows.filter((r) => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + (links ? `<div><dt>Code</dt><dd>${links}</dd></div>` : '');
+  const links = p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('<br />');
+  const kind = p.links.every((l) => l.url.includes('github.com')) ? 'Code' : 'Links';
+  return rows.filter((r) => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + (links ? `<div><dt>${kind}</dt><dd>${links}</dd></div>` : '');
 }
 
 function video(p) {

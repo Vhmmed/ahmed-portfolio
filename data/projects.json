@@ -652,7 +652,7 @@
       "built": [
         {
           "t": "Lessons that are conversations",
-          "d": "31 chats written in Egyptian Arabic. Izo says something wrong, the user picks what he should have said, and Lina, the narrator, explains why it sounds better."
+          "d": "31 chats written in Egyptian Arabic. Izo says something wrong, the user picks what he should have said, and Lina, the narrator, explains why. Each one ends in a new situation, where the user writes the sentence without any options."
         },
         {
           "t": "A pupil who forgets",
@@ -664,11 +664,15 @@
         },
         {
           "t": "A world for children",
-          "d": "Nine games on a map of islands, with no ads and no chat with strangers. Photos from the treasure hunt are checked on the phone and deleted."
+          "d": "Ten islands of games, with no ads and no chat with strangers. One of them is a school whose ten units follow the topics of Egypt's public school books, in sentences of our own."
+        },
+        {
+          "t": "A page for teachers",
+          "d": "A class splits into two teams and corrects Izo on the big screen, then takes home a worksheet of the same unit. Children need no accounts, and nothing about them is stored."
         },
         {
           "t": "An admin panel",
-          "d": "Prices, discounts and codes, sales, users, messages, and an editor that checks a lesson can be played to the end before it goes live."
+          "d": "Prices, discounts, sales, users and messages. It shows whether people come back and the exact line where they leave a lesson, one click from the editor that can fix it."
         },
         {
           "t": "A brand with a cast",
@@ -677,10 +681,10 @@
       ],
       "how": [
         "The app is Flutter with Provider, in front of an Express server with Prisma and PostgreSQL. The characters and islands are drawn in code, so they stay sharp at any size and change expression without image files.",
-        "A lesson is data: lines, questions, mistakes and jumps. The app plays it, the admin edits it, and one set of rules checks both. More than 800 spoken lines were made with an open speech model and ship inside the app.",
+        "A lesson is data: lines, questions, mistakes and jumps. The app plays it, the admin edits it, and one set of rules checks both. More than 1,000 spoken lines were made with an open speech model and ship inside the app.",
         "Prices are decided on the server. The app sends the price it showed, and the server refuses if it has changed since. Tests open every page as iPhone and as Android, on three screen sizes and with large text."
       ],
-      "now": "Not released yet. Payment is not connected, so subscriptions run in test mode. The names, sales and figures in these pictures are sample data.",
+      "now": "The website and the class page are online. The apps are not in the stores yet, and payment is not connected. The names, sales and figures in these pictures are sample data.",
       "stack": [
         "Flutter",
         "Provider",
@@ -690,7 +694,16 @@
         "PostgreSQL",
         "JavaScript"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": "Visit the website",
+          "url": "https://eazy-five.vercel.app"
+        },
+        {
+          "label": "Try the class page",
+          "url": "https://eazy-five.vercel.app/class"
+        }
+      ],
       "video": {
         "src": "eazy/demo.mp4",
         "poster": "eazy/chat.webp",
@@ -702,13 +715,6 @@
         "caption": "Recorded from the app: a mistake, the right answer, and the reason behind it."
       },
       "gallery": [
-        {
-          "src": "eazy/home.webp",
-          "kind": "phone",
-          "island": true,
-          "alt": "Home with the next lesson and a reminder that Izo forgot something",
-          "caption": "Home"
-        },
         {
           "src": "eazy/lessons.webp",
           "kind": "phone",
@@ -724,11 +730,24 @@
           "caption": "He forgot. Remind him"
         },
         {
-          "src": "eazy/restaurant.webp",
+          "src": "eazy/build.webp",
           "kind": "phone",
           "island": true,
-          "alt": "The restaurant game, where a customer orders in English",
-          "caption": "A customer orders in English"
+          "alt": "The end of a lesson: putting together the words of a question to a stranger",
+          "caption": "No options at the end: make the sentence"
+        },
+        {
+          "src": "eazy/report.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "The progress report, with what the user can do now and what needs another look",
+          "caption": "Progress in words: what you can do now"
+        },
+        {
+          "src": "eazy/class.webp",
+          "kind": "desktop",
+          "alt": "The class page: two teams, and a sentence of Izo's to correct",
+          "caption": "On the classroom screen, two teams correct Izo"
         },
         {
           "src": "eazy/site.webp",
@@ -737,22 +756,16 @@
           "caption": "Landing page: correct Izo first, read later"
         },
         {
-          "src": "eazy/editor.webp",
-          "kind": "desktop",
-          "alt": "Lesson editor with the wrong sentence, the right answer and the replies",
-          "caption": "Lesson editor in the admin"
-        },
-        {
           "src": "eazy/admin.webp",
           "kind": "desktop",
-          "alt": "Admin home with users, income and the hardest questions",
-          "caption": "Admin home, with the questions people miss most"
+          "alt": "Admin home, where Izo greets the owner and lists what needs attention",
+          "caption": "Admin home: Izo reacts to the day's numbers"
         },
         {
-          "src": "eazy/plans.webp",
+          "src": "eazy/editor.webp",
           "kind": "desktop",
-          "alt": "Plans and prices in the admin",
-          "caption": "Prices and offers, live in the app and on the site"
+          "alt": "Lesson editor with Izo's wrong sentence, the right answer and Lina's replies",
+          "caption": "Lesson editor in the admin"
         },
         {
           "src": "eazy/family.webp",
