@@ -619,83 +619,152 @@
       "name": "Eazy",
       "ar": "إيزي",
       "status": "In development",
-      "role": "Flutter developer",
+      "role": "Design and full-stack development",
       "year": "",
-      "platforms": "iOS, Android",
-      "tagline": "English lessons for people who think in Arabic.",
-      "summary": "An Arabic-first app for learning English in short lessons, with its own Node.js backend.",
+      "platforms": "iOS, Android, web",
+      "tagline": "An English app where you are the teacher.",
+      "summary": "Izo speaks English badly and the user corrects him. An Arabic-first app with its own backend, website and admin panel.",
       "size": "half",
       "color": {
-        "bg": "#FFB757",
-        "fg": "#0D2B45",
-        "soft": "#33475A",
-        "mark": "#175A92"
+        "bg": "#FF7A00",
+        "fg": "#002C6E",
+        "soft": "#002C6E",
+        "mark": "#FFFFFF"
       },
       "cover": [
         {
-          "src": "eazy/home.webp",
+          "src": "eazy/chat.webp",
           "kind": "phone",
           "island": true,
-          "alt": "Eazy home with grammar, vocabulary and listening sections"
+          "alt": "An Eazy lesson: Izo says \"I want a apple!\" and is corrected"
         },
         {
-          "src": "eazy/signin.webp",
+          "src": "eazy/world.webp",
           "kind": "phone",
           "island": true,
-          "alt": "Eazy sign-in screen"
+          "alt": "Izo's world, a map of islands where each island is a game"
         }
       ],
       "problem": [
-        "Many English-learning apps assume you can already read their menus. Beginners need the instructions, questions and results in Arabic."
+        "Most language apps ask the questions and wait for you to slip. If you gave up on English once already, that feels like being back at school.",
+        "Eazy turns it around. Izo is a drop of orange paint who is sure of himself and usually wrong. The user is the one who knows better, and explaining a mistake is a good way to stop making it."
       ],
       "built": [
         {
-          "t": "Right-to-left throughout",
-          "d": "Every screen is laid out for Arabic, with grammar, vocabulary and listening sections."
+          "t": "Lessons that are conversations",
+          "d": "31 chats written in Egyptian Arabic. Izo says something wrong, the user picks what he should have said, and Lina, the narrator, explains why it sounds better."
         },
         {
-          "t": "Accounts",
-          "d": "Sign-up with a six-digit code, sign-in and a remembered session, connected to the backend."
+          "t": "A pupil who forgets",
+          "d": "Corrected mistakes go into Izo's notebook. He forgets them after 1, 3, 7, 16 and 40 days, so revision is helping a friend remember."
         },
         {
-          "t": "A complete API",
-          "d": "Lessons, saved lessons, quizzes with scoring, plans, notifications and profile."
+          "t": "Stories that branch",
+          "d": "Six situations, from passport control to a job interview. Every answer continues the story, including the rude ones."
+        },
+        {
+          "t": "A world for children",
+          "d": "Nine games on a map of islands, with no ads and no chat with strangers. Photos from the treasure hunt are checked on the phone and deleted."
+        },
+        {
+          "t": "An admin panel",
+          "d": "Prices, discounts and codes, sales, users, messages, and an editor that checks a lesson can be played to the end before it goes live."
+        },
+        {
+          "t": "A brand with a cast",
+          "d": "Three characters, each with a voice of their own, a brand book, and a landing page where visitors correct Izo before they read anything."
         }
       ],
       "how": [
-        "Flutter with Provider in front of an Express and PostgreSQL server, with Prisma for the data and JWT for sessions."
+        "The app is Flutter with Provider, in front of an Express server with Prisma and PostgreSQL. The characters and islands are drawn in code, so they stay sharp at any size and change expression without image files.",
+        "A lesson is data: lines, questions, mistakes and jumps. The app plays it, the admin edits it, and one set of rules checks both. More than 800 spoken lines were made with an open speech model and ship inside the app.",
+        "Prices are decided on the server. The app sends the price it showed, and the server refuses if it has changed since. Tests open every page as iPhone and as Android, on three screen sizes and with large text."
       ],
-      "now": "The API is ahead of the app: accounts are connected, while lessons and quizzes are still being linked to it.",
+      "now": "Not released yet. Payment is not connected, so subscriptions run in test mode. The names, sales and figures in these pictures are sample data.",
       "stack": [
         "Flutter",
         "Provider",
         "Node.js",
         "Express",
         "Prisma",
-        "PostgreSQL"
+        "PostgreSQL",
+        "JavaScript"
       ],
       "links": [],
+      "video": {
+        "src": "eazy/demo.mp4",
+        "poster": "eazy/chat.webp",
+        "kind": "phone",
+        "w": 600,
+        "h": 1304,
+        "loop": true,
+        "title": "Correcting Izo",
+        "caption": "Recorded from the app: a mistake, the right answer, and the reason behind it."
+      },
       "gallery": [
-        {
-          "src": "eazy/signin.webp",
-          "kind": "phone",
-          "island": true,
-          "alt": "Sign-in",
-          "caption": "Sign-in"
-        },
         {
           "src": "eazy/home.webp",
           "kind": "phone",
           "island": true,
-          "alt": "Home",
+          "alt": "Home with the next lesson and a reminder that Izo forgot something",
           "caption": "Home"
         },
         {
-          "src": "eazy/account.webp",
+          "src": "eazy/lessons.webp",
           "kind": "phone",
           "island": true,
-          "alt": "Account page",
-          "caption": "Account"
+          "alt": "My lessons, with Izo walking along the progress line",
+          "caption": "Izo walks along your progress"
+        },
+        {
+          "src": "eazy/notebook.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "Izo asks again about a mistake that was corrected before",
+          "caption": "He forgot. Remind him"
+        },
+        {
+          "src": "eazy/restaurant.webp",
+          "kind": "phone",
+          "island": true,
+          "alt": "The restaurant game, where a customer orders in English",
+          "caption": "A customer orders in English"
+        },
+        {
+          "src": "eazy/site.webp",
+          "kind": "desktop",
+          "alt": "Eazy landing page with a sentence of Izo to correct",
+          "caption": "Landing page: correct Izo first, read later"
+        },
+        {
+          "src": "eazy/editor.webp",
+          "kind": "desktop",
+          "alt": "Lesson editor with the wrong sentence, the right answer and the replies",
+          "caption": "Lesson editor in the admin"
+        },
+        {
+          "src": "eazy/admin.webp",
+          "kind": "desktop",
+          "alt": "Admin home with users, income and the hardest questions",
+          "caption": "Admin home, with the questions people miss most"
+        },
+        {
+          "src": "eazy/plans.webp",
+          "kind": "desktop",
+          "alt": "Plans and prices in the admin",
+          "caption": "Prices and offers, live in the app and on the site"
+        },
+        {
+          "src": "eazy/family.webp",
+          "kind": "panel",
+          "alt": "Kelma, Izo and Farro",
+          "caption": "Kelma, Izo and Farro"
+        },
+        {
+          "src": "eazy/social.webp",
+          "kind": "panel",
+          "alt": "Three social posts from the brand book",
+          "caption": "Posts from the brand book"
         }
       ]
     },
