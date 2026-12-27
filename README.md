@@ -18,7 +18,7 @@ Open http://localhost:4173.
 | `data/projects.json` | Everything about the projects: text, colours, screens, videos, links |
 | `partials/` | Page sections, plus `project-template.html` for project pages |
 | `styles/` | `tokens` (colours, fonts), `base`, `components`, `sections` (home), `projects` (detail pages) |
-| `script.js` | Theme button, phone menu, silent clips, image viewer, the bug demo |
+| `script.js` | Theme button, phone menu, silent clips, image viewer, scroll scenes, contact form |
 | `assets/work/<slug>/` | Screens (`.webp`) and videos (`.mp4`) |
 | `index.html`, `projects/`, `styles.css` | Generated. Do not edit |
 

@@ -1,30 +1,25 @@
-      <section class="fix wrap" aria-labelledby="fix-h">
-        <div class="fix-text rv">
-          <h2 id="fix-h">One small bug, and what I did about it.</h2>
-          <p>
-            Docara shows each visit as a ticket. When I reused that card on the home screen and gave it a
-            "Join call" button, the button replaced the whole footer. The visit appeared with no date and no
-            time, and nothing reported an error.
-          </p>
-          <p>
-            The fix keeps the footer and adds the button below it. The part that matters more is the test: it
-            checks the date, the time and the button together, so the same mistake cannot come back unnoticed.
-          </p>
-          <pre class="diff" tabindex="0" aria-label="Code change"><code><del>- child: trailingAction ?? _defaultFooter(d)</del>
-<ins>+ child: Column(children: [
+      <section class="fix" data-scene aria-labelledby="fix-h">
+        <div class="fix-pin">
+          <div class="wrap fix-in">
+            <div class="fix-text">
+              <h2 id="fix-h">The bug nobody reported.</h2>
+              <div class="beats">
+                <p class="beat">Docara shows every visit as a ticket. The date and the time are the whole point.</p>
+                <p class="beat">I added one button, and the date disappeared. No error, no warning.</p>
+                <p class="beat">The button was replacing the date instead of sitting below it. Now it keeps both.</p>
+                <p class="beat">Then I wrote a test for the date, the time and the button together, so it stays fixed.</p>
+              </div>
+            </div>
+            <div class="ticket">
+              <div class="ticket-top"><strong>Dr. Nadia Rushdy</strong><span>Dermatology</span></div>
+              <dl class="ticket-foot"><div><dt>Date</dt><dd>Thu, Jul 16</dd></div><div><dt>Time</dt><dd>5:30 PM</dd></div></dl>
+              <div class="ticket-act">Join call</div>
+              <svg class="ticket-ok" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30"/><path pathLength="1" d="M17 31l9 9 18-19"/></svg>
+            </div>
+            <pre class="diff" tabindex="0" aria-label="The code before and after the fix"><code><del>- child: trailingAction ?? _defaultFooter(d)</del><ins>+ child: Column(children: [
 +   _defaultFooter(d),
 +   if (trailingAction != null) trailingAction,
 + ])</ins></code></pre>
-        </div>
-        <div class="fix-demo rv">
-          <div class="seg" role="group" aria-label="Show the card">
-            <button type="button" data-bug="1" aria-pressed="false">With the bug</button>
-            <button type="button" data-bug="0" aria-pressed="true">Fixed</button>
-          </div>
-          <div class="ticket" id="ticket" aria-live="polite">
-            <div class="ticket-top"><strong>Dr. Nadia Rushdy</strong><span>Dermatology</span></div>
-            <dl class="ticket-foot"><div><dt>Date</dt><dd>Thu, Jul 16</dd></div><div><dt>Time</dt><dd>5:30 PM</dd></div></dl>
-            <div class="ticket-act">Join call</div>
           </div>
         </div>
       </section>
