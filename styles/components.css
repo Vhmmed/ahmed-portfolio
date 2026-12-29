@@ -46,7 +46,7 @@
 .m-phone img{ width:95.2%; margin:2.4%; aspect-ratio:402 / 874; object-fit:cover; object-position:top; border-radius:12.6% / 5.8%; }
 .island::after{ content:""; position:absolute; top:2.8%; left:50%; width:29%; aspect-ratio:3.5; translate:-50% 0; border-radius:99px; background:#0A0D0D; }
 .m-desktop img{ border-radius:12px; }
-.m-panel{ display:flow-root; background:linear-gradient(160deg, #3A1C5A, #B34A5E 70%, #E58A5A); border-radius:20px; overflow:hidden; }
+.m-panel{ display:flow-root; background:linear-gradient(160deg, #6B2FA0, #E8567F 58%, #FF9A62); border-radius:20px; overflow:hidden; }
 .m-panel img{ width:82%; margin:0 9% 12%; }
 
 /* Image viewer */

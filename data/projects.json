@@ -457,13 +457,13 @@
       "role": "Product design and development",
       "year": "2026",
       "platforms": "macOS 14+, Apple silicon",
-      "tagline": "The MacBook notch, awake: what is playing, prayer times, a timer and a file shelf.",
+      "tagline": "The MacBook notch, awake: what is playing, your calendar, prayer times, focus and a file shelf.",
       "summary": "A native Mac app that turns the notch into the quickest place on the screen, in Arabic from day one.",
       "size": "full",
       "color": {
-        "bg": "#140B22",
+        "bg": "#24122F",
         "fg": "#FFFFFF",
-        "soft": "#DCCBEF",
+        "soft": "#F0D9E6",
         "mark": "#FF8A5C"
       },
       "cover": [
@@ -473,7 +473,7 @@
           "kind": "loop",
           "w": 1440,
           "h": 810,
-          "alt": "Lamha opening from the notch and taking the colours of the album art"
+          "alt": "Lamha opening from the notch and moving through playback, the calendar, the timer, prayer times and a message"
         }
       ],
       "problem": [
@@ -485,68 +485,77 @@
           "d": "Pull down to open, swipe to change page, push up to close. No buttons to look for."
         },
         {
-          "t": "Colours from the music",
-          "d": "The panel takes its background from the cover of whatever is playing."
+          "t": "Your calendar in the notch",
+          "d": "The whole month, with each day's events in their own colours. Add, edit or delete one without opening another app."
+        },
+        {
+          "t": "Focus and quiet",
+          "d": "Sessions of 25, 50 or 90 minutes. The notch stays quiet until the end, then a break starts by itself."
+        },
+        {
+          "t": "Messages with a face",
+          "d": "Notifications show the app's logo, and it waits beside the notch until you have seen them. Any app can be muted."
         },
         {
           "t": "Prayer times offline",
-          "d": "Calculated on the Mac with no internet, next to the Hijri date."
+          "d": "Calculated on the Mac with no internet, with minutes you can adjust to match your mosque."
         },
         {
           "t": "A shelf for files",
           "d": "Drop files on the notch and send them together with AirDrop. The originals stay where they are."
-        },
-        {
-          "t": "Volume, brightness, notices",
-          "d": "Quiet indicators beside the notch instead of a large overlay."
         }
       ],
       "how": [
         "Lamha is written in Swift with SwiftUI and AppKit, with no third-party libraries. I also designed the icon, sounds, website and launch film.",
         "It has no ads or trackers. The broad Accessibility permission is optional, and the rest of the app works without it."
       ],
-      "now": "Version 2.1 is built. It is not on sale yet.",
+      "now": "Version 2.9 is built, in Arabic and English, and its website is ready. It is not on sale yet. The events and messages in these pictures are examples.",
       "stack": [
         "Swift",
         "SwiftUI",
         "AppKit",
+        "EventKit",
         "Core Audio",
         "Core Image"
       ],
       "links": [],
-      "video": {
-        "src": "lamha/film.mp4",
-        "poster": "lamha/film.webp",
-        "kind": "wide",
-        "w": 1280,
-        "h": 720,
-        "title": "Launch film",
-        "caption": "36 seconds, with sound."
-      },
+      "video": null,
       "gallery": [
         {
-          "src": "lamha/ui-media0.webp",
+          "src": "lamha/ui-calendar.webp",
           "kind": "panel",
-          "alt": "Now playing panel in warm colours",
+          "alt": "Calendar page with the month and today's events",
+          "caption": "The month, and today's events"
+        },
+        {
+          "src": "lamha/ui-media.webp",
+          "kind": "panel",
+          "alt": "Now playing page with the cover and controls",
           "caption": "Now playing"
         },
         {
-          "src": "lamha/ui-media1.webp",
+          "src": "lamha/ui-focus.webp",
           "kind": "panel",
-          "alt": "Now playing panel in green",
-          "caption": "Another cover, another colour"
+          "alt": "A focus session with a ring that empties",
+          "caption": "A focus session"
         },
         {
           "src": "lamha/ui-prayer.webp",
           "kind": "panel",
-          "alt": "Prayer times panel",
+          "alt": "Prayer times page with the time left",
           "caption": "Prayer times and Hijri date"
         },
         {
-          "src": "lamha/ui-timer.webp",
+          "src": "lamha/ui-inbox.webp",
           "kind": "panel",
-          "alt": "Timer panel",
-          "caption": "Timer"
+          "alt": "Three recent notifications with their app logos",
+          "caption": "The latest notifications"
+        },
+        {
+          "src": "lamha/site.webp",
+          "kind": "desktop",
+          "alt": "Lamha website in Arabic",
+          "caption": "The website, with a notch you can try"
         }
       ]
     },
