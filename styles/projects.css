@@ -20,10 +20,14 @@
 .p-hero .cover{ position:relative; display:flex; align-items:flex-start; justify-content:center; gap:5%; padding-top:56px; min-width:0; }
 .p-hero .m-phone{ width:min(42%, 290px); }
 .p-hero .m-phone:nth-child(even){ margin-top:64px; }
-.p-hero .p-ewsafly .m-phone{ width:30%; }
-.p-eddetak .m-desktop{ position:absolute; top:13%; left:17%; width:128%; }
-.p-eddetak .m-device{ position:absolute; width:32%; top:24%; left:0; }
-.p-eddetak .m-device:last-child{ left:31%; top:38%; }
+/* Projects with a real desktop screen: it runs off the right edge, with two phones in front. */
+.p-stage .m-desktop{ position:absolute; top:13%; left:17%; width:128%; }
+.p-stage .m-device,.p-hero .p-stage .m-phone{ position:absolute; width:32%; top:24%; left:0; margin:0; }
+.p-hero .p-stage .m-phone{ width:30%; }
+.p-stage .m-device:last-child,.p-hero .p-stage .m-phone:last-child{ left:31%; top:38%; }
+/* Websites keep their headline on the right, clear of the phones. */
+.p-ewsafly .m-desktop,.p-eazy .m-desktop{ left:4%; width:104%; }
+.p-hero .p-ewsafly .m-phone,.p-hero .p-eazy .m-phone{ top:36%; } .p-hero .p-ewsafly .m-phone:last-child,.p-hero .p-eazy .m-phone:last-child{ top:18%; }
 .p-hero .p-lamha .cover{ padding:0; align-items:center; margin-inline-end:calc(-1 * clamp(18px,4vw,56px)); }
 .p-lamha .loop{ width:100%; border-radius:20px 0 0 20px; }
 
@@ -63,8 +67,12 @@
   .p-hero-in{ grid-template-columns:minmax(0,1fr); height:auto; padding-top:56px; }
   .p-intro{ padding-block:20px 0; }
   .p-hero .cover{ height:min(100vw, 620px); padding-top:16px; }
-  .p-hero .p-ewsafly .m-phone{ width:42%; }
-  .p-eddetak .m-desktop{ top:4%; left:8%; width:150%; } .p-eddetak .m-device{ width:42%; left:2%; top:14%; } .p-eddetak .m-device:last-child{ left:50%; top:26%; }
+  .p-stage .m-desktop{ top:4%; left:8%; width:150%; }
+  .p-stage .m-device,.p-hero .p-stage .m-phone{ width:42%; left:2%; top:14%; } .p-hero .p-stage .m-phone{ width:39%; }
+  .p-stage .m-device:last-child,.p-hero .p-stage .m-phone:last-child{ left:50%; top:26%; }
+  /* No room for the headline beside the phones, so the website stays in the gallery below. */
+  .p-ewsafly .cover .m-desktop,.p-eazy .cover .m-desktop{ display:none; }
+  .p-hero .p-ewsafly .m-phone,.p-hero .p-eazy .m-phone{ width:42%; left:4%; top:4%; } .p-hero .p-ewsafly .m-phone:last-child,.p-hero .p-eazy .m-phone:last-child{ left:52%; top:16%; }
   .p-hero .p-lamha .cover{ height:auto; margin-inline:calc(-1 * clamp(18px,4vw,56px)); } .p-lamha .loop{ border-radius:0; }
   .p-sec,.p-video-phone{ grid-template-columns:minmax(0,1fr); }
   .built,.g-wide{ grid-template-columns:minmax(0,1fr); }

@@ -36,7 +36,7 @@
   var slides = stage ? [].slice.call(stage.querySelectorAll('.slide')) : [];
   var jumps = stage ? [].slice.call(stage.querySelectorAll('[data-jump]')) : [];
   var tall = matchMedia('(min-height:560px)');
-  var words = [], beats = [].slice.call(document.querySelectorAll('.beat'));
+  var words = [];
 
   function jump(i) {
     var top = stage.getBoundingClientRect().top + scrollY;
@@ -59,15 +59,6 @@
       jumps.forEach(function (b, i) { if (i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     },
     notch: function (el, p) { set(el, '--o', ease((p - 0.12) / 0.45)); set(el, '--t', ease((p - 0.6) / 0.2)); },
-    fix: function (el, p) {
-      set(el, '--b', ease((p - 0.18) / 0.13)); set(el, '--x', ease((p - 0.52) / 0.14));
-      set(el, '--k', ease((p - 0.8) / 0.07)); set(el, '--c', ease((p - 0.34) / 0.08));
-      beats.forEach(function (b, i) {
-        var from = [-1, 0.21, 0.54, 0.77][i], to = [0.17, 0.5, 0.73, 2][i];
-        var inn = ease((p - from) / 0.05), out = ease((p - to) / 0.04);
-        set(b, '--o', inn * (1 - out)); b.style.setProperty('--y', ((1 - inn) * 26 - out * 26).toFixed(1) + 'px');
-      });
-    },
     'p-hero': function (el, p) { set(el, '--p', p); },
     connect: function (el, p) { set(el, '--p', ease(p * 1.1 - 0.1)); },
     cv: function (el, p) { set(el, '--p', ease(p)); },
@@ -92,7 +83,7 @@
       var vh = innerHeight, moving = false;
       scenes.forEach(function (s) {
         var r = s.el.getBoundingClientRect();
-        var pinned = s.kind === 'hero' || s.kind === 'say' || s.kind === 'stage' || s.kind === 'notch' || (s.kind === 'fix' && tall.matches);
+        var pinned = s.kind === 'hero' || s.kind === 'say' || s.kind === 'stage' || s.kind === 'notch';
         var to = pinned ? clamp(-r.top / Math.max(1, r.height - vh))
           : s.kind === 'p-hero' ? clamp(-r.top / r.height)
           : clamp((vh - r.top) / Math.min(vh * 0.85, r.height));

@@ -63,7 +63,7 @@ function tile(p) {
               <p>${esc(p.summary)}</p>
               <span class="tile-meta">${esc(p.status)}</span>
             </div>
-            <div class="cover">${p.cover.map((m) => media(m, '')).join('')}</div>
+            <div class="cover">${p.cover.filter((m) => m.kind !== 'desktop').map((m) => media(m, '')).join('')}</div>
           </a>`;
 }
 
@@ -140,7 +140,7 @@ projects.forEach((p, i) => {
   const next = projects[(i + 1) % projects.length];
   fs.writeFileSync(at('projects', `${p.slug}.html`), render(read('partials', 'project-template.html'), {
     ...common, ROOT: '../', HOME: '../index.html', BUILD_DATE: updated,
-    P_TITLE: `${esc(p.name)} by Ahmed Adel`, P_SUMMARY: esc(p.summary), P_STYLE: style(p), P_COVERCLASS: `p-${p.slug}`,
+    P_TITLE: `${esc(p.name)} by Ahmed Adel`, P_SUMMARY: esc(p.summary), P_STYLE: style(p), P_COVERCLASS: `p-${p.slug}${p.cover.some((m) => m.kind === 'desktop') ? ' p-stage' : ''}`,
     P_NAME: nameHTML(p), P_TAGLINE: esc(p.tagline), P_COVER: p.cover.map((m) => media(m, '../', true)).join(''),
     P_FACTS: facts(p), P_PROBLEM: paras(p.problem), P_BUILT: p.built.map((b) => `<div class="rv"><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></div>`).join(''),
     P_VIDEO: video(p), P_HOW: paras(p.how), P_GALLERY: gallery(p), P_NOW: paras([p.now]),
